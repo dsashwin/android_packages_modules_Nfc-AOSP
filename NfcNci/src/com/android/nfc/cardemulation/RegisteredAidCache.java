@@ -979,8 +979,8 @@ public class RegisteredAidCache {
                             // host, so we can ask the user which service is preferred.
                             // Since these are all "children" of the prefix, they don't need
                             // to be routed, since the prefix will already get routed to the host
-                            childResolveInfo.mustRoute = false;
-                            aidCache.put(entry.getKey(),childResolveInfo);
+                            resolveInfo.services.add(entry.getValue().get(0).service);
+                            aidCache.put(aidToResolve, resolveInfo);
                             resolvedAids.add(entry.getKey());
                             foundChildService |= !childResolveInfo.services.isEmpty();
                         }
@@ -1067,8 +1067,8 @@ public class RegisteredAidCache {
                             // host, so we can ask the user which service is preferred.
                             // Since these are all "children" of the subset, they don't need
                             // to be routed, since the subset will already get routed to the host
-                            childResolveInfo.mustRoute = false;
-                            mAidCache.put(entry.getKey(),childResolveInfo);
+                            resolveInfo.services.add(entry.getValue().get(0).service);
+                            aidCache.put(aidToResolve, resolveInfo);
                             resolvedAids.add(entry.getKey());
                             foundChildService |= !childResolveInfo.services.isEmpty();
                         }
