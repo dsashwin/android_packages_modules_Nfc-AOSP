@@ -182,14 +182,19 @@ POLLING_FRAME_OFF = PollingFrameTestCase(_X, "00", ["X"], ["00"])
 
 # Type A
 # 1)
+POLLING_FRAME_REQA = PollingFrameTestCase(_A_SHORT, "26", ["A"], ["26"], ["52"])
+POLLING_FRAME_WUPA = PollingFrameTestCase(_A_SHORT, "52", ["A"], ["52"], ["26"])
+# Not really a polling frame, but some readers send SLP_REQ in the polling loop
+POLLING_FRAME_HLTA = PollingFrameTestCase(_A, "5000", ["A", "U"], ["5000"])
+
 POLLING_FRAMES_TYPE_A_SPECIAL = [
     # * Device MUST recognize all common Type A frames properly
     # REQA
-    PollingFrameTestCase(_A_SHORT, "26", ["A"], ["26"], ["52"]),
+    POLLING_FRAME_REQA,
     # WUPA
-    PollingFrameTestCase(_A_SHORT, "52", ["A"], ["52"], ["26"]),
+    POLLING_FRAME_WUPA,
     # Some readers send SLP_REQ in the polling loop
-    PollingFrameTestCase(_A, "5000", ["A", "U"], ["5000"]),
+    POLLING_FRAME_HLTA,
 ]
 # 2) 7-bit short frames
 POLLING_FRAMES_TYPE_A_SHORT = [
@@ -212,11 +217,13 @@ POLLING_FRAMES_TYPE_A_NOCRC = [
     PollingFrameTestCase(_A_NOCRC, "55aa55aa", ["U"], ["55aa55aa"], ["55aa"]),
 ]
 # 4)
+POLLING_FRAME_TYPE_A_PLF = PollingFrameTestCase(_A, "7b111111", ["U"])
 POLLING_FRAMES_TYPE_A_LONG = [
     # * Device MUST detect custom <= 20 byte long Type A frames with CRC as U
     PollingFrameTestCase(_A, "02f1", ["U"]),
     PollingFrameTestCase(_A, "ff00", ["U"]),
     PollingFrameTestCase(_A, "ff001122", ["U"]),
+    POLLING_FRAME_TYPE_A_PLF,
     PollingFrameTestCase(_A, "ff00112233445566", ["U"]),
     PollingFrameTestCase(_A, "ff00112233445566778899aa", ["U"]),
     PollingFrameTestCase(_A, "000102030405060708090a0b0c0d", ["U"]),
@@ -273,6 +280,7 @@ POLLING_FRAMES_TYPE_B_NOCRC = [
     PollingFrameTestCase(_B_NOCRC, "050008", ["U"], ["050008"], ["05"]),
 ]
 # 4)
+POLLING_FRAME_TYPE_B_PLF = PollingFrameTestCase(_B, "7b111111", ["U"])
 POLLING_FRAMES_TYPE_B_LONG = [
     # * Device MUST detect Type B frames with valid PBf and invalid length as U
     PollingFrameTestCase(_B, "05000001", ["U"]),
@@ -280,6 +288,8 @@ POLLING_FRAMES_TYPE_B_LONG = [
     # * Device MUST detect custom <= 20 byte long Type B frames with CRC as U
     PollingFrameTestCase(_B, "02f1", ["U"]),
     PollingFrameTestCase(_B, "ff00", ["U"]),
+    # 4 bytes
+    POLLING_FRAME_TYPE_B_PLF,
     PollingFrameTestCase(_B, "ff001122", ["U"]),
     PollingFrameTestCase(_B, "ff00112233445566", ["U"]),
     PollingFrameTestCase(_B, "ff00112233445566778899aa", ["U"]),
@@ -507,8 +517,6 @@ def poll_and_observe_frames(
                 data=bytes.fromhex(testcase.data),
                 configuration=configuration
             )
-        if configuration.type in {"O", "X"}:
-            time.sleep(GUARD_TIME_PER_TECH[configuration.type])
 
     try:
         if off_event_handler is not None:

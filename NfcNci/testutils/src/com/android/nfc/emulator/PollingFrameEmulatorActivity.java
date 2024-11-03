@@ -17,6 +17,7 @@ package com.android.nfc.emulator;
 
 import android.content.Intent;
 import android.nfc.cardemulation.PollingFrame;
+import android.os.SystemClock;
 import android.util.Log;
 
 import java.util.ArrayList;
@@ -33,17 +34,33 @@ public class PollingFrameEmulatorActivity extends PollingLoopEmulatorActivity {
     public static final String POLLING_FRAME_OFF_DETECTED =
             PACKAGE_NAME + ".POLLING_FRAME_OFF_DETECTED";
 
-    private List<PollingFrame> pollingFrames = new ArrayList<PollingFrame>();
+    private List<PollingFrame> pollingFrames = new ArrayList<PollingFrame>(256);
+    private Long firstPollingFrameDeliveryTimestamp = -1L;
+    private Long lastPollingFrameDeliveryTimestamp = -1L;
 
     public PollingFrame[] getPollingFrames() {
         PollingFrame[] result = pollingFrames.stream().toArray(PollingFrame[]::new);
-        this.pollingFrames = new ArrayList<PollingFrame>();
+        this.pollingFrames = new ArrayList<PollingFrame>(256);
         return result;
+    }
+
+    public Long getFirstPollingFrameDeliveryTimestamp() {
+        return this.firstPollingFrameDeliveryTimestamp;
+    }
+
+    public Long getLastPollingFrameDeliveryTimestamp() {
+        return this.lastPollingFrameDeliveryTimestamp;
     }
 
     @Override
     void processPollingFrames(List<PollingFrame> frames) {
+        if (pollingFrames.size() == 0) {
+            firstPollingFrameDeliveryTimestamp = SystemClock.elapsedRealtimeNanos();
+        }
+        lastPollingFrameDeliveryTimestamp = SystemClock.elapsedRealtimeNanos();
+
         Log.d(TAG, "processPollingFrames of size " + frames.size());
+
         pollingFrames.addAll(frames);
 
         if (frames.stream()
