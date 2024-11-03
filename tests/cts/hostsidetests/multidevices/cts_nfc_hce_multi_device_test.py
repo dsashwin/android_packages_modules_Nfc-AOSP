@@ -38,6 +38,7 @@ import logging
 import ssl
 import sys
 import time
+import statistics
 
 from android.platform.test.annotations import CddTest
 from android.platform.test.annotations import ApiTest
@@ -68,6 +69,8 @@ try:
         POLLING_FRAMES_TYPE_B_LONG,
         POLLING_FRAME_ON,
         POLLING_FRAME_OFF,
+        POLLING_FRAME_WUPA,
+        POLLING_FRAME_TYPE_A_PLF,
         get_frame_test_stats,
         TimedWrapper,
         ns_to_ms,
@@ -112,7 +115,6 @@ _NUM_POLLING_LOOPS = 50
 _FAILED_TAG_MSG =  "Reader did not detect tag, transaction not attempted."
 _FAILED_TRANSACTION_MSG = "Transaction failed, check device logs for more information."
 
-_FRAME_EVENT_TIMEOUT_SEC = 1
 _POLLING_FRAME_TIMESTAMP_TOLERANCE_MS = 5
 _POLLING_FRAME_TIMESTAMP_EXCEED_COUNT_TOLERANCE_ = 3
 _FAILED_MISSING_POLLING_FRAMES_MSG = "Device did not receive all polling frames"
@@ -123,6 +125,13 @@ Polling frame vendor specific gain value dropped on power increase
 _FAILED_FRAME_TYPE_INVALID = "Polling frame type is invalid"
 _FAILED_FRAME_DATA_INVALID = "Polling frame data is invalid"
 
+# Ideally, this should be 100, but that causes a bigger percentage of failures
+_POLLING_FRAME_FIRST_MAX_DELIVERY_DELAY_TOLERANCE_MS = 200
+_POLLING_FRAME_LAST_MAX_DELIVERY_DELAY_TOLERANCE_MS = 50
+# Average should be at least least 2x as fast as the allowed worst case scenario
+_POLLING_FRAME_FIRST_AVG_DELIVERY_DELAY_TOLERANCE_MS = 50
+_POLLING_FRAME_LAST_AVG_DELIVERY_DELAY_TOLERANCE_MS = 25
+_FAILED_DELIVERY_DELAY_TOLERANCE_EXCEEDED_MSG = "Polling frame delivery delay tolerance exceeded"
 
 
 class CtsNfcHceMultiDeviceTestCases(base_test.BaseTestClass):
@@ -1308,6 +1317,9 @@ class CtsNfcHceMultiDeviceTestCases(base_test.BaseTestClass):
                     f.vendor_specific_gain for f in frames if f.type == type_
                 ] for type_ in polling_frame_types
             }
+
+            _LOG.debug(f"{power_level}: {frames_for_type=}")
+
             results_for_power_level[power_level] = {
                 # If no frames for type, assume gain is negative -1
                 type_: (sum(frames) / len(frames)) if len(frames) else -1
@@ -1377,9 +1389,12 @@ class CtsNfcHceMultiDeviceTestCases(base_test.BaseTestClass):
         issues = [
             {
                 "index": idx,
+                "type": testcase.configuration.type,
+                "bits": testcase.configuration.bits,
+                "crc": testcase.configuration.crc,
+                "data": testcase.data,
                 "expected": testcase.success_types,
                 "received": frame.type,
-                "data": frame.data.hex(),
             } for idx, (testcase, frame) in enumerate(zip(testcases, frames))
             if frame.type not in testcase.success_types
         ]
@@ -1428,6 +1443,10 @@ class CtsNfcHceMultiDeviceTestCases(base_test.BaseTestClass):
         issues = [
             {
                 "index": idx,
+                "type": testcase.configuration.type,
+                "bits": testcase.configuration.bits,
+                "crc": testcase.configuration.crc,
+                "data": testcase.data,
                 "expected": testcase.expected_data,
                 "received": frame.data.hex()
             } for idx, (testcase, frame) in enumerate(zip(testcases, frames))
@@ -1443,6 +1462,123 @@ class CtsNfcHceMultiDeviceTestCases(base_test.BaseTestClass):
             )
 
         asserts.assert_equal(len(issues), 0, _FAILED_FRAME_DATA_INVALID, issues)
+
+    def test_polling_frame_delivery_delay(self):
+        """Tests that PollingFrame objects are delivered to the service
+        within an acceptable delay
+
+        Test Steps:
+        1. Toggle NFC reader field OFF
+        2. Start emulator activity
+        3. Collect device & host monotonic clock values for synchronization
+        4. Perform multiple polling loops, measure delay for delivering
+        first and last frames
+        5. Verify that delays for first and last frames are within thresholds
+
+        Verifies:
+        1. Verifies that PollingFrame objects are delivered within
+        _POLLING_FRAME_***_MAX_DELIVERY_DELAY_TOLERANCE_MS at max
+        2. Verifies that PollingFrame objects are delivered within
+        _POLLING_FRAME_***_AVG_DELIVERY_DELAY_TOLERANCE_MS on average
+        """
+        asserts.skip_if(not self.emulator.nfc_emulator.isObserveModeSupported(),
+                        "Skipping test on devices that don't support observe mode")
+        emulator = self.emulator.nfc_emulator
+
+        self._set_up_emulator(
+            start_emulator_fun=emulator.startPollingFrameEmulatorActivity
+        )
+
+        # Loop two times so that HostEmulationManager releases all frames
+        testcases = [
+            POLLING_FRAME_ON,
+            # Send frame that will be detected as unknown
+            # as it will be expedited to the primary service
+            # thus reducing the measurement delay
+            POLLING_FRAME_TYPE_A_PLF,
+            # Send 4 'A' frames to trigger delivery to the primary service
+            POLLING_FRAME_WUPA,
+            POLLING_FRAME_WUPA,
+            POLLING_FRAME_WUPA,
+            POLLING_FRAME_WUPA,
+            POLLING_FRAME_OFF
+        ] * 2
+
+        samples = []
+        for _ in range(100):
+            host_rpc_start_ts = time.monotonic_ns()
+            device_ts = emulator.getCurrentMonotonicTimestamp()
+            host_rpc_end_ts = time.monotonic_ns()
+            # host_rpc_start_ts <= device_ts + Δ <= host_rpc_end_ts
+            # host_rpc_start_ts - device_ts <= Δ <= host_rpc_end_ts - device_ts
+            # Assume delta is midpoint
+            # Δ ~= (host_rpc_start_ts - 2 * device_ts + host_rpc_end_ts) / 2
+            midpoint = round(
+                (host_rpc_start_ts + host_rpc_end_ts - 2 * device_ts) / 2
+            )
+            samples.append(midpoint)
+        # Assume shift is a mean of all samples
+        shift = round(statistics.mean(samples))
+
+        first_delay_samples = []
+        last_delay_samples = []
+        for _ in range(5):
+            timed_pn532 = TimedWrapper(self.pn532)
+            _ = poll_and_observe_frames(
+                pn532=timed_pn532,
+                emulator=self.emulator.nfc_emulator,
+                testcases=testcases,
+            )
+            timings = timed_pn532.timings
+            # Pick a timestamp just as we sent first PN532 command
+            # and received the response to the last one
+            host_first = timings[0][-1]
+            host_last = timings[-1][-1]
+            device_first = emulator.getFirstPollingFrameDeliveryTimestamp()
+            device_last = emulator.getLastPollingFrameDeliveryTimestamp()
+
+            # Arrival to device happens later than host sends frame
+            delay_first = (device_first + shift) - host_first
+            delay_last = (device_last + shift) - host_last
+
+            _LOG.debug(
+                f"First: {ns_to_ms(device_first + shift):9.3f} -" + \
+                f" {ns_to_ms(host_first):9.3f} = {ns_to_ms(delay_first):6.3f}"
+            )
+            _LOG.debug(
+                f"Last:  {ns_to_ms(device_last + shift):9.3f} -" + \
+                f" {ns_to_ms(host_last):9.3f} = {ns_to_ms(delay_last):6.3f}"
+            )
+
+            # Due to measurement errors, some delays may be *negative*
+            # Assume they are equal to zero instead
+            first_delay_samples.append(round(ns_to_ms(max(0, delay_first)), 3))
+            last_delay_samples.append(round(ns_to_ms(max(0, delay_last)), 3))
+
+        asserts.assert_less_equal(
+            max(last_delay_samples),
+            _POLLING_FRAME_LAST_MAX_DELIVERY_DELAY_TOLERANCE_MS,
+            _FAILED_DELIVERY_DELAY_TOLERANCE_EXCEEDED_MSG,
+            {"samples": last_delay_samples}
+        )
+        asserts.assert_less_equal(
+            statistics.mean(last_delay_samples),
+            _POLLING_FRAME_LAST_AVG_DELIVERY_DELAY_TOLERANCE_MS,
+            _FAILED_DELIVERY_DELAY_TOLERANCE_EXCEEDED_MSG,
+            {"samples": last_delay_samples}
+        )
+        asserts.assert_less_equal(
+            max(first_delay_samples),
+            _POLLING_FRAME_FIRST_MAX_DELIVERY_DELAY_TOLERANCE_MS,
+            _FAILED_DELIVERY_DELAY_TOLERANCE_EXCEEDED_MSG,
+            {"samples": first_delay_samples}
+        )
+        asserts.assert_less_equal(
+            statistics.mean(first_delay_samples),
+            _POLLING_FRAME_FIRST_AVG_DELIVERY_DELAY_TOLERANCE_MS,
+            _FAILED_DELIVERY_DELAY_TOLERANCE_EXCEEDED_MSG,
+            {"samples": first_delay_samples}
+        )
 
     def teardown_test(self):
         if hasattr(self, 'emulator') and hasattr(self.emulator, 'nfc_emulator'):
