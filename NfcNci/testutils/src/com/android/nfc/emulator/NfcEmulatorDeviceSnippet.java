@@ -21,6 +21,7 @@ import android.content.Intent;
 import android.nfc.NfcAdapter;
 import android.nfc.cardemulation.CardEmulation;
 import android.nfc.cardemulation.PollingFrame;
+import android.os.SystemClock;
 import android.util.Log;
 
 import androidx.test.platform.app.InstrumentationRegistry;
@@ -436,8 +437,33 @@ public class NfcEmulatorDeviceSnippet extends NfcSnippet {
             Log.e(TAG, "Activity is null.");
             return new PollingFrame[] {};
         }
-        Log.e(TAG, "Activity is not null.");
         return ((PollingFrameEmulatorActivity) mActivity).getPollingFrames();
+    }
+
+    /** Returns a SystemClock monotonic timestamp of first arrived polling frame */
+    @Rpc(description = "Delivery Timestamp of first arrived polling frame")
+    public Long getFirstPollingFrameDeliveryTimestamp() {
+        if (mActivity == null || !(mActivity instanceof PollingFrameEmulatorActivity)) {
+            Log.e(TAG, "Activity is null or not an instance of PollingFrameEmulatorActivity.");
+            return -1L;
+        }
+        return ((PollingFrameEmulatorActivity) mActivity).getFirstPollingFrameDeliveryTimestamp();
+    }
+
+    /** Returns a SystemClock monotonic timestamp of last arrived polling frame */
+    @Rpc(description = "Delivery Timestamp of last arrived polling frame")
+    public Long getLastPollingFrameDeliveryTimestamp() {
+        if (mActivity == null || !(mActivity instanceof PollingFrameEmulatorActivity)) {
+            Log.e(TAG, "Activity is null or not an instance of PollingFrameEmulatorActivity.");
+            return -1L;
+        }
+        return ((PollingFrameEmulatorActivity) mActivity).getLastPollingFrameDeliveryTimestamp();
+    }
+
+    /** Returns current SystemClock monotonic timestamp value */
+    @Rpc(description = "Current SystemClock monotonic timestamp value")
+    public Long getCurrentMonotonicTimestamp() {
+        return SystemClock.elapsedRealtimeNanos();
     }
 
     /** Registers receiver that waits for OFF polling frame */
