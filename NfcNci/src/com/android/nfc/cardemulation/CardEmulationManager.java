@@ -1261,11 +1261,13 @@ public class CardEmulationManager implements RegisteredServicesCache.Callback,
                 routingList.add(mRoutingOptionManager.getOverrideDefaultRoute());
                 routingList.add(mRoutingOptionManager.getOverrideDefaultIsoDepRoute());
                 routingList.add(mRoutingOptionManager.getOverrideDefaultOffHostRoute());
+                routingList.add(mRoutingOptionManager.getDefaultScRoute());
             }
             else {
                 routingList.add(mRoutingOptionManager.getDefaultRoute());
                 routingList.add(mRoutingOptionManager.getDefaultIsoDepRoute());
                 routingList.add(mRoutingOptionManager.getDefaultOffHostRoute());
+                routingList.add(mRoutingOptionManager.getDefaultScRoute());
             }
 
             return routingList.stream()

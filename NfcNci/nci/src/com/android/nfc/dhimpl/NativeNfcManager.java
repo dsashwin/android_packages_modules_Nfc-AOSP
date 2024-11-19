@@ -693,6 +693,10 @@ public class NativeNfcManager implements DeviceHost {
         NfcService.getInstance().storeNativeCrashLogs();
     }
 
+    public native void setNciConfig(int param_id, byte[] param, int length, boolean custom);
+
+    public native boolean setUidAndSak(byte[] uid, int length, int sak);
+
     /** wrappers for values */
     private static final int CAPS_OBSERVE_MODE_UNKNOWN =
             NFC_PROPRIETARY_CAPABILITIES_REPORTED__PASSIVE_OBSERVE_MODE__MODE_UNKNOWN;

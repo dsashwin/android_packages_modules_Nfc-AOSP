@@ -201,6 +201,7 @@ static int NFA_SCREEN_POLLING_TAG_MASK = 0x10;
 bool gIsDtaEnabled = false;
 static bool gObserveModeEnabled = false;
 static int gPartialInitMode = ENABLE_MODE_DEFAULT;
+Mutex gMutexConfig;
 /////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////
 
@@ -1229,6 +1230,12 @@ void static nfaVSCallback(uint8_t event, uint16_t param_len, uint8_t* p_param) {
                 e->CallVoidMethod(nat->manager,
                                   android::gCachedNfcManagerOnRestartRfDiscovery);
         } break;
+        case NCI_ANDROID_SET_UID_AND_SAK: {
+          gVSCmdStatus = p_param[4];
+          LOG(INFO) << StringPrintf("Set uid RSP: status: %x", gVSCmdStatus);
+          SyncEventGuard guard(gNfaVsCommand);
+          gNfaVsCommand.notifyOne();
+        } break;
         default:
           LOG(DEBUG) << StringPrintf("Unknown Android sub opcode %x",
                                      android_sub_opcode);
@@ -1704,7 +1711,7 @@ static void nfcManager_configNfccConfigControl(bool flag) {
         uint8_t nfa_set_config[] = { 0x00 };
 
         nfa_set_config[0] = (flag == true ? 1 : 0);
-
+        gMutexConfig.lock();
         tNFA_STATUS status = NFA_SetConfig(NCI_PARAM_ID_NFCC_CONFIG_CONTROL,
                                            sizeof(nfa_set_config),
                                            &nfa_set_config[0]);
@@ -1712,6 +1719,7 @@ static void nfcManager_configNfccConfigControl(bool flag) {
             LOG(ERROR) << __func__
             << ": Failed to configure NFCC_CONFIG_CONTROL";
         }
+        gMutexConfig.unlock();
     }
 }
 
@@ -2185,14 +2193,17 @@ static void nfcManager_doSetScreenState(JNIEnv* e, jobject o,
   }
 
   if (!sIsAlwaysPolling) {
+    gMutexConfig.lock();
     SyncEventGuard guard(gNfaSetConfigEvent);
     status = NFA_SetConfig(NCI_PARAM_ID_CON_DISCOVERY_PARAM,
                            NCI_PARAM_LEN_CON_DISCOVERY_PARAM, &discovry_param);
     if (status == NFA_STATUS_OK) {
       gNfaSetConfigEvent.wait();
+      gMutexConfig.unlock();
     } else {
       LOG(ERROR) << StringPrintf("%s: Failed to update CON_DISCOVER_PARAM",
                                  __FUNCTION__);
+      gMutexConfig.unlock();
       return;
     }
   }
@@ -2605,7 +2616,123 @@ static void sendRawVsCmdCallback(uint8_t event, uint16_t param_len,
 
   SyncEventGuard guard(gSendRawVsCmdEvent);
   gSendRawVsCmdEvent.notifyOne();
-} /* namespace android */
+}
+/*******************************************************************************
+ **
+ ** Function:        nfcManager_setNciConfig
+ **
+ ** Description:     Set a NCI parameter throught the NFA_SetConfig API.
+ **                  param_id : The param id
+ **                  param : Aid table
+ **                  length : length of the parameter payload
+ **
+ ** Returns:         void
+ **
+ *******************************************************************************/
+static void nfcManager_setNciConfig(JNIEnv* e, jobject o, jint param_id,
+                                    jbyteArray param, jint length,
+                                    jboolean custom) {
+  LOG(INFO) << StringPrintf("%s; enter", __func__);
+  tNFA_STATUS nfaStat = NFA_STATUS_FAILED;
+  bool mustRestartDiscovery = false;
+  uint8_t nfa_set_config[] = {0x00};
+  uint8_t* buf;
+
+  ScopedByteArrayRO bytes(e, param);
+  buf = const_cast<uint8_t*>(reinterpret_cast<const uint8_t*>(&bytes[0]));
+
+  NFA_SetCustomConfig(custom);
+
+  if (android::isDiscoveryStarted()) {
+    // Stop RF discovery
+    android::startRfDiscovery(false);
+    mustRestartDiscovery = true;
+  }
+
+  {
+    SyncEventGuard guard(gNfaSetConfigEvent);
+    android::gMutexConfig.lock();
+    nfaStat = NFA_SetConfig(param_id, length, buf);
+    if (nfaStat == NFA_STATUS_OK) {
+      gNfaSetConfigEvent.wait();  // wait for NFA_DM_SET_CONFIG_EVT
+    } else {
+      LOG(ERROR) << StringPrintf("%s; NFA_SetConfig() failed; error=0x%X",
+                                 __func__, nfaStat);
+    }
+    android::gMutexConfig.unlock();
+  }
+
+  if (mustRestartDiscovery) {
+    // Start RF discovery
+    android::startRfDiscovery(true);
+  }
+}
+
+/*******************************************************************************
+ **
+ ** Function:        nfcManager_SetUidAndSak
+ **
+ ** Description:     Set a UID.
+ **
+ ** Returns:         void
+ **
+ *******************************************************************************/
+static jboolean nfcManager_setUidAndSak(JNIEnv* e, jobject o, jbyteArray uid,
+                                        jint uid_length, jint sak) {
+  LOG(INFO) << StringPrintf("%s; enter", __func__);
+  tNFA_STATUS nfaStat = NFA_STATUS_FAILED;
+  bool mustRestartDiscovery = false;
+  uint8_t* buf;
+
+  ScopedByteArrayRO bytes(e, uid);
+  buf = const_cast<uint8_t*>(reinterpret_cast<const uint8_t*>(&bytes[0]));
+
+  if (android::isDiscoveryStarted()) {
+    // Stop RF discovery
+    android::startRfDiscovery(false);
+    mustRestartDiscovery = true;
+  }
+
+  uint8_t* cmd = (uint8_t*)malloc(uid_length + 7);
+  cmd[0] = NCI_ANDROID_SET_UID_AND_SAK;
+  cmd[1] = 0x2;  // Nb of params to set
+  cmd[2] = 0x1;  // TYPE_UID
+  cmd[3] = uid_length;
+  if (uid_length != 0) {
+    memcpy(cmd + 4, buf, sizeof(buf));
+  }
+  cmd[4 + uid_length] = 0x2;  // TYPE_SAK
+  cmd[5 + uid_length] = 0x1;
+  cmd[6 + uid_length] = sak;
+  {
+    SyncEventGuard guard(gNfaVsCommand);
+    tNFA_STATUS status = NFA_SendVsCommand(NCI_MSG_PROP_ANDROID, uid_length + 7,
+                                           cmd, nfaVSCallback);
+
+    if (status == NFA_STATUS_OK) {
+      if (!gNfaVsCommand.wait(1000)) {
+        LOG(ERROR) << StringPrintf("%s: Timed out waiting for a response",
+                                   __FUNCTION__);
+        gVSCmdStatus = NFA_STATUS_FAILED;
+      }
+    } else {
+      LOG(DEBUG) << StringPrintf("%s: Failed to send command", __FUNCTION__);
+      gVSCmdStatus = NFA_STATUS_FAILED;
+    }
+  }
+
+  if (mustRestartDiscovery) {
+    // Start RF discovery
+    android::startRfDiscovery(true);
+  }
+
+  if (gVSCmdStatus == NFA_STATUS_OK)
+    return true;
+  else
+    return false;
+}
+
+/* namespace android */
 
 /*****************************************************************************
 **
@@ -2715,6 +2842,8 @@ static JNINativeMethod gMethods[] = {
     {"setFirmwareExitFrameTable", "([Lcom/android/nfc/ExitFrame;[B)Z",
      (void*)nfcManager_setFirmwareExitFrameTable},
     {"doRestartRfDiscovery", "()V", (void*)nfcManager_restartRfDiscovery},
+    {"setNciConfig", "(I[BIZ)V", (void*)nfcManager_setNciConfig},
+    {"setUidAndSak", "([BII)Z", (void*)nfcManager_setUidAndSak},
 };
 
 /*******************************************************************************
@@ -2836,6 +2965,7 @@ void startStopPolling(bool isStartPolling) {
   LOG(DEBUG) << StringPrintf("%s: enter; isStart=%u", __func__, isStartPolling);
 
   if (NFC_GetNCIVersion() >= NCI_VERSION_2_0) {
+    gMutexConfig.lock();
     SyncEventGuard guard(gNfaSetConfigEvent);
     if (isStartPolling) {
       discovry_param =
@@ -2852,6 +2982,7 @@ void startStopPolling(bool isStartPolling) {
       LOG(ERROR) << StringPrintf("%s: Failed to update CON_DISCOVER_PARAM",
                                  __FUNCTION__);
     }
+    gMutexConfig.unlock();
   } else {
     startRfDiscovery(false);
     if (isStartPolling)
