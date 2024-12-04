@@ -346,6 +346,9 @@ public class HostEmulationManagerTest {
         PollingFrame frame4 =
                 new PollingFrame(PollingFrame.POLLING_LOOP_TYPE_OFF, null, 0, 0, false);
         mHostEmulationManager.mPaymentService = mMessenger;
+        IBinder binder = mock(IBinder.class);
+        when(mMessenger.getBinder()).thenReturn(binder);
+        when(binder.pingBinder()).thenReturn(true);
         mHostEmulationManager.mPaymentServiceName = WALLET_PAYMENT_SERVICE;
 
         mHostEmulationManager.onPollingLoopDetected(List.of(frame1, frame2, frame3, frame4));
@@ -729,6 +732,7 @@ public class HostEmulationManagerTest {
         mHostEmulationManager.mActiveServiceName = WALLET_PAYMENT_SERVICE;
         mHostEmulationManager.mActiveService = mMessenger;
         when(mMessenger.getBinder()).thenReturn(binder);
+        when(binder.pingBinder()).thenReturn(true);
         mHostEmulationManager.mPaymentServiceBound = true;
         mHostEmulationManager.mPaymentServiceName = WALLET_PAYMENT_SERVICE;
         mHostEmulationManager.mPaymentService = mMessenger;
@@ -878,6 +882,7 @@ public class HostEmulationManagerTest {
         mHostEmulationManager.mActiveServiceName = WALLET_PAYMENT_SERVICE;
         mHostEmulationManager.mActiveService = mMessenger;
         when(mMessenger.getBinder()).thenReturn(binder);
+        when(binder.pingBinder()).thenReturn(true);
         mHostEmulationManager.mPaymentServiceBound = true;
         mHostEmulationManager.mPaymentServiceName = WALLET_PAYMENT_SERVICE;
         mHostEmulationManager.mPaymentService = mMessenger;

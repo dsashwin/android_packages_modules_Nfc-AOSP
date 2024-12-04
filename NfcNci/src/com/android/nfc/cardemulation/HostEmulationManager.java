@@ -999,9 +999,15 @@ public class HostEmulationManager {
         ComponentNameAndUser newServiceAndUser = new ComponentNameAndUser(userId, service);
 
         if (mPaymentServiceName != null && mPaymentServiceName.equals(service)
-                && mPaymentServiceUserId == userId) {
+                && mPaymentServiceUserId == userId && mPaymentService != null) {
             Log.d(TAG, "Service already bound as payment service.");
-            return mPaymentService;
+             if (mPaymentService.getBinder().pingBinder()) {
+                return mPaymentService;
+            } else {
+                Log.wtf(TAG, "Payment service binder isn't responding, rebinding");
+                bindPaymentServiceLocked(preferredPaymentUserId, mPaymentServiceName);
+                return null;
+            }
         } else if (!mPaymentServiceBound && preferredPaymentServiceName != null
                 && preferredPaymentServiceName.equals(service)
                 && preferredPaymentUserId == userId) {
