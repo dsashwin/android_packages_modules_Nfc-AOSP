@@ -230,22 +230,29 @@ POLLING_FRAMES_TYPE_B_SPECIAL = [
     #   WUPB, AFI 0x00, TS 0x00
     PollingFrameTestCase(_B, "050008", ["B"]),
     # 1.2) Different AFI values
-    #   REQB, AFI 0x01, TS 0x00
+    #   REQB, AFI 0x01, TS 0x00; Transit
     PollingFrameTestCase(_B, "050100", ["B"]),
-    #   WUPB, AFI 0x02, TS 0x00
+    #   WUPB, AFI 0x02, TS 0x00; Financial
     PollingFrameTestCase(_B, "050208", ["B"]),
+    #   REQB, AFI 0x03, TS 0x00; Identification
+    PollingFrameTestCase(_B, "050300", ["B"]),
     # 1.3) Different Timeslot counts
     #   REQB, AFI 0x00, TS 0x01 (2)
     PollingFrameTestCase(_B, "050001", ["B"]),
     #   WUPB, AFI 0x00, TS 0x02 (4)
     PollingFrameTestCase(_B, "05000a", ["B"]),
+    # 1.4) Non-default AFI and Timeslot values
+    #   REQB, AFI 0x01, TS 0x01 (2)
+    PollingFrameTestCase(_B, "050101", ["B"]),
+    #   WUPB, AFI 0x02, TS 0x02 (4)
+    PollingFrameTestCase(_B, "05020a", ["B"]),
 ]
 # 3)
 POLLING_FRAMES_TYPE_B_NOCRC = [
-    PollingFrameTestCase(_B_NOCRC, "aa", ["U"]),
-    PollingFrameTestCase(_B_NOCRC, "55aa", ["U"]),
-    PollingFrameTestCase(_B_NOCRC, "aa55aa", ["U"]),
-    PollingFrameTestCase(_B_NOCRC, "55aa55aa", ["U"]),
+    PollingFrameTestCase(_B_NOCRC, "aa", ["U"], ["aa"], [""]),
+    PollingFrameTestCase(_B_NOCRC, "55aa", ["U"], ["55aa"], [""]),
+    PollingFrameTestCase(_B_NOCRC, "aa55aa", ["U"], ["aa55aa"], ["aa"]),
+    PollingFrameTestCase(_B_NOCRC, "55aa55aa", ["U"], ["55aa55aa"], ["55aa"]),
 ]
 # 4)
 POLLING_FRAMES_TYPE_B_LONG = [
