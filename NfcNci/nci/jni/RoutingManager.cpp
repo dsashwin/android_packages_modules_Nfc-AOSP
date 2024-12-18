@@ -147,7 +147,6 @@ RoutingManager::RoutingManager()
   mNfcFOnDhHandle = NFA_HANDLE_INVALID;
 
   mDeinitializing = false;
-  mEeInfoChanged = false;
 }
 
 /*******************************************************************************
@@ -209,14 +208,8 @@ bool RoutingManager::initialize(nfc_jni_native_data* native) {
   if (nfaStat != NFA_STATUS_OK)
     LOG(ERROR) << fn << "Failed to register wildcard AID for DH";
 
-  updateRoutingTable();
   //Trigger RT update
   mEeInfoChanged = true;
-
-  // For startup case with NFC secure enabled.
-  if (mSecureNfcEnabled) {
-    NFA_SetNfcSecure(mSecureNfcEnabled);
-  }
 
   return true;
 }
@@ -233,143 +226,6 @@ bool RoutingManager::initialize(nfc_jni_native_data* native) {
 RoutingManager& RoutingManager::getInstance() {
   static RoutingManager manager;
   return manager;
-}
-
-/*******************************************************************************
-**
-** Function:        enableRoutingToHost
-**
-** Description:     enabling the routing for HCE
-**
-** Returns:         None
-**
-*******************************************************************************/
-void RoutingManager::enableRoutingToHost() {
-  static const char fn[] = "RoutingManager::enableRoutingToHost()";
-  tNFA_STATUS nfaStat;
-  SyncEventGuard guard(mRoutingEvent);
-
-  // Default routing for T3T protocol
-  if (!mIsScbrSupported && mDefaultEe == NFC_DH_ID) {
-    nfaStat = NFA_EeSetDefaultProtoRouting(NFC_DH_ID, NFA_PROTOCOL_MASK_T3T, 0,
-                                           0, 0, 0, 0);
-    if (nfaStat == NFA_STATUS_OK)
-      mRoutingEvent.wait();
-    else
-      LOG(ERROR) << fn << "Fail to set default proto routing for T3T";
-  }
-
-  // Default routing for IsoDep protocol
-  tNFA_PROTOCOL_MASK protoMask = NFA_PROTOCOL_MASK_ISO_DEP;
-  if (mDefaultIsoDepRoute == NFC_DH_ID) {
-    nfaStat = NFA_EeSetDefaultProtoRouting(
-        NFC_DH_ID, protoMask, 0, 0, mSecureNfcEnabled ? 0 : protoMask, 0, 0);
-    if (nfaStat == NFA_STATUS_OK)
-      mRoutingEvent.wait();
-    else
-      LOG(ERROR) << fn << "Fail to set default proto routing for IsoDep";
-  }
-
-  // Route Nfc-A to host if we don't have a SE
-  tNFA_TECHNOLOGY_MASK techMask = NFA_TECHNOLOGY_MASK_A;
-  if ((mHostListenTechMask & NFA_TECHNOLOGY_MASK_A) &&
-      (mSeTechMask & NFA_TECHNOLOGY_MASK_A) == 0) {
-    nfaStat = NFA_EeSetDefaultTechRouting(
-        NFC_DH_ID, techMask, 0, 0, mSecureNfcEnabled ? 0 : techMask,
-        mSecureNfcEnabled ? 0 : techMask, mSecureNfcEnabled ? 0 : techMask);
-    if (nfaStat == NFA_STATUS_OK)
-      mRoutingEvent.wait();
-    else
-      LOG(ERROR) << fn << "Fail to set default tech routing for Nfc-A";
-  }
-
-  // Route Nfc-B to host if we don't have a SE
-  techMask = NFA_TECHNOLOGY_MASK_B;
-  if ((mHostListenTechMask & NFA_TECHNOLOGY_MASK_B) &&
-      (mSeTechMask & NFA_TECHNOLOGY_MASK_B) == 0) {
-    nfaStat = NFA_EeSetDefaultTechRouting(
-        NFC_DH_ID, techMask, 0, 0, mSecureNfcEnabled ? 0 : techMask,
-        mSecureNfcEnabled ? 0 : techMask, mSecureNfcEnabled ? 0 : techMask);
-    if (nfaStat == NFA_STATUS_OK)
-      mRoutingEvent.wait();
-    else
-      LOG(ERROR) << fn << "Fail to set default tech routing for Nfc-B";
-  }
-
-  // Route Nfc-F to host if we don't have a SE
-  techMask = NFA_TECHNOLOGY_MASK_F;
-  if ((mHostListenTechMask & NFA_TECHNOLOGY_MASK_F) &&
-      (mSeTechMask & NFA_TECHNOLOGY_MASK_F) == 0) {
-    nfaStat = NFA_EeSetDefaultTechRouting(
-        NFC_DH_ID, techMask, 0, 0, mSecureNfcEnabled ? 0 : techMask,
-        mSecureNfcEnabled ? 0 : techMask, mSecureNfcEnabled ? 0 : techMask);
-    if (nfaStat == NFA_STATUS_OK)
-      mRoutingEvent.wait();
-    else
-      LOG(ERROR) << fn << "Fail to set default tech routing for Nfc-F";
-  }
-}
-
-/*******************************************************************************
-**
-** Function:        Disabling the routing for HCE
-**
-** Returns:         None
-**
-*******************************************************************************/
-void RoutingManager::disableRoutingToHost() {
-  static const char fn[] = "RoutingManager::disableRoutingToHost()";
-  tNFA_STATUS nfaStat;
-  SyncEventGuard guard(mRoutingEvent);
-
-  // Clear default routing for IsoDep protocol
-  if (mDefaultIsoDepRoute == NFC_DH_ID) {
-    nfaStat =
-        NFA_EeClearDefaultProtoRouting(NFC_DH_ID, NFA_PROTOCOL_MASK_ISO_DEP);
-    if (nfaStat == NFA_STATUS_OK)
-      mRoutingEvent.wait();
-    else
-      LOG(ERROR) << fn << "Fail to clear default proto routing for IsoDep";
-  }
-
-  // Clear default routing for Nfc-A technology if we don't have a SE
-  if ((mHostListenTechMask & NFA_TECHNOLOGY_MASK_A) &&
-      (mSeTechMask & NFA_TECHNOLOGY_MASK_A) == 0) {
-    nfaStat = NFA_EeClearDefaultTechRouting(NFC_DH_ID, NFA_TECHNOLOGY_MASK_A);
-    if (nfaStat == NFA_STATUS_OK)
-      mRoutingEvent.wait();
-    else
-      LOG(ERROR) << fn << "Fail to clear default tech routing for Nfc-A";
-  }
-
-  // Clear default routing for Nfc-B technology if we don't have a SE
-  if ((mHostListenTechMask & NFA_TECHNOLOGY_MASK_B) &&
-      (mSeTechMask & NFA_TECHNOLOGY_MASK_B) == 0) {
-    nfaStat = NFA_EeClearDefaultTechRouting(NFC_DH_ID, NFA_TECHNOLOGY_MASK_B);
-    if (nfaStat == NFA_STATUS_OK)
-      mRoutingEvent.wait();
-    else
-      LOG(ERROR) << fn << "Fail to clear default tech routing for Nfc-B";
-  }
-
-  // Clear default routing for Nfc-F technology if we don't have a SE
-  if ((mHostListenTechMask & NFA_TECHNOLOGY_MASK_F) &&
-      (mSeTechMask & NFA_TECHNOLOGY_MASK_F) == 0) {
-    nfaStat = NFA_EeClearDefaultTechRouting(NFC_DH_ID, NFA_TECHNOLOGY_MASK_F);
-    if (nfaStat == NFA_STATUS_OK)
-      mRoutingEvent.wait();
-    else
-      LOG(ERROR) << fn << "Fail to clear default tech routing for Nfc-F";
-  }
-
-  // Clear default routing for T3T protocol
-  if (!mIsScbrSupported && mDefaultEe == NFC_DH_ID) {
-    nfaStat = NFA_EeClearDefaultProtoRouting(NFC_DH_ID, NFA_PROTOCOL_MASK_T3T);
-    if (nfaStat == NFA_STATUS_OK)
-      mRoutingEvent.wait();
-    else
-      LOG(ERROR) << fn << "Fail to clear default proto routing for T3T";
-  }
 }
 
 /*******************************************************************************
@@ -399,7 +255,7 @@ bool RoutingManager::isTypeATypeBTechSupportedInEe(tNFA_HANDLE eeHandle) {
     }
   }
   LOG(WARNING) << StringPrintf(
-      "%s; Route does not support A/B, using default: ", fn);
+      "%s; Route does not support A/B, using DH as default", fn);
   return false;
 }
 
@@ -416,8 +272,17 @@ bool RoutingManager::isTypeATypeBTechSupportedInEe(tNFA_HANDLE eeHandle) {
 bool RoutingManager::addAidRouting(const uint8_t* aid, uint8_t aidLen,
                                    int route, int aidInfo, int power) {
   static const char fn[] = "RoutingManager::addAidRouting";
-  LOG(DEBUG) << fn << ": enter";
   uint8_t powerState = 0x01;
+
+  LOG(DEBUG) << StringPrintf(
+      "%s; enter, aidLen=%d, route=%02x, aidInfo=%02x, power=%02x", fn, aidLen,
+      route, aidInfo, power);
+
+  if (route != NFC_DH_ID &&
+      !isTypeATypeBTechSupportedInEe(route | NFA_HANDLE_GROUP_EE)) {
+    route = NFC_DH_ID;
+  }
+
   if (!mSecureNfcEnabled) {
     if (power == 0x00) {
       powerState = (route != 0x00) ? mOffHostAidRoutingPowerState : 0x11;
@@ -426,6 +291,7 @@ bool RoutingManager::addAidRouting(const uint8_t* aid, uint8_t aidLen,
           (route != 0x00) ? mOffHostAidRoutingPowerState & power : power;
     }
   }
+
   SyncEventGuard guard(mAidAddRemoveEvent);
   mAidRoutingConfigured = false;
   tNFA_STATUS nfaStat =
@@ -434,7 +300,6 @@ bool RoutingManager::addAidRouting(const uint8_t* aid, uint8_t aidLen,
     mAidAddRemoveEvent.wait();
   }
   if (mAidRoutingConfigured) {
-    LOG(DEBUG) << fn << ": routed AID";
     return true;
   } else {
     LOG(ERROR) << fn << ": failed to route AID";
@@ -471,7 +336,6 @@ bool RoutingManager::removeAidRouting(const uint8_t* aid, uint8_t aidLen) {
     mAidAddRemoveEvent.wait();
   }
   if (mAidRoutingConfigured) {
-    LOG(DEBUG) << fn << ": removed AID";
     return true;
   } else {
     LOG(WARNING) << fn << ": failed to remove AID";
@@ -492,18 +356,19 @@ bool RoutingManager::removeAidRouting(const uint8_t* aid, uint8_t aidLen) {
 tNFA_STATUS RoutingManager::commitRouting() {
   static const char fn[] = "RoutingManager::commitRouting";
   tNFA_STATUS nfaStat = 0;
-  LOG(DEBUG) << fn;
-  if (mEeInfoChanged) {
+  if (mAidRoutingConfigured || mEeInfoChanged) {
     LOG(DEBUG) << StringPrintf("%s: RT update needed", fn);
-    clearRoutingEntry(CLEAR_PROTOCOL_ENTRIES | CLEAR_TECHNOLOGY_ENTRIES);
-    updateRoutingTable();
-    mEeInfoChanged = false;
-  }
-  {
-    SyncEventGuard guard(mEeUpdateEvent);
-    nfaStat = NFA_EeUpdateNow();
-    if (nfaStat == NFA_STATUS_OK) {
-      mEeUpdateEvent.wait();  // wait for NFA_EE_UPDATED_EVT
+    if (mEeInfoChanged) {
+      clearRoutingEntry(CLEAR_PROTOCOL_ENTRIES | CLEAR_TECHNOLOGY_ENTRIES);
+      updateRoutingTable();
+      mEeInfoChanged = false;
+    }
+    {
+      SyncEventGuard guard(mEeUpdateEvent);
+      nfaStat = NFA_EeUpdateNow();
+      if (nfaStat == NFA_STATUS_OK) {
+        mEeUpdateEvent.wait();  // wait for NFA_EE_UPDATED_EVT
+      }
     }
   }
   return nfaStat;
@@ -919,8 +784,8 @@ void RoutingManager::updateRoutingTable() {
 *******************************************************************************/
 void RoutingManager::updateIsoDepProtocolRoute(int route) {
   static const char fn[] = "RoutingManager::updateIsoDepProtocolRoute";
-  tNFA_PROTOCOL_MASK protoMask = NFA_PROTOCOL_MASK_ISO_DEP;
-  tNFA_STATUS nfaStat;
+  LOG(DEBUG) << StringPrintf("%s; New default ISO-DEP route: 0x%x", fn,
+                             route);
   mEeInfoChanged = true;
   mDefaultIsoDepRoute = route;
 }
@@ -1005,6 +870,8 @@ void RoutingManager::updateDefaultProtocolRoute() {
 *******************************************************************************/
 void RoutingManager::updateDefaultRoute() {
   static const char fn[] = "RoutingManager::updateDefaultRoute";
+  int defaultAidRoute = mDefaultEe;
+
   if (NFC_GetNCIVersion() != NCI_VERSION_2_0) return;
 
   LOG(DEBUG) << StringPrintf("%s; Default SC route: 0x%x", fn, mDefaultSysCodeRoute);
@@ -1026,25 +893,20 @@ void RoutingManager::updateDefaultRoute() {
     mIsScbrSupported = true;
   }
 
-
-  LOG(DEBUG) << StringPrintf("%s; Default AID route: 0x%x", fn, mDefaultEe);
+  LOG(DEBUG) << StringPrintf("%s; Default AID route: 0x%x", fn, defaultAidRoute);
 
   // Register zero lengthy Aid for default Aid Routing
-  if (mDefaultEe != mDefaultIsoDepRoute) {
     if ((mDefaultEe != NFC_DH_ID) &&
         (!isTypeATypeBTechSupportedInEe(mDefaultEe | NFA_HANDLE_GROUP_EE))) {
-      LOG(WARNING)
-          << fn << ": mDefaultEE Doesn't support either Tech A/B. Returning...";
-      return;
+      defaultAidRoute = NFC_DH_ID;
     }
     uint8_t powerState = 0x01;
     if (!mSecureNfcEnabled)
-      powerState = (mDefaultEe != 0x00) ? mOffHostAidRoutingPowerState : 0x11;
-    nfaStat = NFA_EeAddAidRouting(mDefaultEe, 0, NULL, powerState,
+      powerState = (defaultAidRoute != 0x00) ? mOffHostAidRoutingPowerState : 0x11;
+    nfaStat = NFA_EeAddAidRouting(defaultAidRoute, 0, NULL, powerState,
                                   AID_ROUTE_QUAL_PREFIX);
     if (nfaStat != NFA_STATUS_OK)
       LOG(ERROR) << fn << ": failed to register zero length AID";
-  }
 }
 
 /*******************************************************************************
@@ -1108,21 +970,25 @@ tNFA_TECHNOLOGY_MASK RoutingManager::updateEeTechRouteSetting() {
         mEeInfo.ee_disc_info[i].lf_protocol,
         mEeInfo.ee_disc_info[i].lbp_protocol);
 
-    if ((mDefaultOffHostRoute != 0) &&
+    if ((mDefaultOffHostRoute != NFC_DH_ID) &&
         (eeHandle == (mDefaultOffHostRoute | NFA_HANDLE_GROUP_EE))) {
       offHostRouteFound = true;
-      if (mEeInfo.ee_disc_info[i].la_protocol != 0)
+      if (mEeInfo.ee_disc_info[i].la_protocol != 0) {
         seTechMask |= NFA_TECHNOLOGY_MASK_A;
-      if (mEeInfo.ee_disc_info[i].lb_protocol != 0)
+      }
+      if (mEeInfo.ee_disc_info[i].lb_protocol != 0) {
         seTechMask |= NFA_TECHNOLOGY_MASK_B;
+      }
     }
-    if ((mDefaultFelicaRoute != 0) &&
+
+    if ((mDefaultFelicaRoute != NFC_DH_ID) &&
         (eeHandle == (mDefaultFelicaRoute | NFA_HANDLE_GROUP_EE))) {
       felicaRouteFound = true;
-      if (mEeInfo.ee_disc_info[i].lf_protocol != 0)
+      if (mEeInfo.ee_disc_info[i].lf_protocol != 0) {
         seTechMask |= NFA_TECHNOLOGY_MASK_F;
-      else
+      } else {
         defaultFelicaRoute = NFC_DH_ID;
+      }
     }
 
     // If OFFHOST_LISTEN_TECH_MASK exists,
@@ -1377,7 +1243,9 @@ void RoutingManager::nfaEeCallback(tNFA_EE_EVT event,
     } break;
 
     case NFA_EE_UPDATED_EVT: {
-      LOG(DEBUG) << StringPrintf("%s: NFA_EE_UPDATED_EVT", fn);
+      LOG(DEBUG)
+          << StringPrintf("%s; NFA_EE_UPDATED_EVT", fn);
+      routingManager.mAidRoutingConfigured = false;
       SyncEventGuard guard(routingManager.mEeUpdateEvent);
       routingManager.mEeUpdateEvent.notifyOne();
     } break;
