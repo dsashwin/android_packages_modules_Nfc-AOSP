@@ -7,7 +7,7 @@ cc_library_static {
     name: "libnfc_nci_jni_static",
     defaults: ["libnfc_nci_jni_defaults"],
     visibility: [
-        "//packages/apps/Nfc/nci/jni",
+        "//packages/modules/Nfc/NfcNci/nci/jni",
         "//packages/modules/Nfc:__subpackages__",
     ],
 }
@@ -100,7 +100,7 @@ cc_defaults {
     min_sdk_version: "35", // Make it 36 once available.
     visibility: [
         "//cts:__subpackages__",
-        "//packages/apps/Nfc:__subpackages__",
+        "//packages/modules/Nfc/NfcNci:__subpackages__",
         "//packages/modules/Nfc:__subpackages__",
     ],
 }
