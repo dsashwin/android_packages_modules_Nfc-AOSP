@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74beaf8e_a44dbd5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3601933
+      },
+      "writtenOn": "2024-12-24T01:33:07Z",
+      "side": 1,
+      "message": "Dear Google Engineer,\n\nThank you for taking the time to inform us of this change via email. This shows respect for open source contributors, best wishes.\n\n\nPlease help review this change in your free time, thanks,🌻.",
+      "revId": "ec64cf389a751d592687540efc3a8ce545c56f8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
