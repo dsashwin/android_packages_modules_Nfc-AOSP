@@ -19,6 +19,8 @@ android_test {
     static_libs: [
         "androidx.test.core",
         "androidx.test.rules",
+        "androidx.test.espresso.core",
+        "androidx.test.espresso.intents-nodeps"
         "androidx.test.ext.junit",
         "com.android.nfc.flags-aconfig-java",
         "mockito-target-extended-minus-junit4",
