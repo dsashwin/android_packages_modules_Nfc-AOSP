@@ -1565,6 +1565,12 @@ void nfc_ncif_proc_reset_rsp(uint8_t* p, bool is_ntf) {
       LOG(VERBOSE) << StringPrintf(" CORE_RESET_NTF nci_version%x",
                                  nfc_cb.nci_version);
       status = NCI_STATUS_OK;
+    } else if (status == 0xbb) {
+      LOG(ERROR) << StringPrintf(
+          "CORE_RESET_NTF Received status nfc_state : 0x%x : 0x%x", status,
+          nfc_cb.nfc_state);
+      storeNfcSnoopLogs("/data/misc/nfc/logs/native_crash_logs", 1024);
+      return;
     } else {
       /* CORE_RESET_NTF received error case , trigger recovery*/
       LOG(ERROR) << StringPrintf(
