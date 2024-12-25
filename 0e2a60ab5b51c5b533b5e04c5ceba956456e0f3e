@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65539154_2fff5901",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2024-12-25T16:24:16Z",
+      "side": 1,
+      "message": "See the feedback here: aosp/3341960. This causes breakage on other OEM devices.",
+      "revId": "0e2a60ab5b51c5b533b5e04c5ceba956456e0f3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
