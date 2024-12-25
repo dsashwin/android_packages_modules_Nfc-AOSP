@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "572b82be_97286e33",
+        "filename": "libnfc-nci/src/nfc/nfc/nfc_ncif.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1568,
+      "author": {
+        "id": 1306902
+      },
+      "writtenOn": "2024-12-25T10:20:06Z",
+      "side": 1,
+      "message": "We need to define a standard status code for crash.",
+      "range": {
+        "startLine": 1568,
+        "startChar": 25,
+        "endLine": 1568,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0aee98bc_8ab8bd3e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "libnfc-nci/src/nfc/nfc/nfc_ncif.cc",
+              "range": {
+                "startLine": 1568,
+                "startChar": 0,
+                "endLine": 1569,
+                "endChar": 0
+              },
+              "replacement": "    } else if (status \u003d\u003d NCI_STATUS_CRASH) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "760c900188004f8ce898cb20e4c5584f19eed89c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c285c9ea_ffdee184",
+        "filename": "libnfc-nci/src/nfc/nfc/nfc_ncif.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1572,
+      "author": {
+        "id": 1306902
+      },
+      "writtenOn": "2024-12-25T10:20:06Z",
+      "side": 1,
+      "message": "#define DEFAULT_CRASH_LOGS_PATH \"/data/misc/nfc/logs/nfcsnoop_nci_logs\"",
+      "range": {
+        "startLine": 1572,
+        "startChar": 25,
+        "endLine": 1572,
+        "endChar": 45
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bc8b6007_ce443591",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "libnfc-nci/src/nfc/nfc/nfc_ncif.cc",
+              "range": {
+                "startLine": 53,
+                "startChar": 0,
+                "endLine": 53,
+                "endChar": 0
+              },
+              "replacement": "#define DEFAULT_CRASH_LOGSNFCSNOOP_PATH \"/data/misc/nfc/logs/nfcsnoop_nci_logs\"\n"
+            },
+            {
+              "path": "libnfc-nci/src/nfc/nfc/nfc_ncif.cc",
+              "range": {
+                "startLine": 1572,
+                "startChar": 0,
+                "endLine": 1573,
+                "endChar": 0
+              },
+              "replacement": "      storeNfcSnoopLogs(DEFAULT_CRASH_LOGSNFCSNOOP_PATH, 1024);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "760c900188004f8ce898cb20e4c5584f19eed89c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
