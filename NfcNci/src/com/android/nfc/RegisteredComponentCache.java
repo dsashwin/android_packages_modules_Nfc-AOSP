@@ -179,8 +179,7 @@ public class RegisteredComponentCache {
         }
         ArrayList<ComponentInfo> components = new ArrayList<ComponentInfo>();
         List<ResolveInfo> resolveInfos = pm.queryIntentActivitiesAsUser(new Intent(mAction),
-                ResolveInfoFlags.of(GET_META_DATA
-                        | MATCH_CLONE_PROFILE),
+                ResolveInfoFlags.of(GET_META_DATA),
                 UserHandle.of(ActivityManager.getCurrentUser()));
         for (ResolveInfo resolveInfo : resolveInfos) {
             try {
