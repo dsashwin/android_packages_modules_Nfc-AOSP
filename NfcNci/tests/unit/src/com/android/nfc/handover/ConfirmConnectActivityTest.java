@@ -46,8 +46,7 @@ public class ConfirmConnectActivityTest {
 
     @Test
     public void testOnCreate_createAlertDialog() {
-        Intent intent = new Intent(context,
-                ConfirmConnectActivity.class);
+        Intent intent = getIntent();
         BluetoothDevice mockDevice = BluetoothAdapter.getDefaultAdapter()
                 .getRemoteDevice("00:11:22:33:44:55");
         intent.putExtra(BluetoothDevice.EXTRA_DEVICE, mockDevice);
@@ -63,8 +62,7 @@ public class ConfirmConnectActivityTest {
 
     @Test
     public void testOnCreate_NullBtDeviceFinishActivity() {
-        Intent intent = new Intent(context,
-                ConfirmConnectActivity.class);
+        Intent intent = getIntent();
         intent.putExtra(BluetoothDevice.EXTRA_DEVICE, (android.os.Parcelable) null);
         intent.putExtra(BluetoothDevice.EXTRA_NAME, "Mock Device");
 
@@ -75,8 +73,7 @@ public class ConfirmConnectActivityTest {
 
     @Test
     public void testOnDestroy() {
-        Intent intent = new Intent(context,
-                ConfirmConnectActivity.class);
+        Intent intent = getIntent();
         BluetoothDevice mockDevice = BluetoothAdapter.getDefaultAdapter()
                 .getRemoteDevice("00:11:22:33:44:55");
         intent.putExtra(BluetoothDevice.EXTRA_DEVICE, mockDevice);
@@ -86,5 +83,10 @@ public class ConfirmConnectActivityTest {
             scenario.onActivity(Activity::finish);
             assertThat(scenario.getState()).isAtLeast(Lifecycle.State.DESTROYED);
         }
+    }
+
+    private Intent getIntent() {
+        Intent intent = new Intent().setClassName("com.android.nfc", "ConfirmConnectActivity");
+        return intent;
     }
 }
