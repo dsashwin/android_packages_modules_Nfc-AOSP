@@ -174,7 +174,8 @@ public class AppChooserActivityTest {
   }
 
   private Intent getIntent(boolean isPayment, boolean withFailedComponent, boolean withServices) {
-    Intent intent = new Intent(context, AppChooserActivity.class);
+    Intent intent = new Intent().setClassName(
+          "com.android.nfc.cardemulation", "AppChooserActivity");
     if (isPayment) {
       intent.putExtra(EXTRA_CATEGORY, CATEGORY_PAYMENT);
     } else {
