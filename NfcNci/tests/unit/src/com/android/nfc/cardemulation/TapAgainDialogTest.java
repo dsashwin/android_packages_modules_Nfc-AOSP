@@ -96,7 +96,8 @@ public class TapAgainDialogTest {
 
   private Intent getStartIntent() {
     Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
-    Intent intent = new Intent(context, TapAgainDialog.class);
+    Intent intent = new Intent(context);
+    intent.setClass("com.android.nfc.cardemulation", "TapAgainDialog");
     intent.putExtra(EXTRA_CATEGORY, "");
 
     ServiceInfo serviceInfo = new ServiceInfo();
