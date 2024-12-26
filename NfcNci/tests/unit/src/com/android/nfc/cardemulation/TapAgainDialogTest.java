@@ -96,6 +96,7 @@ public class TapAgainDialogTest {
 
   private Intent getStartIntent() {
     Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
+    Intent intent = new Intent(context);
     Intent intent = new Intent(context, TapAgainDialog.class);
     intent.putExtra(EXTRA_CATEGORY, "");
 
