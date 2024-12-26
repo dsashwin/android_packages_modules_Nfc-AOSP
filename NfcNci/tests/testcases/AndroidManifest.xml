@@ -22,6 +22,8 @@
     <uses-permission android:name="android.permission.NFC_PREFERRED_PAYMENT_INFO" />
     <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" />
     <uses-permission android:name="android.permission.INTERACT_ACROSS_USERS"/>
+    <uses-permission android:name="android.permission.NFC_SET_CONTROLLER_ALWAYS_ON"/>
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
     <queries>
         <package android:name="com.android.test.foregroundnfc" />
         <package android:name="com.android.test.walletroleholder" />
@@ -57,6 +59,9 @@
                 <action android:name="android.nfc.test.PollingLoopFired" />
             </intent-filter>
         </receiver>
+    </application>
+    <application android:debuggable="true">
+        <uses-library android:name="android.test.runner" />
     </application>
     <!-- This is a self-instrumenting test package. -->
     <instrumentation android:name="androidx.test.runner.AndroidJUnitRunner"
