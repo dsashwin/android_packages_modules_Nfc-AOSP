@@ -42,6 +42,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82abf15f_d5159927",
+        "filename": "libnfc-nci/src/adaptation/NfcAdaptation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 3136400
+      },
+      "writtenOn": "2024-12-26T06:53:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe93ec01_40de2834",
+      "range": {
+        "startLine": 72,
+        "startChar": 53,
+        "endLine": 72,
+        "endChar": 70
+      },
+      "revId": "6eb41c66ed3c7b34c01cd5c98034397ce4392add",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "909937dd_70a1ed57",
@@ -79,6 +103,30 @@
           ]
         }
       ],
+      "revId": "6eb41c66ed3c7b34c01cd5c98034397ce4392add",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a24d9a54_91dff84b",
+        "filename": "libnfc-nci/src/adaptation/NfcAdaptation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 3136400
+      },
+      "writtenOn": "2024-12-26T06:53:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "909937dd_70a1ed57",
+      "range": {
+        "startLine": 150,
+        "startChar": 45,
+        "endLine": 150,
+        "endChar": 49
+      },
       "revId": "6eb41c66ed3c7b34c01cd5c98034397ce4392add",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
