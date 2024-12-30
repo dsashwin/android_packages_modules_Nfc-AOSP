@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3ab8382_d3009caa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3601933
+      },
+      "writtenOn": "2024-12-30T01:49:52Z",
+      "side": 1,
+      "message": "Dear,\n\nThank you very much for taking the time to review this code in your free time.🌞\n\nA little code change...",
+      "revId": "dca96e675c3a33cf6f03d5ba6da7345e1f8bdad6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
