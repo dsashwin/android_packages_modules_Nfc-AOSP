@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c609bde_20934c9b",
+        "filename": "NfcNci/src/com/android/nfc/cardemulation/HostEmulationManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1004,
+      "author": {
+        "id": 1974730
+      },
+      "writtenOn": "2024-12-30T22:28:10Z",
+      "side": 1,
+      "message": "I\u0027m not really sure we want this. This makes a synchronous call, and we get DeadObjectException with our oneway call. Seems like we might be able to detect badness in a more performant way?",
+      "revId": "56cf3efb61f41f0c80d2a9399c07e70a34cccb05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
