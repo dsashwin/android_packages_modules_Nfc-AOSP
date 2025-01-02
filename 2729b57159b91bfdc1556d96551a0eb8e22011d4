@@ -16,6 +16,24 @@
       "message": "Maybe these should be `PAYMENT_SERVICE_CONNECTED` since we\u0027re only tracking the payment service?",
       "revId": "2729b57159b91bfdc1556d96551a0eb8e22011d4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eac5bfc4_c15148f7",
+        "filename": "NfcNci/proto/event.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-01-02T18:58:04Z",
+      "side": 1,
+      "message": "These are embedded in `NfcPaymentServiceBindState`, so usage should be clear. We can reuse these state variable for regular connections if we want in the future.",
+      "parentUuid": "c1ed06cb_ec83f089",
+      "revId": "2729b57159b91bfdc1556d96551a0eb8e22011d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
