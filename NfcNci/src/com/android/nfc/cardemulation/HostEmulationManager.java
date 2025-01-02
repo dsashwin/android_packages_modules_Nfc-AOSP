@@ -23,6 +23,9 @@ import android.annotation.TargetApi;
 import android.annotation.UserIdInt;
 import android.app.ActivityManager;
 import android.app.KeyguardManager;
+import android.app.compat.CompatChanges;
+import android.compat.annotation.ChangeId;
+import android.compat.annotation.EnabledSince;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
@@ -121,6 +124,10 @@ public class HostEmulationManager {
     private final Looper mLooper;
 
     private final StatsdUtils mStatsdUtils;
+
+    @ChangeId
+    @EnabledSince(targetSdkVersion=android.os.Build.VERSION_CODES.VANILLA_ICE_CREAM)
+    static final long DONT_IMMEDIATELY_UNBIND_SERVICES = 365533082L;
 
     INfcOemExtensionCallback mNfcOemExtensionCallback;
 
@@ -1196,7 +1203,13 @@ public class HostEmulationManager {
 
     void unbindServiceIfNeededLocked() {
         if (isMultipleBindingSupported()) {
-            return;
+            if (mServiceUserId == -1 ||
+                CompatChanges.isChangeEnabled(DONT_IMMEDIATELY_UNBIND_SERVICES, mServiceUserId)) {
+                return;
+            }
+            if (mServiceName != null) {
+                 mComponentNameToConnectionsMap.remove(mServiceName.getPackageName());
+            }
         }
 
         if (mServiceBound) {
