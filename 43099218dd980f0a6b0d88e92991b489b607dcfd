@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ed30260_a05591b2",
+        "filename": "NfcNci/src/nfc_vendor_extn/include/NfcVendorExtn.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-01-07T15:28:19Z",
+      "side": 1,
+      "message": "Can you add a note here that this is only intended for a limited time to handle non-AOSP vendor interface implementations on existing upgrading devices and not as a new extension point. This will be removed after a couple of releases.\n\nI don\u0027t want other vendors or OEMS to start using this as a new extension point for new features.",
+      "fixSuggestions": [
+        {
+          "fixId": "e20ad542_97d0930c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "NfcNci/src/nfc_vendor_extn/include/NfcVendorExtn.h",
+              "range": {
+                "startLine": 31,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": "// This is only intended for a limited time to handle non-AOSP vendor interface\n// implementations on existing upgrading devices and not as a new extension point.\n// This will be removed once all devices are upgraded to the latest NFC HAL.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "43099218dd980f0a6b0d88e92991b489b607dcfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
