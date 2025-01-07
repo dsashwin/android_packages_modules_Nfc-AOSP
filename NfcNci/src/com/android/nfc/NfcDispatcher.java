@@ -19,6 +19,7 @@ package com.android.nfc;
 import static android.content.pm.PackageManager.MATCH_CLONE_PROFILE;
 import static android.content.pm.PackageManager.MATCH_DEFAULT_ONLY;
 import static android.nfc.Flags.enableNfcMainline;
+import static android.security.Flags.preventIntentRedirect;
 
 import static com.android.nfc.NfcService.WAIT_FOR_OEM_CALLBACK_TIMEOUT_MS;
 
@@ -214,12 +215,30 @@ class NfcDispatcher {
        mProvisioningOnly = false;
     }
 
+    /**
+     * Refreshes intent's creatorToken with its current intent key fields. This allows
+     * ChooserActivity to still keep original creatorToken's creator uid after making changes to
+     * the intent and still keep it valid.
+     * @param intent the intent's creatorToken needs to up refreshed.
+     */
+    static void refreshIntentCreatorToken(Intent intent) {
+        if (!preventIntentRedirect()) return;
+        try {
+            intent.setCreatorToken(ActivityManager.getService()
+                                       .refreshIntentCreatorToken(
+                    intent.cloneForCreatorToken()));
+        } catch (RemoteException e) {
+            throw new RuntimeException("Failure from system", e);
+        }
+    }
+
     private static Intent createNfcResolverIntent(
             Intent target,
             CharSequence title,
             List<ResolveInfo> resolutionList) {
         Intent resolverIntent = new Intent(NfcAdapter.ACTION_SHOW_NFC_RESOLVER);
-        resolverIntent.putExtra(Intent.EXTRA_INTENT, target);
+        resolverIntent.putExtra(Intent.EXTRA_INTENT,
+            refreshIntentCreatorToken(target));
         resolverIntent.putExtra(Intent.EXTRA_TITLE, title);
         resolverIntent.putParcelableArrayListExtra(
                 NfcAdapter.EXTRA_RESOLVE_INFOS, new ArrayList<>(resolutionList));
