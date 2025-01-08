@@ -121,3 +121,22 @@ class TypeBTag(Tag):
         attrib_res = data[14:14 + attrib_res_length]
         offset = (1 + 12 + 1) + attrib_res_length
         return cls(pn532, target_id, sensb_res, attrib_res), offset
+
+
+class TypeFTag(Tag):
+    def __init__(
+        self,
+        pn532: "PN532",
+        target_id: int,
+        sensf_res: bytearray
+    ):
+        super().__init__(pn532, target_id)
+        self.sensf_res = sensf_res
+
+    @classmethod
+    def from_target_data(cls, pn532, data):
+        """Constructs TypeBTag from TargetData[] returned by PN532"""
+        target_id = data[0]
+        sensf_res = data[1:]
+        offset = 1 + len(sensf_res)
+        return cls(pn532, target_id, sensf_res), offset
