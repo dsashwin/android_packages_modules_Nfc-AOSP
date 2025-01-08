@@ -3,6 +3,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "be91df52_5cb12117",
+        "filename": "NfcNci/nci/jni/RoutingManager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 898,
+      "author": {
+        "id": 1306902
+      },
+      "writtenOn": "2025-01-08T06:54:13Z",
+      "side": 1,
+      "message": "defaultAidRoute \u003d mDefaultEe;    ??",
+      "range": {
+        "startLine": 898,
+        "startChar": 0,
+        "endLine": 898,
+        "endChar": 32
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ee9f110a_78432bca",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "NfcNci/nci/jni/RoutingManager.cpp",
+              "range": {
+                "startLine": 898,
+                "startChar": 0,
+                "endLine": 899,
+                "endChar": 0
+              },
+              "replacement": "    defaultAidRoute \u003d mDefaultEe;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "403881f9e26bc3664032ed11987691348d33dba6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6fcedbc7_0cbba56a",
         "filename": "NfcNci/nci/jni/RoutingManager.cpp",
         "patchSetId": 2
