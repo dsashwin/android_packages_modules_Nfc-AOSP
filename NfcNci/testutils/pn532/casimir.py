@@ -102,6 +102,10 @@ class Casimir(Reader):
         """Attempts to detect target for NFC type B."""
         raise RuntimeError("not implemented")
 
+    def poll_f(self, sc="FFFF"):
+        """Attempts to detect target for NFC type F."""
+        raise RuntimeError("not yet implemented")
+
     def send_broadcast(
         self,
         data,
