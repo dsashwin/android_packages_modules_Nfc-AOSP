@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5748a9c3_b530d053",
+        "filename": "NfcNci/nci/jni/NativeNfcManager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1331,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-01-08T17:16:59Z",
+      "side": 1,
+      "message": "Why have another flag for this? We don\u0027t have time to ramp up the flag for Android 16 now.",
+      "range": {
+        "startLine": 1331,
+        "startChar": 43,
+        "endLine": 1331,
+        "endChar": 82
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ba019e56_4464459b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "NfcNci/nci/jni/NativeNfcManager.cpp",
+              "range": {
+                "startLine": 1301,
+                "startChar": 0,
+                "endLine": 1308,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "NfcNci/nci/jni/NativeNfcManager.cpp",
+              "range": {
+                "startLine": 1331,
+                "startChar": 0,
+                "endLine": 1332,
+                "endChar": 0
+              },
+              "replacement": "  bool useOldCommand  \u003d needToTurnOffRadio;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "28771c13b8355658c2de86c61d9039fecaba2cae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
