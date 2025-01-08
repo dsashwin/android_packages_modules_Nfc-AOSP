@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a08a6da_bf59b459",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3671816
+      },
+      "writtenOn": "2025-01-08T20:55:03Z",
+      "side": 1,
+      "message": "This CL adds preliminary support for testing Type F bypass for Observe mode.\n\nI haven\u0027t been able to test this test (heh) fully, as my P7 does not support per-tech observe mode. Could work on casimir side to implement PollB/PollF in order to be able to test it there too.",
+      "revId": "4263aed2d18ad686106a5062db214a24b97ce16b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
