@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "139a6ac1_dcaced22",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3671816
+      },
+      "writtenOn": "2025-01-08T19:05:13Z",
+      "side": 1,
+      "message": "Moved over [3413211](https://android-review.googlesource.com/c/platform/packages/apps/Nfc/+/3413211) \u0026 [3413543](https://android-review.googlesource.com/c/platform/system/nfc/+/3413543) to new module.",
+      "revId": "7cae278bc50949c047ead8cb2b869b727bbed3ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
