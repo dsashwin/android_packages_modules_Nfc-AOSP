@@ -61,6 +61,12 @@ class Reader(metaclass=ABCMeta):
         """
 
     @abstractmethod
+    def poll_f(self, sc="FFFF"):
+        """Attempts to perform target discovery by issuing Type F SENSF_REQ
+        Returns a tag object if one was found, None otherwise
+        """
+
+    @abstractmethod
     def send_broadcast(
         self,
         data: bytes, *,
