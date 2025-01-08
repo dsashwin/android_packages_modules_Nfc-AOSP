@@ -50,6 +50,30 @@
       ],
       "revId": "28771c13b8355658c2de86c61d9039fecaba2cae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a59646f1_779dc3ea",
+        "filename": "NfcNci/nci/jni/NativeNfcManager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1331,
+      "author": {
+        "id": 1978537
+      },
+      "writtenOn": "2025-01-08T18:05:55Z",
+      "side": 1,
+      "message": "I planned to ramp this as a bug fix flag which we do have time for",
+      "parentUuid": "5748a9c3_b530d053",
+      "range": {
+        "startLine": 1331,
+        "startChar": 43,
+        "endLine": 1331,
+        "endChar": 82
+      },
+      "revId": "28771c13b8355658c2de86c61d9039fecaba2cae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
