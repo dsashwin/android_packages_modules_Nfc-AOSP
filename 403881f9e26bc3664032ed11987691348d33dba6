@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fcedbc7_0cbba56a",
+        "filename": "NfcNci/nci/jni/RoutingManager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 903,
+      "author": {
+        "id": 1306902
+      },
+      "writtenOn": "2025-01-08T06:52:26Z",
+      "side": 1,
+      "message": "defaultAidRoute is always 0 here, did you miss something?",
+      "range": {
+        "startLine": 903,
+        "startChar": 11,
+        "endLine": 903,
+        "endChar": 34
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "dee7f66f_a7002c2f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "NfcNci/nci/jni/RoutingManager.cpp",
+              "range": {
+                "startLine": 896,
+                "startChar": 0,
+                "endLine": 898,
+                "endChar": 0
+              },
+              "replacement": "  if (mDefaultEe !\u003d NFC_DH_ID) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "403881f9e26bc3664032ed11987691348d33dba6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
