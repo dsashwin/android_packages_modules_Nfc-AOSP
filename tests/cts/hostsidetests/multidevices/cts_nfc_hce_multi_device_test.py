@@ -58,7 +58,9 @@ try:
         parse_protocol_params,
         create_select_apdu,
         poll_and_transact,
+        PollingFrame,
         poll_and_observe_frames,
+        apply_original_frame_ordering,
         get_apdus,
         POLLING_FRAME_ALL_TEST_CASES,
         POLLING_FRAMES_TYPE_A_SPECIAL,
@@ -122,6 +124,10 @@ Polling frame vendor specific gain value dropped on power increase
 """
 _FAILED_FRAME_TYPE_INVALID = "Polling frame type is invalid"
 _FAILED_FRAME_DATA_INVALID = "Polling frame data is invalid"
+_FAILED_DEVICE_RESPONDED_IN_OBSERVE_MODE = \
+    "Device responded while in observe mode"
+_FAILED_DEVICE_DID_NOT_BYPASS_OBSERVE_MODE = \
+    "Device did not bypass observe mode for required technology"
 
 
 
@@ -1443,6 +1449,61 @@ class CtsNfcHceMultiDeviceTestCases(base_test.BaseTestClass):
             )
 
         asserts.assert_equal(len(issues), 0, _FAILED_FRAME_DATA_INVALID, issues)
+
+    def test_observe_mode_type_f_bypass(self):
+        """Tests that Observe mode does not prevent Type F actiavtion
+
+        Test Steps:
+        1. Toggle NFC reader field OFF
+        2. Start emulator activity, turn Observe mode on
+        3. Perform polling for Type A, B, F.
+
+        Verifies:
+        1. Verifies that no response is given for A, B
+        2. Verifies that Type F polling command passes through
+        3. Verifies that all of the polling frame notifications arrived
+        """
+        # TODO: ADD check so that this test runs only on compatible devices
+        asserts.skip_if(
+            not self.emulator.nfc_emulator.isObserveModeSupported(),
+            "Skipping Type F Observe Mode bypass test" + \
+            " as per-technology observe mode is not supported"
+        )
+
+        self.pn532.mute()
+        emulator = self.emulator.nfc_emulator
+
+        self._set_up_emulator(
+            start_emulator_fun=emulator.startPollingFrameEmulatorActivity
+        )
+
+        POLLING_LOOPS = 3
+
+        off_event_handler = None
+        for idx in range(POLLING_LOOPS):
+            self.pn532.unmute()
+            asserts.assert_is_none(
+                self.pn532.poll_a(), _FAILED_DEVICE_RESPONDED_IN_OBSERVE_MODE)
+            asserts.assert_is_none(
+                self.pn532.poll_b(), _FAILED_DEVICE_RESPONDED_IN_OBSERVE_MODE)
+            asserts.assert_is_not_none(
+                self.pn532.poll_f(), _FAILED_DEVICE_DID_NOT_BYPASS_OBSERVE_MODE)
+            if idx == POLLING_LOOPS - 1:
+                off_event_handler = emulator.asyncWaitForPollingFrameOff("XEvent")
+            self.pn532.mute()
+
+        try:
+            off_event_handler.waitAndGet("XEvent", 1)
+        except (Exception,):
+            pass
+
+        frames = apply_original_frame_ordering(
+            [PollingFrame.from_dict(f) for f in emulator.getPollingFrames()]
+        )
+
+        asserts.assert_equal(
+            len(frames), 5 * POLLING_LOOPS, _FAILED_MISSING_POLLING_FRAMES_MSG)
+
 
     def teardown_test(self):
         if hasattr(self, 'emulator') and hasattr(self.emulator, 'nfc_emulator'):

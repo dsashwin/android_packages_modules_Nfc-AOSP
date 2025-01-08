@@ -15,6 +15,7 @@
 # Lint as: python3
 
 from binascii import hexlify
+from typing import Optional
 from .nfcutils.reader import ReaderTag
 
 
@@ -121,3 +122,43 @@ class TypeBTag(Tag):
         attrib_res = data[14:14 + attrib_res_length]
         offset = (1 + 12 + 1) + attrib_res_length
         return cls(pn532, target_id, sensb_res, attrib_res), offset
+
+
+class TypeFTag(Tag):
+    def __init__(
+        self,
+        pn532: "PN532",
+        target_id: int,
+        idm: bytes,
+        pmm: bytes,
+        rc: bytes,
+        sc: Optional[bytes] = None
+    ):
+        super().__init__(pn532, target_id)
+        self.idm = idm
+        self.pmm = pmm
+        self.rc = rc
+        self.sc = sc
+
+    @classmethod
+    def from_target_data(cls, pn532, data):
+        """Constructs TypeBTag from TargetData[] returned by PN532"""
+        target_id = data[0]
+
+        sensf_res_len = data[1]
+        sensf_res = data[2:2 + sensf_res_len]
+        rc = sensf_res[0]
+        # NFCID2t
+        idm = sensf_res[1:9]
+        # PAD
+        pmm = sensf_res[9:17]
+        sc = b''
+        if len(sensf_res) >= 20:
+            sc = sensf_res_len[17:]
+
+        offset = 2 + sensf_res_len
+        return cls(pn532, target_id, idm, pmm, rc, sc), offset
+
+    def __repr__(self):
+        return f"{self.__class__.__name__}" + \
+            f"(idm={self.idm.hex()}, pmm={self.pmm.hex()}, sc={self.sc.hex()})"
