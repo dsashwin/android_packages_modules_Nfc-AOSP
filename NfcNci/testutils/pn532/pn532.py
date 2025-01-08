@@ -43,6 +43,9 @@ _FRAMING = {"A": 0b00, "DEP": 0b01, "F": 0b10, "B": 0b11}
 _TIMEOUT = {n: 100 * 2 ** (n - 1) for n in range(0x01, 0x10)}
 
 
+_FELICA_POLLING_COMMAND = 0x00
+
+
 # Picked manually, might not be the best combinations
 _POWER_LEVELS_TO_P_N_DRIVER_CONFIGS = {
     # No frames should be detected
@@ -382,6 +385,26 @@ class PN532(Reader):
         )
         if tag:
             self.log.debug(f"Got Type B tag {tag.sensb_res}")
+        return tag
+
+    def poll_f(self, sc="FFFF", rc=0x01, brty=212, ts=0x00):
+        """Attempts to detect target for NFC type F."""
+        self.log.debug("Polling F")
+        if isinstance(sc, str):
+            sc = bytes.fromhex(sc)
+        assert isinstance(sc, (bytes, bytearray))
+
+        tag = self.in_list_passive_target(
+            br_ty=BrTy.TYPE_F_212 if brty == 212 else BrTy.TYPE_F_424,
+            initiator_data=(
+                _FELICA_POLLING_COMMAND,
+                *reversed(sc),
+                rc,
+                ts
+            )
+        )
+        if tag:
+            self.log.debug(f"Got Type F tag {tag}")
         return tag
 
     def send_broadcast(
