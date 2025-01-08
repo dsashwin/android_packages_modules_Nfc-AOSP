@@ -127,6 +127,11 @@
             android:label="Event Listener Activity"
             android:exported="true">
         </activity>
+        <activity
+            android:name=".ObserveModeAndHceFEmulatorActivity"
+            android:label="Observe Mode and HCE F Activity"
+            android:exported="true">
+        </activity>
         <service android:name="com.android.nfc.service.PollingLoopService" android:exported="true"
             android:permission="android.permission.BIND_NFC_SERVICE"
             android:enabled="true">
@@ -307,6 +312,13 @@
                 <category android:name="android.intent.category.DEFAULT"/>
             </intent-filter>
             <meta-data android:name="android.nfc.cardemulation.off_host_apdu_service" android:resource="@xml/screen_on_only_offhost_aid_list"/>
+        </service>
+        <service android:name="com.android.nfc.service.HceFService" android:exported="true"
+            android:permission="android.permission.BIND_NFC_SERVICE">
+            <intent-filter>
+                <action android:name="android.nfc.cardemulation.action.HOST_NFCF_SERVICE"/>
+            </intent-filter>
+            <meta-data android:name="android.nfc.cardemulation.host_nfcf_service" android:resource="@xml/felica_host_nfc_f"/>
         </service>
     </application>
     <instrumentation android:name="com.google.android.mobly.snippet.SnippetRunner"

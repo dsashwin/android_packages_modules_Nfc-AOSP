@@ -227,6 +227,19 @@ public class NfcEmulatorDeviceSnippet extends NfcSnippet {
         mActivity = (PollingFrameEmulatorActivity) instrumentation.startActivitySync(intent);
     }
 
+    /** Opens polling frame emulator activity */
+    @Rpc(description = "Opens observe mode emulator activity with a HCE-F service")
+    public void startObserveModeAndHceFEmulatorActivity() {
+        Instrumentation instrumentation = InstrumentationRegistry.getInstrumentation();
+
+        Intent intent = new Intent(Intent.ACTION_MAIN);
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        intent.setClassName(
+                instrumentation.getTargetContext(), ObserveModeAndHceFEmulatorActivity.class.getName());
+
+        mActivity = (ObserveModeAndHceFEmulatorActivity) instrumentation.startActivitySync(intent);
+    }
+
     /** Opens large num AIDs emulator activity */
     @Rpc(description = "Opens large num AIDs emulator activity")
     public void startLargeNumAidsEmulatorActivity() {

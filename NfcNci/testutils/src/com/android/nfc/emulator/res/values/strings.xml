@@ -26,4 +26,5 @@
     <string name="ppse">PPSE</string>
     <string name="mastercard">MasterCard</string>
     <string name="visa">Visa</string>
+    <string name="felicaService">FeliCa Service</string>
 </resources>
