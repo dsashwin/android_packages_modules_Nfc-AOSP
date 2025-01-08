@@ -29,6 +29,7 @@ import android.content.pm.ServiceInfo;
 import android.content.res.XmlResourceParser;
 import android.nfc.NfcAdapter;
 import android.nfc.cardemulation.CardEmulation;
+import android.nfc.cardemulation.NfcFCardEmulation;
 import android.nfc.cardemulation.HostApduService;
 import android.os.Bundle;
 import android.os.Handler;
@@ -58,6 +59,7 @@ public abstract class BaseEmulatorActivity extends Activity {
     protected static final String TAG = "BaseEmulatorActivity";
     protected NfcAdapter mAdapter;
     protected CardEmulation mCardEmulation;
+    protected NfcFCardEmulation mNfcFCardEmulation;
     protected RoleManager mRoleManager;
 
     final BroadcastReceiver mReceiver =
@@ -83,6 +85,7 @@ public abstract class BaseEmulatorActivity extends Activity {
         Log.d(TAG, "onCreate");
         mAdapter = NfcAdapter.getDefaultAdapter(this);
         mCardEmulation = CardEmulation.getInstance(mAdapter);
+        mNfcFCardEmulation = NfcFCardEmulation.getInstance(mAdapter);
         mRoleManager = getSystemService(RoleManager.class);
         IntentFilter filter = new IntentFilter(HceService.ACTION_APDU_SEQUENCE_COMPLETE);
         registerReceiver(mReceiver, filter, RECEIVER_EXPORTED);
