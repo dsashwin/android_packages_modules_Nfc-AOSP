@@ -45,6 +45,8 @@ import androidx.annotation.VisibleForTesting;
 
 import com.android.nfc.R;
 
+import java.util.Objects;
+
 /**
  * Connects / Disconnects from a Bluetooth headset (or any device that
  * might implement BT HSP, HFP, A2DP, or HOGP sink) when touched with NFC.
@@ -119,6 +121,7 @@ public class BluetoothPeripheralHandover implements BluetoothProfile.ServiceList
     BluetoothHeadset mHeadset;
     BluetoothHidHost mInput;
     boolean mShouldAbortBroadcast = false;
+    boolean mIsHidDevice = false;
 
     public interface Callback {
         public void onBluetoothPeripheralHandoverComplete(boolean connected);
@@ -186,6 +189,7 @@ public class BluetoothPeripheralHandover implements BluetoothProfile.ServiceList
         filter.addAction(BluetoothA2dp.ACTION_CONNECTION_STATE_CHANGED);
         filter.addAction(BluetoothHeadset.ACTION_CONNECTION_STATE_CHANGED);
         filter.addAction(BluetoothHidHost.ACTION_CONNECTION_STATE_CHANGED);
+        filter.addAction(BluetoothDevice.ACTION_UUID);
         filter.addAction(ACTION_ALLOW_CONNECT);
         filter.addAction(ACTION_DENY_CONNECT);
 
@@ -241,8 +245,9 @@ public class BluetoothPeripheralHandover implements BluetoothProfile.ServiceList
                             mAction = ACTION_CONNECT;
                         }
                     } else {
-                        if (mA2dp.getConnectedDevices().contains(mDevice) ||
-                                mHeadset.getConnectedDevices().contains(mDevice)) {
+                        if (mA2dp.getConnectedDevices().contains(mDevice)
+                                || mHeadset.getConnectedDevices().contains(mDevice)
+                                || mInput.getConnectedDevices().contains(mDevice)) {
                             Log.i(TAG, "ACTION_DISCONNECT addr=" + mDevice + " name=" + mName);
                             mAction = ACTION_DISCONNECT;
                         } else {
@@ -354,6 +359,17 @@ public class BluetoothPeripheralHandover implements BluetoothProfile.ServiceList
         return true;
     }
 
+    private static <T> int indexOf(T[] array, T value) {
+        if (array == null) return -1;
+        for (int i = 0; i < array.length; i++) {
+            if (Objects.equals(array[i], value)) return i;
+        }
+        return -1;
+    }
+    private static <T> boolean contains(T[] array, T value) {
+        return indexOf(array, value) != -1;
+    }
+
     void nextStepConnect() {
         switch (mState) {
             case STATE_INIT_COMPLETE:
@@ -380,11 +396,18 @@ public class BluetoothPeripheralHandover implements BluetoothProfile.ServiceList
                 }
                 // fall-through
             case STATE_BONDING:
+                ParcelUuid[] uuids = mDevice.getUuids();
+                if (uuids != null) {
+                    if (contains(uuids, BluetoothUuid.HID)) {
+                        Log.d(TAG, "HID device detected");
+                        mIsHidDevice = true;
+                    }
+                }
                 // Bluetooth Profile service will correctly serialize
                 // HFP then A2DP connect
                 mState = STATE_CONNECTING;
                 synchronized (mLock) {
-                    if (mTransport == BluetoothDevice.TRANSPORT_LE) {
+                    if (mTransport == BluetoothDevice.TRANSPORT_LE || mIsHidDevice) {
                         if (mInput.getConnectionState(mDevice)
                                 != BluetoothProfile.STATE_CONNECTED) {
                             mHidResult = RESULT_PENDING;
@@ -430,7 +453,7 @@ public class BluetoothPeripheralHandover implements BluetoothProfile.ServiceList
                 }
                 // fall-through
             case STATE_CONNECTING:
-                if (mTransport == BluetoothDevice.TRANSPORT_LE) {
+                if (mTransport == BluetoothDevice.TRANSPORT_LE || mIsHidDevice) {
                     if (mHidResult == RESULT_PENDING) {
                         break;
                     } else if (mHidResult == RESULT_CONNECTED) {
@@ -508,6 +531,8 @@ public class BluetoothPeripheralHandover implements BluetoothProfile.ServiceList
                     complete(false);
                 }
             }
+        } else if (BluetoothDevice.ACTION_UUID.equals(action) && mState == STATE_BONDING) {
+            nextStepConnect();
         } else if (BluetoothHeadset.ACTION_CONNECTION_STATE_CHANGED.equals(action) &&
                 (mState == STATE_CONNECTING || mState == STATE_DISCONNECTING)) {
             int state = intent.getIntExtra(BluetoothProfile.EXTRA_STATE, BluetoothAdapter.ERROR);
@@ -697,23 +722,24 @@ public class BluetoothPeripheralHandover implements BluetoothProfile.ServiceList
 
     @Override
     public void onServiceConnected(int profile, BluetoothProfile proxy) {
+        Log.d(TAG, "onServiceConnected: " + profile + " " + proxy);
         synchronized (mLock) {
             switch (profile) {
                 case BluetoothProfile.HEADSET:
                     mHeadset = (BluetoothHeadset) proxy;
-                    if (mA2dp != null) {
+                    if (mA2dp != null && mInput != null) {
                         mHandler.sendEmptyMessage(MSG_NEXT_STEP);
                     }
                     break;
                 case BluetoothProfile.A2DP:
                     mA2dp = (BluetoothA2dp) proxy;
-                    if (mHeadset != null) {
+                    if (mHeadset != null && mInput != null) {
                         mHandler.sendEmptyMessage(MSG_NEXT_STEP);
                     }
                     break;
                 case BluetoothProfile.HID_HOST:
                     mInput = (BluetoothHidHost) proxy;
-                    if (mInput != null) {
+                    if (mInput != null && mHeadset != null && mA2dp != null) {
                         mHandler.sendEmptyMessage(MSG_NEXT_STEP);
                     }
                     break;
