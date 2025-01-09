@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5727ef36_78bf7e17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3671816
+      },
+      "writtenOn": "2025-01-09T23:07:12Z",
+      "side": 1,
+      "message": "This CL is based on [3391578](https://android-review.googlesource.com/c/platform/packages/apps/Nfc/+/3391578), adding additional Type B polling frame test cases to cover more AFI \u0026 TS variants, combined with updated comments taken from [3412640](https://android-review.googlesource.com/c/platform/packages/apps/Nfc/+/3412640).",
+      "revId": "a110495d734c22f7cc1af2f1c093cd4ddd1ecf37",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
