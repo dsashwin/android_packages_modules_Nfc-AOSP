@@ -16,6 +16,29 @@
       "message": "Dear,\n\n\nA previously reported exception has reappeared. Regarding the issue of multi-thread synchronization locks, please help to review it.\n\n\nWe captured two pieces of abnormal information data\n\nThanks.",
       "revId": "af6c10bf0eb6d1cc8131dff80e20b4edad542574",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b072d1c3_504e6343",
+        "filename": "NfcNci/src/com/android/nfc/NfcService.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 5277,
+      "author": {
+        "id": 1306902
+      },
+      "writtenOn": "2025-01-09T01:23:10Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Check Contents: Lines longer than 100 characters should be wrapped to improve readability; see https://source.android.com/setup/contribute/code-style#limit-line-length for more details. See go/ayeaye-long-lines for ayeaye-specific info.\n\nAnalyzer Description: Validates that changes do not have prohibited expressions in them.\nOwner: ayeaye-team@google.com\n\nLines longer than 100 characters should be wrapped to improve readability; see https://source.android.com/setup/contribute/code-style#limit-line-length for more details. See go/ayeaye-long-lines for ayeaye-specific info.",
+      "range": {
+        "startLine": 5277,
+        "startChar": 0,
+        "endLine": 5277,
+        "endChar": 103
+      },
+      "revId": "af6c10bf0eb6d1cc8131dff80e20b4edad542574",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
