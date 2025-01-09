@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4ed1de1_08d433d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3601933
+      },
+      "writtenOn": "2025-01-09T01:18:25Z",
+      "side": 1,
+      "message": "Dear,\n\n\nA previously reported exception has reappeared. Regarding the issue of multi-thread synchronization locks, please help to review it.\n\n\nWe captured two pieces of abnormal information data\n\nThanks.",
+      "revId": "af6c10bf0eb6d1cc8131dff80e20b4edad542574",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
