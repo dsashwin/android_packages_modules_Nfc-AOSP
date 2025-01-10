@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "015e3d77_24f7109d",
+        "filename": "libnfc-nci/src/include/nci_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-01-10T15:39:11Z",
+      "side": 1,
+      "message": "Let\u0027s not add one more level of abstraction. We can add more notifications as needed. Let\u0027s just call this - NCI_ANDROID_RESTART_RF_DISCOVERY_REQUEST_NTF and remove the action field.",
+      "range": {
+        "startLine": 239,
+        "startChar": 0,
+        "endLine": 239,
+        "endChar": 36
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "aa4720e7_161a11ed",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "libnfc-nci/src/include/nci_defs.h",
+              "range": {
+                "startLine": 239,
+                "startChar": 0,
+                "endLine": 240,
+                "endChar": 0
+              },
+              "replacement": "#define NCI_ANDROID_RESTART_RF_DISCOVERY_REQUEST_NTF 0x07\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3b9226e3bea1f3ced358b9553d28b58a9a3e1062",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
