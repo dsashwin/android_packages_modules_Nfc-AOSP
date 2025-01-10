@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3412fc69_a4366ee6",
+        "filename": "NfcNci/src/nfc_vendor_extn/include/NfcVendorExtn.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1985025
+      },
+      "writtenOn": "2025-01-10T11:39:01Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5ed30260_a05591b2",
+      "revId": "43099218dd980f0a6b0d88e92991b489b607dcfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1a17d88_53036118",
@@ -245,6 +263,30 @@
       "side": 1,
       "message": "\u003e But, Need more info about HAL 1.3 suggestion. Can you please explain bit more.\n#include \u003candroid/hardware/nfc/1.3/INfc.h\u003e\u003e \n\n\nThat was automatically recommended by some tool, ignore that suggestion.",
       "parentUuid": "3aef541f_e7e21cc1",
+      "range": {
+        "startLine": 891,
+        "startChar": 25,
+        "endLine": 891,
+        "endChar": 51
+      },
+      "revId": "43099218dd980f0a6b0d88e92991b489b607dcfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d547fa1c_c11e212b",
+        "filename": "libnfc-nci/src/adaptation/NfcAdaptation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 891,
+      "author": {
+        "id": 1985025
+      },
+      "writtenOn": "2025-01-10T11:39:01Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4fd4fcf1_eabadab9",
       "range": {
         "startLine": 891,
         "startChar": 25,
