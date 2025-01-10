@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7362bd2c_70dd61cd",
+        "filename": "framework/tests/src/android/nfc/NfcVendorNciCallbackListenerTest.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-01-10T07:30:29Z",
+      "side": 1,
+      "message": "Please fix this ERROR reported by Copyright header: Missing AOSP copyright header\n\nAnalyzer Description: Validates if source files start with correct copyright header\n\nMissing AOSP copyright header",
+      "range": {
+        "startLine": 0,
+        "startChar": 0,
+        "endLine": 0,
+        "endChar": 0
+      },
+      "revId": "1b3547589f25a271d4d07cb8e6e796ae3a68b191",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
