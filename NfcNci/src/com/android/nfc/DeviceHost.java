@@ -65,6 +65,11 @@ public interface DeviceHost {
         public void onCommandTimeout();
 
         public void onEndpointRemoved(int reason);
+
+        /**
+         * Process Android generic notification
+         */
+        void processAndroidGenericNciNotification(byte[] request);
     }
 
     public interface TagEndpoint {
@@ -320,4 +325,8 @@ public interface DeviceHost {
      */
     public Map<String, Integer> dofetchActiveNfceeList();
     public boolean isRemovalDetectionInPollModeSupported();
+    /**
+     * Restarts RF Discovery
+     */
+    void restartRFDiscovery();
 }

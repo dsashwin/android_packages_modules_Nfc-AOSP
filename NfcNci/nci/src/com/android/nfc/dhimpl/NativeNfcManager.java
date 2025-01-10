@@ -421,6 +421,13 @@ public class NativeNfcManager implements DeviceHost {
         doDump(fd);
     }
 
+    private native void doRestartRFDiscovery();
+
+    @Override
+    public void restartRFDiscovery() {
+        doRestartRFDiscovery();
+    }
+
     private native boolean doSetNfcSecure(boolean enable);
 
     @Override
@@ -710,4 +717,8 @@ public class NativeNfcManager implements DeviceHost {
 
     @Override
     public native boolean isRemovalDetectionInPollModeSupported();
+
+    public void processAndroidGenericNciNotification(byte[] request) {
+        mListener.processAndroidGenericNciNotification(request);
+    }
 }

@@ -239,6 +239,7 @@ public class NfcService implements DeviceHostListener, ForegroundUtils.Callback 
     static final int MSG_UPDATE_SYSTEM_CODE_ROUTE = 26;
     static final int MSG_PREFERRED_SIM_CHANGED = 27;
     static final String MSG_ROUTE_AID_PARAM_TAG = "power";
+    static final int MSG_RESTART_DISCOVERY = 28;
 
     // Negative value for NO polling delay
     static final int NO_POLL_DELAY = -1;
@@ -346,6 +347,10 @@ public class NfcService implements DeviceHostListener, ForegroundUtils.Callback 
     public static final int WAIT_FOR_COMMIT_ROUTING_TIMEOUT_MS = 10000;
 
     private static final long TIME_TO_MONITOR_AFTER_FIELD_ON_MS = 10000L;
+
+    private static final int ACTION_CODE_INDEX = 4;
+    // Nfc hal request param id to restart rf
+    private static final int ANDROID_NCI_GENERIC_NTF_RF_RESTART_PARAM = 0x01;
 
     private final Looper mLooper;
     private final UserManager mUserManager;
@@ -864,6 +869,15 @@ public class NfcService implements DeviceHostListener, ForegroundUtils.Callback 
     @Override
     public void onSeSelected() {
         sendMessage(NfcService.MSG_SE_SELECTED_EVENT, null);
+    }
+
+    @Override
+    public void processAndroidGenericNciNotification(byte[] request) {
+        if (request.length >= 5 && request[ACTION_CODE_INDEX] == ANDROID_NCI_GENERIC_NTF_RF_RESTART_PARAM) {
+            sendMessage(NfcService.MSG_RESTART_DISCOVERY, null);
+        } else {
+            Log.d(TAG, "processAndroidGenericNciNotification request is not supported");
+        }
     }
 
     /**
@@ -5116,6 +5130,9 @@ public class NfcService implements DeviceHostListener, ForegroundUtils.Callback 
                     if (DBG) Log.d(TAG, "Preferred sim changed");
                     new EnableDisableTask().execute(TASK_DISABLE);
                     new EnableDisableTask().execute(TASK_ENABLE);
+                    break;
+                case MSG_RESTART_DISCOVERY:
+                    mDeviceHost.restartRFDiscovery();
                     break;
                 default:
                     Log.e(TAG, "Unknown message received");

@@ -114,6 +114,7 @@ jmethodID gCachedNfcManagerNotifyEeAidSelected;
 jmethodID gCachedNfcManagerNotifyEeProtocolSelected;
 jmethodID gCachedNfcManagerNotifyEeTechSelected;
 jmethodID gCachedNfcManagerNotifyEeListenActivated;
+jmethodID gCachedNfcManagerProcessAndroidGenericNciNotification;
 jmethodID gCachedNfcManagerNotifyEndpointRemoved;
 
 const char* gNativeNfcTagClassName = "com/android/nfc/dhimpl/NativeNfcTag";
@@ -187,6 +188,7 @@ static jboolean nfcManager_doSetPowerSavingMode(JNIEnv* e, jobject o,
 static void sendRawVsCmdCallback(uint8_t event, uint16_t param_len,
                                  uint8_t* p_param);
 static jbyteArray nfcManager_getProprietaryCaps(JNIEnv* e, jobject o);
+static void nfcManager_restartRFDiscovery(JNIEnv* e, jobject o);
 tNFA_STATUS gVSCmdStatus = NFA_STATUS_OK;
 uint16_t gCurrentConfigLen;
 uint8_t gConfig[256];
@@ -794,6 +796,9 @@ static jboolean nfcManager_initNativeStruc(JNIEnv* e, jobject o) {
   gCachedNfcManagerNotifyEndpointRemoved =
       e->GetMethodID(cls.get(), "notifyEndpointRemoved", "(I)V");
 
+  gCachedNfcManagerProcessAndroidGenericNciNotification =
+      e->GetMethodID(cls.get(), "processAndroidGenericNciNotification", "([B)V");
+
   if (nfc_jni_cache_object(e, gNativeNfcTagClassName, &(nat->cached_NfcTag)) ==
       -1) {
     LOG(ERROR) << StringPrintf("%s: fail cache NativeNfcTag", __func__);
@@ -1194,6 +1199,34 @@ void static nfaVSCallback(uint8_t event, uint16_t param_len, uint8_t* p_param) {
                             android::gCachedNfcManagerNotifyPollingLoopFrame,
                             (jint)param_len, dataJavaArray.get());
 
+        } break;
+        case NCI_ANDROID_GENERIC_NTF: {
+                struct nfc_jni_native_data* nat = getNative(NULL, NULL);
+                if (!nat) {
+                  LOG(ERROR) << StringPrintf("cached nat is null");
+                  return;
+                }
+                JNIEnv* e = NULL;
+                ScopedAttach attach(nat->vm, &e);
+                if (e == NULL) {
+                  LOG(ERROR) << StringPrintf("jni env is null");
+                  return;
+                }
+                ScopedLocalRef<jobject> dataJavaArray(e, e->NewByteArray(param_len));
+                if (dataJavaArray.get() == NULL) {
+                  LOG(ERROR) << "fail allocate array";
+                  return;
+                }
+                e->SetByteArrayRegion((jbyteArray)dataJavaArray.get(), 0, param_len,
+                                      (jbyte*)(p_param));
+                if (e->ExceptionCheck()) {
+                  e->ExceptionClear();
+                  LOG(ERROR) << "failed to fill array";
+                  return;
+                }
+                e->CallVoidMethod(nat->manager,
+                                  android::gCachedNfcManagerProcessAndroidGenericNciNotification,
+              dataJavaArray.get());
         } break;
         default:
           LOG(DEBUG) << StringPrintf("Unknown Android sub opcode %x",
@@ -2685,6 +2718,7 @@ static JNINativeMethod gMethods[] = {
     {"doDetectEpRemoval", "(I)Z", (void*)nfcManager_doDetectEpRemoval},
     {"isRemovalDetectionInPollModeSupported", "()Z",
      (void*)nfcManager_isRemovalDetectionSupported},
+    {"doRestartRFDiscovery", "()V", (void*)nfcManager_restartRFDiscovery},
 };
 
 /*******************************************************************************
@@ -2923,6 +2957,22 @@ static jbyteArray nfcManager_getProprietaryCaps(JNIEnv* e, jobject o) {
   CHECK(rtJavaArray);
   e->SetByteArrayRegion(rtJavaArray, 0, gCaps.size(), (jbyte*)gCaps.data());
   return rtJavaArray;
+}
+
+/*******************************************************************************
+**
+** Function:        nfcManager_restartRFDiscovery
+** Description:     Restarts RF discovery
+**
+**                  e: JVM environment.
+**                  o: Java object.
+**
+*******************************************************************************/
+static void nfcManager_restartRFDiscovery(JNIEnv*, jobject) {
+  if (sRfEnabled) {
+    android::startRfDiscovery(false);
+  }
+  android::startRfDiscovery(true);
 }
 
 } /* namespace android */
