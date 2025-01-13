@@ -40,6 +40,30 @@
       ],
       "revId": "3b9226e3bea1f3ced358b9553d28b58a9a3e1062",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ffb25b4_05b4e2e4",
+        "filename": "libnfc-nci/src/include/nci_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1985025
+      },
+      "writtenOn": "2025-01-13T11:32:56Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "015e3d77_24f7109d",
+      "range": {
+        "startLine": 239,
+        "startChar": 0,
+        "endLine": 239,
+        "endChar": 36
+      },
+      "revId": "3b9226e3bea1f3ced358b9553d28b58a9a3e1062",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
