@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e6571cc_8a5ff791",
+        "filename": "NfcNci/src/com/android/nfc/NfcService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 934,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-01-13T23:20:00Z",
+      "side": 1,
+      "message": "Do we need this? This is just a file writing logic that can be done from out side the NFC stack by the vendor extension. The other 3 file changes to parse the update conf file inside the NFC stack look ok to me.",
+      "range": {
+        "startLine": 901,
+        "startChar": 0,
+        "endLine": 934,
+        "endChar": 0
+      },
+      "revId": "57e95c29054baae55ec75dba6b90a664201a3d2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
