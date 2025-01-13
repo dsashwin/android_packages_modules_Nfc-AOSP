@@ -146,6 +146,7 @@ import java.io.PrintWriter;
 import java.io.StringWriter;
 import java.io.UnsupportedEncodingException;
 import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
 import java.nio.file.Files;
 import java.security.SecureRandom;
 import java.time.Instant;
@@ -1744,7 +1745,9 @@ public class NfcService implements DeviceHostListener, ForegroundUtils.Callback 
 
             mCardEmulationManager.updateForDefaultSwpToEuicc();
             try {
+                Log.i(TAG, "about to get lock", new Throwable());
                 mRoutingWakeLock.acquire();
+                Log.i(TAG, "got lock");
                 try {
                     if (!mIsAlwaysOnSupported || mIsRecovering
                             || (mAlwaysOnState != NfcAdapter.STATE_ON
@@ -1753,6 +1756,7 @@ public class NfcService implements DeviceHostListener, ForegroundUtils.Callback 
                             // Recovering needs the full init. Put default value
                             mAlwaysOnState = NfcAdapter.STATE_OFF;
                         }
+                        Log.i(TAG, "about to initialize device host");
                         if (!mDeviceHost.initialize()) {
                             Log.w(TAG, "Error enabling NFC");
                             updateState(NfcAdapter.STATE_OFF);
@@ -1767,17 +1771,22 @@ public class NfcService implements DeviceHostListener, ForegroundUtils.Callback 
                         return false;
                     }
                 } finally {
+                    Log.i(TAG, "finally 1");
+
                     if (mRoutingWakeLock.isHeld()) {
                         mRoutingWakeLock.release();
                     }
                 }
             } finally {
+                Log.i(TAG, "finally 2");
+
                 watchDog.cancel();
             }
 
+            Log.i(TAG, "about to get nci version");
             mSkipNdefRead = NfcProperties.skipNdefRead().orElse(false);
             nci_version = getNciVersion();
-            Log.d(TAG, "NCI_Version: " + nci_version);
+            Log.i(TAG, "NCI_Version: " + nci_version);
 
             mPendingPowerStateUpdate = false;
 
@@ -2000,6 +2009,7 @@ public class NfcService implements DeviceHostListener, ForegroundUtils.Callback 
                 }
                 if (mState == NfcAdapter.STATE_ON && mCardEmulationManager != null) {
                     mCardEmulationManager.updateForShouldDefaultToObserveMode(getUserId());
+                    mCardEmulationManager.updateFirmwareExitFramesForWalletRole(getUserId());
                 }
                 if (mAlwaysOnState != NfcAdapter.STATE_TURNING_ON) {
                     Intent intent = new Intent(NfcAdapter.ACTION_ADAPTER_STATE_CHANGED);
@@ -6015,4 +6025,19 @@ public class NfcService implements DeviceHostListener, ForegroundUtils.Callback 
         }
     }
 
+    public boolean isFirmwareExitFramesSupported() {
+        return mDeviceHost.isFirmwareExitFramesSupported();
+    }
+
+    public int getNumberOfFirmwareExitFramesSupported() {
+        return mDeviceHost.getNumberOfFirmwareExitFramesSupported();
+    }
+
+    public boolean setFirmwareExitFrameTable(List<ExitFrame> exitFrames, int timeoutMs) {
+        // Convert to little endian, two byte array
+        byte[] timeoutBytes = new byte[2];
+        timeoutBytes[0] = (byte) timeoutMs;
+        timeoutBytes[1] = (byte) (timeoutMs >> 8);
+        return mDeviceHost.setFirmwareExitFrameTable(exitFrames.toArray(ExitFrame[]::new), timeoutBytes);
+    }
 }

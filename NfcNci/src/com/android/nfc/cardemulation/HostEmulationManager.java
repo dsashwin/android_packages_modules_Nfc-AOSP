@@ -515,6 +515,7 @@ public class HostEmulationManager {
                 mPendingPollingLoopFrames = new ArrayList<PollingFrame>(1);
             }
             for (PollingFrame pollingFrame : pollingFrames) {
+                Log.d(TAG, "polling frame type: " + pollingFrame.getType());
                 if (mUnprocessedPollingFrames != null) {
                     mUnprocessedPollingFrames.add(pollingFrame);
                 } else if (pollingFrame.getType()
