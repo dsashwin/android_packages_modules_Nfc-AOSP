@@ -2000,6 +2000,7 @@ public class NfcService implements DeviceHostListener, ForegroundUtils.Callback 
                 }
                 if (mState == NfcAdapter.STATE_ON && mCardEmulationManager != null) {
                     mCardEmulationManager.updateForShouldDefaultToObserveMode(getUserId());
+                    mCardEmulationManager.updateFirmwareExitFramesForWalletRole(getUserId());
                 }
                 if (mAlwaysOnState != NfcAdapter.STATE_TURNING_ON) {
                     Intent intent = new Intent(NfcAdapter.ACTION_ADAPTER_STATE_CHANGED);
@@ -6015,4 +6016,24 @@ public class NfcService implements DeviceHostListener, ForegroundUtils.Callback 
         }
     }
 
+    public boolean isFirmwareExitFramesSupported() {
+        return mDeviceHost.isFirmwareExitFramesSupported();
+    }
+
+    public int getNumberOfFirmwareExitFramesSupported() {
+        return mDeviceHost.getNumberOfFirmwareExitFramesSupported();
+    }
+
+    public boolean setFirmwareExitFrameTable(List<ExitFrame> exitFrames, int timeoutMs) {
+        if (timeoutMs > 0xFFFF) {
+            Log.w(TAG,
+                    "Exit frame timeout is larger than 16 bits, timeout might will be truncated.");
+        }
+        // Convert to little endian, two byte array
+        byte[] timeoutBytes = new byte[2];
+        timeoutBytes[0] = (byte) timeoutMs;
+        timeoutBytes[1] = (byte) (timeoutMs >> 8);
+        return mDeviceHost.setFirmwareExitFrameTable(exitFrames.toArray(ExitFrame[]::new),
+                timeoutBytes);
+    }
 }
