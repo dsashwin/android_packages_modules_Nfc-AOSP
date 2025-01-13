@@ -148,6 +148,9 @@ void HciEventManager::nfaHciCallback(tNFA_HCI_EVT event,
   if (eventData == nullptr) {
     return;
   }
+  if (event != NFA_HCI_EVENT_RCVD_EVT) {
+    return;
+  }
 
   LOG(DEBUG) << StringPrintf(
       "event=%d code=%d pipe=%d len=%d", event, eventData->rcvd_evt.evt_code,
