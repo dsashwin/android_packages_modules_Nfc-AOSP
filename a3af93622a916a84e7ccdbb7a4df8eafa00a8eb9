@@ -40,6 +40,30 @@
       ],
       "revId": "a3af93622a916a84e7ccdbb7a4df8eafa00a8eb9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c7e6522_25bb524a",
+        "filename": "NfcNci/src/com/android/nfc/NfcService.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1949311
+      },
+      "writtenOn": "2025-01-13T23:08:42Z",
+      "side": 1,
+      "message": "Yeah originally used this but ended up just doing the bit operations manually since we only support two bytes",
+      "parentUuid": "037433ab_a525f47c",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 26
+      },
+      "revId": "a3af93622a916a84e7ccdbb7a4df8eafa00a8eb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
