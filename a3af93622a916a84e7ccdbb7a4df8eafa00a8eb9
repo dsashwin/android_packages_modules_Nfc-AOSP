@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "037433ab_a525f47c",
+        "filename": "NfcNci/src/com/android/nfc/NfcService.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-01-13T23:01:45Z",
+      "side": 1,
+      "message": "unused. Did you intend to use this for the byte order swap for timeout?",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "357ff473_91ec216f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "NfcNci/src/com/android/nfc/NfcService.java",
+              "range": {
+                "startLine": 149,
+                "startChar": 0,
+                "endLine": 150,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "a3af93622a916a84e7ccdbb7a4df8eafa00a8eb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
