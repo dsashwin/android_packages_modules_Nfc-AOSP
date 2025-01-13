@@ -277,6 +277,7 @@ typedef struct {
 /* NFCEE removed                */
 #define NFC_NFCEE_STATUS_REMOVED NCI_NFCEE_STS_REMOVED
 
+#define NFC_NFCEE_STATUS_UNRESPONSIVE NCI_NFCEE_STS_UNRESPONSIVE
 /* the data type associated with NFC_NFCEE_INFO_REVT */
 typedef struct {
   tNFC_STATUS status;    /* The event status - place holder  */
