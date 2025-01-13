@@ -701,13 +701,13 @@ public class BluetoothPeripheralHandover implements BluetoothProfile.ServiceList
             switch (profile) {
                 case BluetoothProfile.HEADSET:
                     mHeadset = (BluetoothHeadset) proxy;
-                    if (mA2dp != null) {
+                    if (mHeadset != null) {
                         mHandler.sendEmptyMessage(MSG_NEXT_STEP);
                     }
                     break;
                 case BluetoothProfile.A2DP:
                     mA2dp = (BluetoothA2dp) proxy;
-                    if (mHeadset != null) {
+                    if (mA2dp != null) {
                         mHandler.sendEmptyMessage(MSG_NEXT_STEP);
                     }
                     break;
@@ -723,7 +723,10 @@ public class BluetoothPeripheralHandover implements BluetoothProfile.ServiceList
 
     @Override
     public void onServiceDisconnected(int profile) {
-        // We can ignore these
+        // reset proxies to null
+        mA2dp = null;
+        mHeadset = null;
+        mInput = null;
     }
 
     void sendRetryMessage(int waitTime) {
