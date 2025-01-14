@@ -1359,7 +1359,7 @@ public class HostEmulationManagerTest {
 
     @Test
     public void testSlowTapTrace() {
-        when(android.nfc.Flags.nfcHceLatencyEvents()).thenReturn(true);
+        when(com.android.nfc.module.flags.Flags.nfcHceLatencyEvents()).thenReturn(true);
         mHostEmulationManager.onFieldChangeDetected(true);
         mHostEmulationManager.onHostEmulationActivated();
 
