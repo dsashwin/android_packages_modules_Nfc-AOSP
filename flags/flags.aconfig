@@ -1,0 +1,2 @@
+package: "com.android.nfc.flags"
+container: "com.android.nfcservices"
