@@ -40,6 +40,30 @@
       ],
       "revId": "dc27f4d71ae728ca99e49e31bb913597b4035f94",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48372aae_ece32e66",
+        "filename": "tests/cts/hostsidetests/multidevices/cts_nfc_hce_multi_device_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1968105
+      },
+      "writtenOn": "2025-01-14T20:05:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a64fdc20_5e40e12b",
+      "range": {
+        "startLine": 426,
+        "startChar": 0,
+        "endLine": 426,
+        "endChar": 59
+      },
+      "revId": "dc27f4d71ae728ca99e49e31bb913597b4035f94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
