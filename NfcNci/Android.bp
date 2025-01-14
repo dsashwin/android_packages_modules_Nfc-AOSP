@@ -43,9 +43,11 @@ java_defaults {
         "PlatformProperties",
         "nfc-event-log-proto",
         "com.android.nfc.flags-aconfig-java",
+        "com.android.nfcservices.flags-aconfig-java",
     ],
     flags_packages: [
         "com.android.nfc.flags-aconfig",
+        "com.android.nfcservices.flags-aconfig",
     ],
     privileged: true,
     optimize: {
