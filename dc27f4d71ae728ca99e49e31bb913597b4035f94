@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a64fdc20_5e40e12b",
+        "filename": "tests/cts/hostsidetests/multidevices/cts_nfc_hce_multi_device_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1949311
+      },
+      "writtenOn": "2025-01-14T19:08:27Z",
+      "side": 1,
+      "message": "Can you make a `pressHome` snippet method https://developer.android.com/reference/androidx/test/uiautomator/UiDevice#pressHome() so it\u0027s the same as the `pressMenu` snippet method we already use?",
+      "range": {
+        "startLine": 426,
+        "startChar": 0,
+        "endLine": 426,
+        "endChar": 59
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e7240550_6b0a4f1a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tests/cts/hostsidetests/multidevices/cts_nfc_hce_multi_device_test.py",
+              "range": {
+                "startLine": 426,
+                "startChar": 0,
+                "endLine": 427,
+                "endChar": 0
+              },
+              "replacement": "        self.emulator.nfc_emulator.pressHome()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "dc27f4d71ae728ca99e49e31bb913597b4035f94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
