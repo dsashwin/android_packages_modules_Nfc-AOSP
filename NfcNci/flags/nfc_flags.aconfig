@@ -89,6 +89,11 @@ flag {
     bug: "357505987"
 }
 
+<<<<<<< PATCH SET (5631ee nfc: Create mainline compliant nfc flags)
+// Don't add any new flags for Android 16+ targeting features. Use the flags
+// in com.android.nfcservices.flags (packages/modules/Nfc/flags) instead.
+||||||| BASE
+=======
 flag {
     name: "nfc_hce_latency_events"
     is_exported: true
@@ -96,3 +101,4 @@ flag {
     description: "Enables tracking latency for HCE"
     bug: "379849603"
 }
+>>>>>>> BASE      (f74cb1 Merge "[nfc-test] Add test coverage for register wlc state l)
