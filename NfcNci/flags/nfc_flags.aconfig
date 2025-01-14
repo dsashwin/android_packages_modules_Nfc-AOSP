@@ -96,3 +96,6 @@ flag {
     description: "Enables tracking latency for HCE"
     bug: "379849603"
 }
+
+# Don't add any new flags for Android 16+ targeting features. Use the flags
+# in com.android.nfcservices.flags (packages/modules/Nfc/flags) instead.
