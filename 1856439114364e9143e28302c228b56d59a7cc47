@@ -16,6 +16,24 @@
       "message": "Wouldn\u0027t it be better to rename \"restartRfDiscovery\" to \"onRestartRfDiscovery\" and \"restartRFDiscovery\" to \"restartRfDiscovery\"?",
       "revId": "1856439114364e9143e28302c228b56d59a7cc47",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1945944f_aae71402",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985025
+      },
+      "writtenOn": "2025-01-15T05:12:49Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "47ebb9c9_06658003",
+      "revId": "1856439114364e9143e28302c228b56d59a7cc47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
