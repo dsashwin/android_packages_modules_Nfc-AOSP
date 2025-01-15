@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88cca8ac_6c198250",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3671816
+      },
+      "writtenOn": "2025-01-15T19:13:24Z",
+      "side": 1,
+      "message": "Removed an unused field that caused tests to crash on PollingFrameTestCase object creation.",
+      "revId": "f442290b3d8422dd7e347f906a6f0e51e8cf55a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
