@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3f4a324_6a47f2bc",
+        "filename": "libnfc-nci/tests/src/gki_buffer_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 3136400
+      },
+      "writtenOn": "2025-01-15T06:38:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ff21e08_bfafe876",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "7e4091e627fe94efb36c664467938c6c9306bd29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58007ead_78e25c84",
@@ -61,6 +85,30 @@
           ]
         }
       ],
+      "revId": "7e4091e627fe94efb36c664467938c6c9306bd29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2dea432_93ddf871",
+        "filename": "libnfc-nci/tests/src/gki_timer_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 3136400
+      },
+      "writtenOn": "2025-01-15T06:38:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58007ead_78e25c84",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
       "revId": "7e4091e627fe94efb36c664467938c6c9306bd29",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
