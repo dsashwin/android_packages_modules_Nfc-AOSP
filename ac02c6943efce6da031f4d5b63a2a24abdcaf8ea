@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "147a0f80_858083aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-01-15T09:14:34Z",
+      "side": 1,
+      "message": "a",
+      "revId": "ac02c6943efce6da031f4d5b63a2a24abdcaf8ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96feb68b_7804a773",
@@ -62,6 +79,108 @@
         "endLine": 515,
         "endChar": 77
       },
+      "revId": "ac02c6943efce6da031f4d5b63a2a24abdcaf8ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53f31765_f98198e8",
+        "filename": "NfcNci/src/com/android/nfc/cardemulation/RegisteredServicesCache.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-01-15T09:14:34Z",
+      "side": 1,
+      "message": "Use [SYSTEM](https://cs.android.com/android/platform/superproject/main/+/main:frameworks/base/core/java/android/os/UserHandle.java;drc\u003d9e4b2c126da5c08da547cc7cb0c8a838da54d868;l\u003d115).getIdentifier()",
+      "range": {
+        "startLine": 515,
+        "startChar": 21,
+        "endLine": 515,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5f279ee5_1d2e3d02",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "NfcNci/src/com/android/nfc/cardemulation/RegisteredServicesCache.java",
+              "range": {
+                "startLine": 515,
+                "startChar": 0,
+                "endLine": 516,
+                "endChar": 0
+              },
+              "replacement": "        if (userId \u003d\u003d UserHandle.SYSTEM.getIdentifier()\n                \u0026\u0026 NfcService.getInstance().isNdefNfceefeatureEnabled()) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ac02c6943efce6da031f4d5b63a2a24abdcaf8ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4b26938_26fa66b0",
+        "filename": "NfcNci/src/com/android/nfc/cardemulation/RegisteredServicesCache.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-01-15T09:14:34Z",
+      "side": 1,
+      "message": "We agreed to use a more user understandable name like `Embedded Tag`? Also, use a string resource for this so that it can be correctly translated to locales.",
+      "range": {
+        "startLine": 530,
+        "startChar": 21,
+        "endLine": 530,
+        "endChar": 39
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "65426fcd_4dc0d7fc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "NfcNci/src/com/android/nfc/cardemulation/RegisteredServicesCache.java",
+              "range": {
+                "startLine": 53,
+                "startChar": 0,
+                "endLine": 53,
+                "endChar": 0
+              },
+              "replacement": "import android.R;\n"
+            },
+            {
+              "path": "NfcNci/src/com/android/nfc/cardemulation/RegisteredServicesCache.java",
+              "range": {
+                "startLine": 530,
+                "startChar": 0,
+                "endLine": 531,
+                "endChar": 0
+              },
+              "replacement": "                    mContext.getString(R.string.ndef_nfcee_service_name),\n"
+            },
+            {
+              "path": "NfcNci/src/com/android/nfc/cardemulation/RegisteredServicesCache.java",
+              "range": {
+                "startLine": 536,
+                "startChar": 0,
+                "endLine": 539,
+                "endChar": 0
+              },
+              "replacement": "                    mContext.getString(R.string.ndef_nfcee_service_name),\n                    mContext.getString(R.string.ndef_nfcee_service_category),\n                    mContext.getString(R.string.ndef_nfcee_service_category));\n"
+            }
+          ]
+        }
+      ],
       "revId": "ac02c6943efce6da031f4d5b63a2a24abdcaf8ea",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
