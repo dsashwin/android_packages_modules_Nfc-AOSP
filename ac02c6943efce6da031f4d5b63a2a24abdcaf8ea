@@ -40,6 +40,30 @@
       ],
       "revId": "ac02c6943efce6da031f4d5b63a2a24abdcaf8ea",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b927b52_341ef951",
+        "filename": "NfcNci/src/com/android/nfc/cardemulation/RegisteredServicesCache.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1153044
+      },
+      "writtenOn": "2025-01-15T08:37:22Z",
+      "side": 1,
+      "message": "No we cannot because isNdefNfceeEmulationSupported() checks if the NFCEE_DISCOVERY_NTF for the NDEF-NFCEE was received and at the time this call is done, the NFA as not yet been enabled. This is why a new function to check instead the content of the HAL configuration file is needed.",
+      "parentUuid": "96feb68b_7804a773",
+      "range": {
+        "startLine": 515,
+        "startChar": 52,
+        "endLine": 515,
+        "endChar": 77
+      },
+      "revId": "ac02c6943efce6da031f4d5b63a2a24abdcaf8ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
