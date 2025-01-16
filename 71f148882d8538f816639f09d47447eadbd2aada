@@ -1,0 +1,65 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69d76b0e_29f8697e",
+        "filename": "NfcNci/src/com/android/nfc/cardemulation/HostEmulationManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1265,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-01-16T01:13:22Z",
+      "side": 1,
+      "message": "how does this work? I don\u0027t see the app\u0027s target SDK being sent into the call. How is this only limiting the behavior depending on the corresponding app\u0027s target SDK?",
+      "range": {
+        "startLine": 1265,
+        "startChar": 28,
+        "endLine": 1265,
+        "endChar": 60
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c3b98d90_b926934e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "NfcNci/src/com/android/nfc/cardemulation/HostEmulationManager.java",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "NfcNci/src/com/android/nfc/cardemulation/HostEmulationManager.java",
+              "range": {
+                "startLine": 140,
+                "startChar": 0,
+                "endLine": 144,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "NfcNci/src/com/android/nfc/cardemulation/HostEmulationManager.java",
+              "range": {
+                "startLine": 1263,
+                "startChar": 0,
+                "endLine": 1266,
+                "endChar": 0
+              },
+              "replacement": "            if (mServiceUserId \u003d\u003d -1) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "71f148882d8538f816639f09d47447eadbd2aada",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
