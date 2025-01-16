@@ -84,6 +84,30 @@
       },
       "revId": "71f148882d8538f816639f09d47447eadbd2aada",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22d0ce46_0882a50c",
+        "filename": "NfcNci/src/com/android/nfc/cardemulation/HostEmulationManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1265,
+      "author": {
+        "id": 1978537
+      },
+      "writtenOn": "2025-01-16T23:10:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ded21676_7849e130",
+      "range": {
+        "startLine": 1265,
+        "startChar": 28,
+        "endLine": 1265,
+        "endChar": 60
+      },
+      "revId": "71f148882d8538f816639f09d47447eadbd2aada",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
