@@ -124,6 +124,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0f25e79_db78a213",
+        "filename": "NfcNci/src/com/android/nfc/cardemulation/RegisteredServicesCache.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1328430
+      },
+      "writtenOn": "2025-01-16T13:19:05Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3b927b52_341ef951",
+      "range": {
+        "startLine": 515,
+        "startChar": 52,
+        "endLine": 515,
+        "endChar": 77
+      },
+      "revId": "ac02c6943efce6da031f4d5b63a2a24abdcaf8ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d6b06b9_13a3996d",
+        "filename": "NfcNci/src/com/android/nfc/cardemulation/RegisteredServicesCache.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1328430
+      },
+      "writtenOn": "2025-01-16T13:19:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53f31765_f98198e8",
+      "range": {
+        "startLine": 515,
+        "startChar": 21,
+        "endLine": 515,
+        "endChar": 23
+      },
+      "revId": "ac02c6943efce6da031f4d5b63a2a24abdcaf8ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a4b26938_26fa66b0",
@@ -181,6 +229,30 @@
           ]
         }
       ],
+      "revId": "ac02c6943efce6da031f4d5b63a2a24abdcaf8ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65e3a21a_a4bb3f87",
+        "filename": "NfcNci/src/com/android/nfc/cardemulation/RegisteredServicesCache.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1328430
+      },
+      "writtenOn": "2025-01-16T13:19:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4b26938_26fa66b0",
+      "range": {
+        "startLine": 530,
+        "startChar": 21,
+        "endLine": 530,
+        "endChar": 39
+      },
       "revId": "ac02c6943efce6da031f4d5b63a2a24abdcaf8ea",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
