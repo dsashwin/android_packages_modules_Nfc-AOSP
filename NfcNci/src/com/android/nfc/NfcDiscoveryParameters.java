@@ -64,7 +64,8 @@ public final class NfcDiscoveryParameters {
 
     static final int NFC_POLL_DEFAULT = -1;
 
-    // NOTE: when adding a new field, don't forget to update equals() and toString() below
+    // NOTE: when adding a new field, don't forget to update equals(), hashCode()
+    // and toString() below
     private int mTechMask = 0;
     private boolean mEnableLowPowerDiscovery = true;
     private boolean mEnableReaderMode = false;
@@ -90,6 +91,14 @@ public final class NfcDiscoveryParameters {
 
     public boolean shouldEnableDiscovery() {
         return mTechMask != 0 || mEnableHostRouting;
+    }
+
+    @Override
+    public int hashCode() {
+        return 5 + mTechMask
+            + (mEnableLowPowerDiscovery ? 128 : 0)
+            + (mEnableReaderMode ? 256 : 0)
+            + (mEnableHostRouting ? 512 : 0);
     }
 
     @Override
