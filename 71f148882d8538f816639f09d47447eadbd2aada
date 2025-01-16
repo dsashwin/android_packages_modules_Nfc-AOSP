@@ -60,6 +60,30 @@
       ],
       "revId": "71f148882d8538f816639f09d47447eadbd2aada",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ded21676_7849e130",
+        "filename": "NfcNci/src/com/android/nfc/cardemulation/HostEmulationManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1265,
+      "author": {
+        "id": 1978537
+      },
+      "writtenOn": "2025-01-16T23:10:20Z",
+      "side": 1,
+      "message": "We pass the user id of the app (mServiceUserId) into isChangeEnabled() and it checks the target SDK of the app associated with the user Id \nhttps://cs.android.com/android/platform/superproject/main/+/main:frameworks/base/core/java/android/app/compat/CompatChanges.java;l\u003d100;drc\u003d9906a10b5fe84ce113ec888af1da5dfba62949c6;bpv\u003d1;bpt\u003d1\n\nNote: There is also a version of this method that take the packageName and does a similar lookup",
+      "parentUuid": "69d76b0e_29f8697e",
+      "range": {
+        "startLine": 1265,
+        "startChar": 28,
+        "endLine": 1265,
+        "endChar": 60
+      },
+      "revId": "71f148882d8538f816639f09d47447eadbd2aada",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
