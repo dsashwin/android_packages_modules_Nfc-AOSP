@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bfcd9cd_74c7ec91",
+        "filename": "NfcNci/src/com/android/nfc/NfcDiscoveryParameters.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1576846
+      },
+      "writtenOn": "2025-01-17T00:22:57Z",
+      "side": 1,
+      "message": "I am not quite sure where the hashCode is used but the mTechMask size could be more than 1 byte, is it intentional?",
+      "fixSuggestions": [
+        {
+          "fixId": "50363f58_22151c7e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "NfcNci/src/com/android/nfc/NfcDiscoveryParameters.java",
+              "range": {
+                "startLine": 98,
+                "startChar": 0,
+                "endLine": 102,
+                "endChar": 0
+              },
+              "replacement": "        return (mTechMask \u003c\u003c 2)\n            | (mEnableLowPowerDiscovery ? 1 : 0)\n            | (mEnableReaderMode ? 2 : 0)\n            | (mEnableHostRouting ? 4 : 0);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "502aba3af22082d5540189aad09544bf2bd9b5d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
