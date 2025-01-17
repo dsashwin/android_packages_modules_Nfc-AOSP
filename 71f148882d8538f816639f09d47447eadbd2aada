@@ -108,6 +108,30 @@
       },
       "revId": "71f148882d8538f816639f09d47447eadbd2aada",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a96bef38_ae8c7369",
+        "filename": "NfcNci/src/com/android/nfc/cardemulation/HostEmulationManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1265,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-01-17T04:12:47Z",
+      "side": 1,
+      "message": "See reference [here](https://source.corp.google.com/h/googleplex-android/platform/superproject/main/+/main:frameworks/base/core/java/android/app/compat/CompatChanges.java;drc\u003db4207ae4b5b2f014a4e04ec137673b1a66b6ec24;l\u003d100). That takes the UID of the corresponding app. `mServiceUserId` is the user id (i.e user 0, etc) of the role holder app (not uid). `UserId !\u003d uid`.\n\nYou will need to use the package name version of CompatChanges.isChangeEnabled() since I don\u0027t think we are storing the uid of the app here.\n\n\n```\nCompatChanges.isChangeEnabled(\n     DONT_IMMEDIATELY_UNBIND_SERVICES, mServiceName, mServiceUserId);\n```",
+      "parentUuid": "22d0ce46_0882a50c",
+      "range": {
+        "startLine": 1265,
+        "startChar": 28,
+        "endLine": 1265,
+        "endChar": 60
+      },
+      "revId": "71f148882d8538f816639f09d47447eadbd2aada",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
