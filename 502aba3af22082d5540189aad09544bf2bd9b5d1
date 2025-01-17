@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac8f68fb_cd51bce0",
+        "filename": "NfcNci/src/com/android/nfc/NfcDiscoveryParameters.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1978537
+      },
+      "writtenOn": "2025-01-17T14:07:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2bfcd9cd_74c7ec91",
+      "revId": "502aba3af22082d5540189aad09544bf2bd9b5d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad99ab2f_5612227b",
