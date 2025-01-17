@@ -34,6 +34,57 @@
       ],
       "revId": "502aba3af22082d5540189aad09544bf2bd9b5d1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad99ab2f_5612227b",
+        "filename": "NfcNci/src/com/android/nfc/NfcDiscoveryParameters.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-01-17T04:06:11Z",
+      "side": 1,
+      "message": "Please use `Objects.hash(mTechMask, mEnableLowPowerDiscovery, mEnableReaderMode, mEnableHostRouting)`",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 45
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "350ac68e_247f7bf5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "NfcNci/src/com/android/nfc/NfcDiscoveryParameters.java",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": "import java.util.Objects;\n\n"
+            },
+            {
+              "path": "NfcNci/src/com/android/nfc/NfcDiscoveryParameters.java",
+              "range": {
+                "startLine": 98,
+                "startChar": 0,
+                "endLine": 102,
+                "endChar": 0
+              },
+              "replacement": "        return Objects.hash(mTechMask, mEnableLowPowerDiscovery, mEnableReaderMode, mEnableHostRouting);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "502aba3af22082d5540189aad09544bf2bd9b5d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
