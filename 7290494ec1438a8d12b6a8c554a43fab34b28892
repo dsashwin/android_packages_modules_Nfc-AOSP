@@ -1,5 +1,91 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1668f030_ff3eed06",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2025-01-17T14:02:22Z",
+      "side": 1,
+      "message": "Thanks for adding tests!  Just a couple drive-by suggestions.  Thanks!",
+      "revId": "7290494ec1438a8d12b6a8c554a43fab34b28892",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2522885_64bdc8a5",
+        "filename": "libnfc-nci/tests/src/tags_int_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2025-01-17T14:02:22Z",
+      "side": 1,
+      "message": "I\u0027d recommend `ASSERT_TRUE` here, instead of `EXPECT_TRUE`.  The difference is that if this is false with `ASSERT_TRUE`, then the test will immediately stop with failure right here.\n\nWith `EXPECT_TRUE`, even if `p1` is null we still continue to the next line, where we dereference `p1` and then crash the test.  That\u0027s harder to debug and figure out what happened as someone running the test, because there\u0027s a crash that obscures things.",
+      "revId": "7290494ec1438a8d12b6a8c554a43fab34b28892",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbaf2773_87af4f5e",
+        "filename": "libnfc-nci/tests/src/tags_int_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2025-01-17T14:02:22Z",
+      "side": 1,
+      "message": "Recommend `ASSERT_TRUE`.",
+      "revId": "7290494ec1438a8d12b6a8c554a43fab34b28892",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cd1c105_dd79c4ce",
+        "filename": "libnfc-nci/tests/src/tags_int_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2025-01-17T14:02:22Z",
+      "side": 1,
+      "message": "Recommend `ASSERT_TRUE`, and then note that we can get rid of the `if` statement after this.",
+      "revId": "7290494ec1438a8d12b6a8c554a43fab34b28892",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9c1dd3a_b734140d",
+        "filename": "libnfc-nci/tests/src/tags_int_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2025-01-17T14:02:22Z",
+      "side": 1,
+      "message": "Recommend `ASSERT_TRUE`, and then note that we can get rid of the `if` statement after this.",
+      "revId": "7290494ec1438a8d12b6a8c554a43fab34b28892",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
