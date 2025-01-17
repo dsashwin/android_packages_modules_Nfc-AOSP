@@ -85,6 +85,30 @@
       ],
       "revId": "502aba3af22082d5540189aad09544bf2bd9b5d1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41c0a398_65b65a10",
+        "filename": "NfcNci/src/com/android/nfc/NfcDiscoveryParameters.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1978537
+      },
+      "writtenOn": "2025-01-17T14:07:15Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "ad99ab2f_5612227b",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 45
+      },
+      "revId": "502aba3af22082d5540189aad09544bf2bd9b5d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
