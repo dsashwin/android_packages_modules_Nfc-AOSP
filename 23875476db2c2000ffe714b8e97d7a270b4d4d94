@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a65b791_f2a4b192",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-01-19T06:35:46Z",
+      "side": 1,
+      "message": "why `VIC`? It\u0027s odd to release a change for targetSdk \u003d V on B release. Why not make it targetSdk \u003d B since this change will reach other OEM devices in B release.",
+      "range": {
+        "startLine": 8,
+        "startChar": 11,
+        "endLine": 8,
+        "endChar": 14
+      },
+      "revId": "23875476db2c2000ffe714b8e97d7a270b4d4d94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
