@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a334aa47_c340b1db",
+        "filename": "NfcNci/src/com/android/nfc/ExitFrame.java",
+        "patchSetId": 16
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 3671816
+      },
+      "writtenOn": "2025-01-20T16:27:33Z",
+      "side": 1,
+      "message": "Could you please clarify if this field is based on the “RF Technologies” specification from the NCI or if it employs a different format, such as a bit mask (which may be the conclusion if one looks at `nfcManager_setFirmwareExitFrameTable`, where there are 4 unused lesser bits to the right of `is_prefix_allowed` bit?\n\nIf the former is the case, would I be correct in assuming that only the type “A” frames will be considered for matching purposes at present?",
+      "revId": "a08958715021d7df9b1c77e9f2d2820d2cc00a9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89eb4c82_dca30687",
