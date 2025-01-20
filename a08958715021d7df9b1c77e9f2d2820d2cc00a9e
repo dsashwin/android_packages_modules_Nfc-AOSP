@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f9dc6644_0e459109",
+        "filename": "NfcNci/src/com/android/nfc/ExitFrame.java",
+        "patchSetId": 16
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 3671816
+      },
+      "writtenOn": "2025-01-20T16:19:18Z",
+      "side": 1,
+      "message": "I assume that exit frame entries may have a size limit.\n\nIf that is the case, I believe that a max length check should be added here (and/or incorporated into the `PLPF_PATTERN` regex).",
+      "revId": "a08958715021d7df9b1c77e9f2d2820d2cc00a9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "89eb4c82_dca30687",
         "filename": "NfcNci/src/com/android/nfc/cardemulation/CardEmulationManager.java",
         "patchSetId": 16
