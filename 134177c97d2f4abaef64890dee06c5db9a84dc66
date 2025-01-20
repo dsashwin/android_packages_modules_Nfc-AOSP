@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d468eff_61efa304",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3601933
+      },
+      "writtenOn": "2025-01-20T02:42:06Z",
+      "side": 1,
+      "message": "Dear,\n\nPlease help review this change in your spare time, thank you.\n\nBy the way,\n\nWould you help to merge the following change? Best wishes.\n\nhttps://android-review.googlesource.com/c/platform/hardware/st/nfc/+/3455999",
+      "revId": "134177c97d2f4abaef64890dee06c5db9a84dc66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
