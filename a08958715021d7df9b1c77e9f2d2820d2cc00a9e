@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "126f2ad1_df677769",
+        "filename": "NfcNci/src/com/android/nfc/ExitFrame.java",
+        "patchSetId": 16
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1949311
+      },
+      "writtenOn": "2025-01-21T17:15:41Z",
+      "side": 1,
+      "message": "Good catch, will update so we get a 16 byte data and mask field with prefix matching true in this situation",
+      "parentUuid": "5d182550_5db88be2",
+      "revId": "a08958715021d7df9b1c77e9f2d2820d2cc00a9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f9dc6644_0e459109",
         "filename": "NfcNci/src/com/android/nfc/ExitFrame.java",
         "patchSetId": 16
