@@ -139,6 +139,24 @@
       "message": "If I understand correctly, \"Exit Frames\" are intended for performing the autotransact feature on the firmware level.\n\nWouldn’t that mean that it makes sense to register PLF \u0026 PLPFs only with a positive \u0027autotransact\u0027 flag?",
       "revId": "a08958715021d7df9b1c77e9f2d2820d2cc00a9e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4a2f4b2_3ae9e38b",
+        "filename": "NfcNci/src/com/android/nfc/cardemulation/CardEmulationManager.java",
+        "patchSetId": 16
+      },
+      "lineNbr": 1668,
+      "author": {
+        "id": 1949311
+      },
+      "writtenOn": "2025-01-21T17:16:19Z",
+      "side": 1,
+      "message": "Yes, I misread HostEmulationManager and didn\u0027t think we saved frames where autotransact was false, will fix",
+      "parentUuid": "89eb4c82_dca30687",
+      "revId": "a08958715021d7df9b1c77e9f2d2820d2cc00a9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
