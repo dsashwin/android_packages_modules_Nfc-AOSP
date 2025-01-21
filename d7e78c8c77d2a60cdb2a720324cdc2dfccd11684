@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "255b1a03_2959f6b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3601933
+      },
+      "writtenOn": "2025-01-21T09:10:22Z",
+      "side": 1,
+      "message": "Dear,\n\nThank you for your spare time to help review the feasibility of this modification. Best wishes~.",
+      "revId": "d7e78c8c77d2a60cdb2a720324cdc2dfccd11684",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
