@@ -23,6 +23,7 @@ import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
 import android.nfc.NfcAdapter;
+import android.os.UserHandle;
 
 import java.util.List;
 
@@ -83,7 +84,7 @@ public class NfcTagAllowNotification {
         NotificationManager notificationManager =
                 mContext.getSystemService(NotificationManager.class);
         notificationManager.createNotificationChannel(mNotificationChannel);
-        notificationManager.notify(NOTIFICATION_ID_NFC, builder.build());
+        notificationManager.notifyAsUser(null, NOTIFICATION_ID_NFC, builder.build(), UserHandle.ALL);
     }
 }
 
