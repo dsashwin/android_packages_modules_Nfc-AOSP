@@ -46,6 +46,7 @@ android_test {
         "android.test.runner.stubs",
         "android.test.base.stubs",
         "unsupportedappusage",
+        "NfcNciApex",
     ],
     data: [
         ":WalletRoleHolderApp",

@@ -58,6 +58,8 @@ import android.view.KeyEvent;
 import androidx.test.InstrumentationRegistry;
 import androidx.test.core.app.ApplicationProvider;
 
+import com.android.nfc.NfcInjector;
+
 import com.android.compatibility.common.util.ApiTest;
 import com.android.compatibility.common.util.CommonTestUtils;
 import com.android.compatibility.common.util.SystemUtil;
@@ -120,6 +122,8 @@ public class CardEmulationTest {
         FieldReader serviceField = new FieldReader(instance,
                 instance.getClass().getDeclaredField("sService"));
         mOldService = (INfcCardEmulation) serviceField.read();
+        
+        NfcInjector nfcInjector = NfcInjector.getInstance();
     }
 
     @After
