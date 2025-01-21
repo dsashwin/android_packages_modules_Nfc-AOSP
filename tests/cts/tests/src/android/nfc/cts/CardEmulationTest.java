@@ -1,5 +1,6 @@
 package android.nfc.cts;
 
+import static android.content.pm.PackageManager.PERMISSION_GRANTED;
 import static android.nfc.cardemulation.CardEmulation.SET_SERVICE_ENABLED_STATUS_OK;
 import static android.nfc.cts.WalletRoleTestUtils.CTS_PACKAGE_NAME;
 import static android.nfc.cts.WalletRoleTestUtils.WALLET_HOLDER_PACKAGE_NAME;
@@ -34,6 +35,7 @@ import android.database.ContentObserver;
 import android.net.Uri;
 import android.nfc.Flags;
 import android.nfc.INfcCardEmulation;
+import android.nfc.INfcEventCallback;
 import android.nfc.NfcAdapter;
 import android.nfc.cardemulation.AidGroup;
 import android.nfc.cardemulation.ApduServiceInfo;
@@ -69,8 +71,6 @@ import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.JUnit4;
-import org.mockito.Mock;
-import org.mockito.MockitoAnnotations;
 import org.mockito.internal.util.reflection.FieldReader;
 import org.mockito.internal.util.reflection.FieldSetter;
 
@@ -89,10 +89,13 @@ public class CardEmulationTest {
 
     private static final ComponentName mService =
         new ComponentName("android.nfc.cts", "android.nfc.cts.CtsMyHostApduService");
+    private static final String AID_STRING = "00000000000000";
+    private static final AidGroup AID_GROUP_FOR_SERVICE
+        = new AidGroup(List.of(AID_STRING), CardEmulation.CATEGORY_PAYMENT);
 
     private Context mContext;
     private INfcCardEmulation mOldService;
-    @Mock private INfcCardEmulation mEmulation;
+    private TestCardEmulationService mEmulation;
 
     @Rule
     public final CheckFlagsRule mCheckFlagsRule = DeviceFlagsValueProvider.createCheckFlagsRule();
@@ -107,9 +110,15 @@ public class CardEmulationTest {
         return pm.hasSystemFeature(PackageManager.FEATURE_NFC_OFF_HOST_CARD_EMULATION_ESE);
     }
 
+    private boolean hasInteractAcrossUsersFullPermission() {
+        PackageManager pm = InstrumentationRegistry.getContext().getPackageManager();
+        return pm.checkPermission(
+            "android.permission.INTERACT_ACROSS_USERS_FULL", "android.nfc.cts")
+            == PERMISSION_GRANTED;
+    }
+
     @Before
     public void setUp() throws NoSuchFieldException, RemoteException {
-        MockitoAnnotations.initMocks(this);
         assumeTrue("Device must support NFC HCE", supportsHardware());
         mContext = InstrumentationRegistry.getContext();
         mAdapter = NfcAdapter.getDefaultAdapter(mContext);
@@ -120,6 +129,7 @@ public class CardEmulationTest {
         FieldReader serviceField = new FieldReader(instance,
                 instance.getClass().getDeclaredField("sService"));
         mOldService = (INfcCardEmulation) serviceField.read();
+        mEmulation = new TestCardEmulationService();
     }
 
     @After
@@ -137,10 +147,192 @@ public class CardEmulationTest {
         }
     }
 
-    private void setMockService() throws NoSuchFieldException {
+    private void setNfcEmulationService() throws NoSuchFieldException {
         CardEmulation instance = CardEmulation.getInstance(mAdapter);
         FieldSetter.setField(instance, instance.getClass().getDeclaredField("sService"),
                 mEmulation);
+    }
+
+    final class TestCardEmulationService extends INfcCardEmulation.Stub {
+        private boolean isDefaultPaymentRegistered;
+        private ApduServiceInfo preferredService;
+        private List<ApduServiceInfo> services;
+
+        public void setIsDefaultPaymentRegistered(boolean isRegistered) {
+            isDefaultPaymentRegistered = isRegistered;
+        }
+
+        public void setPreferredPaymentService(ApduServiceInfo preferredService) {
+            this.preferredService = preferredService;
+        }
+
+        public void setServices(List<ApduServiceInfo> services) {
+            this.services = services;
+        }
+
+        @Override
+        public boolean isDefaultServiceForCategory(int userId, ComponentName service,
+            String category) {
+            return category.equals(CardEmulation.CATEGORY_PAYMENT);
+        }
+
+        @Override
+        public boolean isDefaultServiceForAid(int userId, ComponentName service, String aid) {
+            return aid.equals(AID_STRING);
+        }
+
+        @Override
+        public boolean setDefaultServiceForCategory(int userHandle, ComponentName service,
+            String category) {
+            return true;
+        }
+
+        @Override
+        public boolean setDefaultForNextTap(int userHandle, ComponentName service) {
+            return true;
+        }
+
+        @Override
+        public boolean setShouldDefaultToObserveModeForService(int userId, ComponentName service,
+            boolean enable) {
+            return true;
+        }
+
+        @Override
+        public boolean registerAidGroupForService(int userId, ComponentName service,
+            AidGroup aidGroup) throws RemoteException {
+            return true;
+        }
+
+        @Override
+        public boolean registerPollingLoopFilterForService(int userHandle, ComponentName service,
+            String pollingLoopFilter, boolean autoTransact) {
+            return true;
+        }
+
+        @Override
+        public boolean registerPollingLoopPatternFilterForService(int userHandle,
+            ComponentName service, String pollingLoopPatternFilter, boolean autoTransact) {
+            return true;
+        }
+
+        @Override
+        public boolean setOffHostForService(int userId, ComponentName service, String offHostSE) {
+            return offHostSE.equals("eSE1");
+        }
+
+        @Override
+        public boolean unsetOffHostForService(int userId, ComponentName service) {
+            return true;
+        }
+
+        @Override
+        public AidGroup getAidGroupForService(int userId, ComponentName service, String category) {
+            if (category.equals(CardEmulation.CATEGORY_PAYMENT)) {
+                return AID_GROUP_FOR_SERVICE;
+            } else {
+                return null;
+            }
+        }
+
+        @Override
+        public boolean removeAidGroupForService(int userId, ComponentName service,
+            String category) {
+            return category.equals(CardEmulation.CATEGORY_PAYMENT);
+        }
+
+        @Override
+        public boolean removePollingLoopFilterForService(int userHandle, ComponentName service,
+            String pollingLoopFilter) {
+            return true;
+        }
+
+        @Override
+        public boolean removePollingLoopPatternFilterForService(int userHandle,
+            ComponentName service, String pollingLoopPatternFilter) {
+            return true;
+        }
+
+        @Override
+        public List<ApduServiceInfo> getServices(int userId, String category) {
+            return services;
+        }
+
+        @Override
+        public boolean setPreferredService(ComponentName service) {
+            return service == mService;
+        }
+
+        @Override
+        public boolean unsetPreferredService() throws RemoteException {
+            return true;
+        }
+
+        @Override
+        public boolean supportsAidPrefixRegistration() throws RemoteException {
+            return true;
+        }
+
+        @Override
+        public ApduServiceInfo getPreferredPaymentService(int userId) throws RemoteException {
+            return preferredService;
+        }
+
+        @Override
+        public int setServiceEnabledForCategoryOther(int userId, ComponentName app,
+            boolean status) {
+            return SET_SERVICE_ENABLED_STATUS_OK;
+        }
+
+        @Override
+        public boolean isDefaultPaymentRegistered() throws RemoteException {
+            return isDefaultPaymentRegistered;
+        }
+
+        @Override
+        public void overrideRoutingTable(int userHandle, String protocol, String technology,
+            String pkg) {}
+
+        @Override
+        public void recoverRoutingTable(int userHandle) {}
+
+        @Override
+        public boolean isEuiccSupported() {
+            return true;
+        }
+
+        @Override
+        public int getDefaultNfcSubscriptionId(String pkg) {
+            return 0;
+        }
+
+        @Override
+        public int setDefaultNfcSubscriptionId(int subscriptionId, String pkg) {
+            return 0;
+        }
+
+        @Override
+        public void setAutoChangeStatus(boolean state) {}
+
+        @Override
+        public boolean isAutoChangeEnabled() {
+            return true;
+        }
+
+        @Override
+        public List<String> getRoutingStatus() {
+            return new ArrayList<String>();
+        }
+
+        @Override
+        public void overwriteRoutingTable(int userHandle, String emptyAid, String protocol,
+            String tech, String sc) {}
+
+        @Override
+        public void registerNfcEventCallback(INfcEventCallback listener) {}
+
+        @Override
+        public void unregisterNfcEventCallback(INfcEventCallback listener) {}
     }
 
     @Test
@@ -151,9 +343,7 @@ public class CardEmulationTest {
 
     @Test
     public void testIsDefaultServiceForCategory() throws NoSuchFieldException, RemoteException {
-        CardEmulation instance = createMockedInstance();
-        when(mEmulation.isDefaultServiceForCategory(anyInt(), any(ComponentName.class),
-            anyString())).thenReturn(true);
+        CardEmulation instance = createInstance();
         boolean result = instance.isDefaultServiceForCategory(mService,
             CardEmulation.CATEGORY_PAYMENT);
         Assert.assertTrue(result);
@@ -161,11 +351,8 @@ public class CardEmulationTest {
 
     @Test
     public void testIsDefaultServiceForAid() throws NoSuchFieldException, RemoteException {
-        CardEmulation instance = createMockedInstance();
-        String aid = "00000000000000";
-        when(mEmulation.isDefaultServiceForAid(anyInt(), any(ComponentName.class), anyString()))
-            .thenReturn(true);
-        boolean result = instance.isDefaultServiceForAid(mService, aid);
+        CardEmulation instance = createInstance();
+        boolean result = instance.isDefaultServiceForAid(mService, AID_STRING);
         Assert.assertTrue(result);
     }
 
@@ -188,8 +375,8 @@ public class CardEmulationTest {
     @Test
     public void testGetSelectionModeForCategoryWithCategoryPaymentAndPaymentRegistered()
         throws NoSuchFieldException, RemoteException {
-        CardEmulation instance = createMockedInstance();
-        when(mEmulation.isDefaultPaymentRegistered()).thenReturn(true);
+        CardEmulation instance = createInstance();
+        mEmulation.setIsDefaultPaymentRegistered(true);
         int result = instance.getSelectionModeForCategory(CardEmulation.CATEGORY_PAYMENT);
         Assert.assertEquals(CardEmulation.SELECTION_MODE_PREFER_DEFAULT, result);
     }
@@ -197,8 +384,8 @@ public class CardEmulationTest {
     @Test
     public void testGetSelectionModeForCategoryWithCategoryPaymentAndWithoutPaymentRegistered()
         throws NoSuchFieldException, RemoteException {
-        CardEmulation instance = createMockedInstance();
-        when(mEmulation.isDefaultPaymentRegistered()).thenReturn(false);
+        CardEmulation instance = createInstance();
+        mEmulation.setIsDefaultPaymentRegistered(false);
         int result = instance.getSelectionModeForCategory(CardEmulation.CATEGORY_PAYMENT);
         Assert.assertEquals(CardEmulation.SELECTION_MODE_ALWAYS_ASK, result);
     }
@@ -213,10 +400,8 @@ public class CardEmulationTest {
     @Test
     public void testRegisterAidsForService() throws NoSuchFieldException, RemoteException {
         ArrayList<String> aids = new ArrayList<String>();
-        aids.add("00000000000000");
-        CardEmulation cardEmulation = createMockedInstance();
-        when(mEmulation.registerAidGroupForService(anyInt(), any(ComponentName.class), any()))
-                .thenReturn(true);
+        aids.add(AID_STRING);
+        CardEmulation cardEmulation = createInstance();
         Assert.assertTrue(cardEmulation.registerAidsForService(mService,
                 CardEmulation.CATEGORY_PAYMENT, aids));
     }
@@ -224,9 +409,7 @@ public class CardEmulationTest {
     @Test
     public void testUnsetOffHostForService() throws NoSuchFieldException, RemoteException {
         assumeTrue("Device must support eSE off-host HCE", supportsHardwareForEse());
-        CardEmulation instance = createMockedInstance();
-        when(mEmulation.unsetOffHostForService(anyInt(), any(ComponentName.class)))
-            .thenReturn(true);
+        CardEmulation instance = createInstance();
         boolean result = instance.unsetOffHostForService(mService);
         Assert.assertTrue(result);
     }
@@ -234,57 +417,47 @@ public class CardEmulationTest {
     @Test
     public void testSetOffHostForService() throws NoSuchFieldException, RemoteException {
         assumeTrue("Device must support eSE off-host HCE", supportsHardwareForEse());
-        CardEmulation instance = createMockedInstance();
+        CardEmulation instance = createInstance();
         String offHostSecureElement = "eSE";
-        when(mEmulation.setOffHostForService(anyInt(), any(ComponentName.class), anyString()))
-            .thenReturn(true);
         boolean result = instance.setOffHostForService(mService, offHostSecureElement);
         Assert.assertTrue(result);
     }
 
     @Test
     public void testGetAidsForService() throws NoSuchFieldException, RemoteException {
-        CardEmulation instance = createMockedInstance();
+        CardEmulation instance = createInstance();
         ArrayList<String> aids = new ArrayList<String>();
-        aids.add("00000000000000");
-        AidGroup aidGroup = new AidGroup(aids, CardEmulation.CATEGORY_PAYMENT);
-        when(mEmulation.getAidGroupForService(anyInt(), any(ComponentName.class), anyString()))
-            .thenReturn(aidGroup);
+        aids.add(AID_STRING);
         List<String> result = instance.getAidsForService(mService, CardEmulation.CATEGORY_PAYMENT);
         Assert.assertEquals(aids, result);
     }
 
     @Test
     public void testRemoveAidsForService() throws NoSuchFieldException, RemoteException {
-        CardEmulation instance = createMockedInstance();
-        when(mEmulation.removeAidGroupForService(anyInt(), any(ComponentName.class), anyString()))
-            .thenReturn(true);
+        CardEmulation instance = createInstance();
         boolean result = instance.removeAidsForService(mService, CardEmulation.CATEGORY_PAYMENT);
         Assert.assertTrue(result);
     }
 
     @Test
     public void testSetPreferredService() throws NoSuchFieldException, RemoteException {
-        CardEmulation instance = createMockedInstance();
+        CardEmulation instance = createInstance();
         Activity activity = createAndResumeActivity();
-        when(mEmulation.setPreferredService(any(ComponentName.class))).thenReturn(true);
         boolean result = instance.setPreferredService(activity, mService);
         Assert.assertTrue(result);
     }
 
     @Test
     public void testUnsetPreferredService() throws NoSuchFieldException, RemoteException {
-        CardEmulation instance = createMockedInstance();
+        CardEmulation instance = createInstance();
         Activity activity = createAndResumeActivity();
-        when(mEmulation.unsetPreferredService()).thenReturn(true);
         boolean result = instance.unsetPreferredService(activity);
         Assert.assertTrue(result);
     }
 
     @Test
     public void testSupportsAidPrefixRegistration() throws NoSuchFieldException, RemoteException {
-        CardEmulation instance = createMockedInstance();
-        when(mEmulation.supportsAidPrefixRegistration()).thenReturn(true);
+        CardEmulation instance = createInstance();
         boolean result = instance.supportsAidPrefixRegistration();
         Assert.assertTrue(result);
     }
@@ -292,26 +465,23 @@ public class CardEmulationTest {
     @Test
     public void testGetAidsForPreferredPaymentService() throws NoSuchFieldException,
         RemoteException {
-        CardEmulation instance = createMockedInstance();
+        CardEmulation instance = createInstance();
         ArrayList<AidGroup> dynamicAidGroups = new ArrayList<AidGroup>();
-        ArrayList<String> aids = new ArrayList<String>();
-        aids.add("00000000000000");
-        AidGroup aidGroup = new AidGroup(aids, CardEmulation.CATEGORY_PAYMENT);
-        dynamicAidGroups.add(aidGroup);
+        dynamicAidGroups.add(AID_GROUP_FOR_SERVICE);
         ApduServiceInfo serviceInfo = new ApduServiceInfo(new ResolveInfo(), false, "",
             new ArrayList<AidGroup>(), dynamicAidGroups, false, 0, 0, "", "", "");
-        when(mEmulation.getPreferredPaymentService(anyInt())).thenReturn(serviceInfo);
+        mEmulation.setPreferredPaymentService(serviceInfo);
         List<String> result = instance.getAidsForPreferredPaymentService();
-        Assert.assertEquals(aids, result);
+        Assert.assertEquals(AID_GROUP_FOR_SERVICE.getAids(), result);
     }
 
     @Test
     public void testGetRouteDestinationForPreferredPaymentServiceWithOnHost()
         throws NoSuchFieldException, RemoteException {
-        CardEmulation instance = createMockedInstance();
+        CardEmulation instance = createInstance();
         ApduServiceInfo serviceInfo = new ApduServiceInfo(new ResolveInfo(), /* onHost = */ true,
             "", new ArrayList<AidGroup>(), new ArrayList<AidGroup>(), false, 0, 0, "", "", "");
-        when(mEmulation.getPreferredPaymentService(anyInt())).thenReturn(serviceInfo);
+        mEmulation.setPreferredPaymentService(serviceInfo);
         String result = instance.getRouteDestinationForPreferredPaymentService();
         Assert.assertEquals("Host", result);
     }
@@ -319,11 +489,11 @@ public class CardEmulationTest {
     @Test
     public void testGetRouteDestinationForPreferredPaymentServiceWithOffHostAndNoSecureElement()
         throws NoSuchFieldException, RemoteException {
-        CardEmulation instance = createMockedInstance();
+        CardEmulation instance = createInstance();
         ApduServiceInfo serviceInfo = new ApduServiceInfo(new ResolveInfo(), /* onHost = */ false,
             "", new ArrayList<AidGroup>(), new ArrayList<AidGroup>(), false, 0, 0, "",
             /* offHost = */ null, "");
-        when(mEmulation.getPreferredPaymentService(anyInt())).thenReturn(serviceInfo);
+        mEmulation.setPreferredPaymentService(serviceInfo);
         String result = instance.getRouteDestinationForPreferredPaymentService();
         Assert.assertEquals("OffHost", result);
     }
@@ -332,12 +502,12 @@ public class CardEmulationTest {
     public void testGetRouteDestinationForPreferredPaymentServiceWithOffHostAndSecureElement()
         throws NoSuchFieldException, RemoteException {
         assumeTrue("Device must support eSE off-host HCE", supportsHardwareForEse());
-        CardEmulation instance = createMockedInstance();
+        CardEmulation instance = createInstance();
         String offHostSecureElement = "OffHost Secure Element";
         ApduServiceInfo serviceInfo = new ApduServiceInfo(new ResolveInfo(), /* onHost = */ false,
             "", new ArrayList<AidGroup>(), new ArrayList<AidGroup>(), false, 0, 0, "",
             /* offHost = */ offHostSecureElement, "");
-        when(mEmulation.getPreferredPaymentService(anyInt())).thenReturn(serviceInfo);
+        mEmulation.setPreferredPaymentService(serviceInfo);
         String result = instance.getRouteDestinationForPreferredPaymentService();
         Assert.assertEquals(offHostSecureElement, result);
     }
@@ -345,12 +515,12 @@ public class CardEmulationTest {
     @Test
     public void testGetDescriptionForPreferredPaymentService() throws NoSuchFieldException,
         RemoteException {
-        CardEmulation instance = createMockedInstance();
+        CardEmulation instance = createInstance();
         String description = "Preferred Payment Service Description";
         ApduServiceInfo serviceInfo = new ApduServiceInfo(new ResolveInfo(), false,
             /* description */ description, new ArrayList<AidGroup>(), new ArrayList<AidGroup>(),
             false, 0, 0, "", "", "");
-        when(mEmulation.getPreferredPaymentService(anyInt())).thenReturn(serviceInfo);
+        mEmulation.setPreferredPaymentService(serviceInfo);
         CharSequence result = instance.getDescriptionForPreferredPaymentService();
         Assert.assertEquals(description, result);
     }
@@ -358,13 +528,13 @@ public class CardEmulationTest {
     @Test
     @RequiresFlagsEnabled(Flags.FLAG_ENABLE_NFC_MAINLINE)
     public void testGetServices() throws NoSuchFieldException, RemoteException {
-        CardEmulation instance = createMockedInstance();
+        CardEmulation instance = createInstance();
         String description = "Preferred Payment Service Description";
         ApduServiceInfo serviceInfo = new ApduServiceInfo(new ResolveInfo(), false,
                 /* description */ description, new ArrayList<AidGroup>(), new ArrayList<AidGroup>(),
                 false, 0, 0, "", "", "");
         List<ApduServiceInfo> services = List.of(serviceInfo);
-        when(mEmulation.getServices(anyInt(), anyString())).thenReturn(services);
+        mEmulation.setServices(services);
         Assert.assertEquals(instance.getServices(CardEmulation.CATEGORY_PAYMENT, 0), services);
     }
 
@@ -1876,7 +2046,7 @@ public class CardEmulationTest {
                 adapter.setObserveModeEnabled(false);
             }
         });
-        setMockService();
+        setNfcEmulationService();
     }
 
     @Test
@@ -1965,6 +2135,7 @@ public class CardEmulationTest {
             Flags.FLAG_NFC_OBSERVE_MODE,
             android.permission.flags.Flags.FLAG_WALLET_ROLE_ENABLED})
     public void testDisallowNonDefaultSetObserveMode() throws NoSuchFieldException {
+        assumeTrue(hasInteractAcrossUsersFullPermission());
         restoreOriginalService();
         runWithRole(mContext,  WalletRoleTestUtils.WALLET_HOLDER_PACKAGE_NAME, () -> {
             NfcAdapter adapter = NfcAdapter.getDefaultAdapter(mContext);
@@ -1974,7 +2145,7 @@ public class CardEmulationTest {
             Assert.assertFalse(adapter.setObserveModeEnabled(true));
             Assert.assertFalse(adapter.isObserveModeEnabled());
         });
-        setMockService();
+        setNfcEmulationService();
     }
 
     @Test
@@ -2017,7 +2188,7 @@ public class CardEmulationTest {
                 adapter.setObserveModeEnabled(false);
             }
         });
-        setMockService();
+        setNfcEmulationService();
     }
 
     @Test
@@ -2191,6 +2362,7 @@ public class CardEmulationTest {
     @Test
     public void testAidResolutionWithRoleHolder_anotherAppHoldsForeground()
             throws NoSuchFieldException {
+        assumeTrue(hasInteractAcrossUsersFullPermission());
         restoreOriginalService();
         Activity activity = createAndResumeActivity();
         CardEmulation instance = CardEmulation.getInstance(mAdapter);
@@ -2229,7 +2401,7 @@ public class CardEmulationTest {
             Assert.assertTrue(instance.unsetPreferredService(activity));
             activity.finish();
         });
-        setMockService();
+        setNfcEmulationService();
     }
 
     @RequiresFlagsEnabled({android.permission.flags.Flags.FLAG_WALLET_ROLE_ENABLED,
@@ -2237,6 +2409,7 @@ public class CardEmulationTest {
     @Test
     public void testAidResolutionWithRoleHolder_associatedService()
             throws NoSuchFieldException {
+        assumeTrue(hasInteractAcrossUsersFullPermission());
         restoreOriginalService();
         runWithRole(mContext, WalletRoleTestUtils.WALLET_HOLDER_PACKAGE_NAME, ()-> {
             /*
@@ -2265,7 +2438,7 @@ public class CardEmulationTest {
                     WalletRoleTestUtils.getAssociatedService(),
                     WalletRoleTestUtils.PAYMENT_AID_3));
         });
-        setMockService();
+        setNfcEmulationService();
     }
 
     @RequiresFlagsEnabled(android.permission.flags.Flags.FLAG_WALLET_ROLE_ENABLED)
@@ -2273,6 +2446,7 @@ public class CardEmulationTest {
     @Test
     public void testAidResolutionWithRoleHolder_noAssociatedService()
             throws NoSuchFieldException {
+        assumeTrue(hasInteractAcrossUsersFullPermission());
         restoreOriginalService();
         runWithRole(mContext, WalletRoleTestUtils.WALLET_HOLDER_PACKAGE_NAME, ()-> {
             /*
@@ -2304,12 +2478,13 @@ public class CardEmulationTest {
                     WalletRoleTestUtils.getAssociatedService(),
                     WalletRoleTestUtils.PAYMENT_AID_3));
         });
-        setMockService();
+        setNfcEmulationService();
     }
 
     @RequiresFlagsEnabled(android.permission.flags.Flags.FLAG_WALLET_ROLE_ENABLED)
     @Test
     public void testAidResolutionWithRoleHolder() throws NoSuchFieldException {
+        assumeTrue(hasInteractAcrossUsersFullPermission());
         restoreOriginalService();
         CardEmulation instance = CardEmulation.getInstance(mAdapter);
         runWithRole(mContext, WalletRoleTestUtils.WALLET_HOLDER_PACKAGE_NAME, ()-> {
@@ -2359,7 +2534,7 @@ public class CardEmulationTest {
                     WalletRoleTestUtils.getNonPaymentService(),
                     WalletRoleTestUtils.NON_PAYMENT_AID_1));
         });
-        setMockService();
+        setNfcEmulationService();
     }
 
     @RequiresFlagsEnabled(android.permission.flags.Flags.FLAG_WALLET_ROLE_ENABLED)
@@ -2416,6 +2591,7 @@ public class CardEmulationTest {
     @Test
     public void testAidResolutionWithRoleHolder_holderDoesNotSupportAid_overLappingAids()
             throws NoSuchFieldException {
+        assumeTrue(hasInteractAcrossUsersFullPermission());
         restoreOriginalService();
         CardEmulation instance = CardEmulation.getInstance(mAdapter);
         runWithRole(mContext, WalletRoleTestUtils.NON_PAYMENT_NFC_PACKAGE_NAME, ()-> {
@@ -2459,7 +2635,7 @@ public class CardEmulationTest {
                     WalletRoleTestUtils.getForegroundService(),
                     WalletRoleTestUtils.PAYMENT_AID_2));
         });
-        setMockService();
+        setNfcEmulationService();
     }
 
     @RequiresFlagsEnabled(Flags.FLAG_NFC_OVERRIDE_RECOVER_ROUTING_TABLE)
@@ -2494,10 +2670,7 @@ public class CardEmulationTest {
     @Test
     public void testSetServiceEnabledForCategoryOther()
             throws NoSuchFieldException, RemoteException {
-        CardEmulation instance = createMockedInstance();
-        when(mEmulation.setServiceEnabledForCategoryOther(
-                anyInt(), any(ComponentName.class), anyBoolean()))
-                .thenReturn(SET_SERVICE_ENABLED_STATUS_OK);
+        CardEmulation instance = createInstance();
         int result = instance.setServiceEnabledForCategoryOther(mService, true);
         Assert.assertEquals(SET_SERVICE_ENABLED_STATUS_OK, result);
     }
@@ -2565,7 +2738,7 @@ public class CardEmulationTest {
         return activity;
     }
 
-    private CardEmulation createMockedInstance() throws NoSuchFieldException {
+    private CardEmulation createInstance() throws NoSuchFieldException {
         CardEmulation instance = CardEmulation.getInstance(mAdapter);
         FieldSetter.setField(
                 instance, instance.getClass().getDeclaredField("sService"), mEmulation);

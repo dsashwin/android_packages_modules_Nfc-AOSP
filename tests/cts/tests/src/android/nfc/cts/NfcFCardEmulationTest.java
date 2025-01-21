@@ -1,10 +1,6 @@
 package android.nfc.cts;
 
 import static org.junit.Assume.assumeTrue;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.anyInt;
-import static org.mockito.Mockito.anyString;
-import static org.mockito.Mockito.when;
 
 import android.app.Activity;
 import android.content.ComponentName;
@@ -19,14 +15,15 @@ import android.os.RemoteException;
 import androidx.test.InstrumentationRegistry;
 import androidx.test.core.app.ApplicationProvider;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import org.junit.After;
 import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.JUnit4;
-import org.mockito.Mock;
-import org.mockito.MockitoAnnotations;
 import org.mockito.internal.util.reflection.FieldReader;
 import org.mockito.internal.util.reflection.FieldSetter;
 
@@ -35,9 +32,12 @@ public class NfcFCardEmulationTest {
     private NfcAdapter mAdapter;
     private static final ComponentName mService =
         new ComponentName("android.nfc.cts", "android.nfc.cts.CtsMyHostApduService");
+    private static final String SYSTEM_CODE_FROM_SERVICE = "System Code";
+    private static final String SYSTEM_CODE_TO_REGISTER = "4000";
+    private static final String TEST_NFC_ID_2 = "02FE000000000000";
 
     private INfcFCardEmulation mOldService;
-    @Mock private INfcFCardEmulation mockEmulation;
+    private TestNfcFCardEmulationService mEmulation;
 
     private boolean supportsHardware() {
         final PackageManager pm = InstrumentationRegistry.getContext().getPackageManager();
@@ -46,7 +46,6 @@ public class NfcFCardEmulationTest {
 
     @Before
     public void setUp() throws NoSuchFieldException, RemoteException {
-        MockitoAnnotations.initMocks(this);
         assumeTrue(supportsHardware());
         Context mContext = InstrumentationRegistry.getContext();
         mAdapter = NfcAdapter.getDefaultAdapter(mContext);
@@ -56,6 +55,7 @@ public class NfcFCardEmulationTest {
         FieldReader serviceField = new FieldReader(instance,
                 instance.getClass().getDeclaredField("sService"));
         mOldService = (INfcFCardEmulation) serviceField.read();
+        mEmulation = new TestNfcFCardEmulationService();
     }
 
     @After
@@ -66,6 +66,60 @@ public class NfcFCardEmulationTest {
                 instance.getClass().getDeclaredField("sService"), mOldService);
     }
 
+    final class TestNfcFCardEmulationService extends INfcFCardEmulation.Stub {
+        private String systemCode = SYSTEM_CODE_FROM_SERVICE;
+        private String nfcid2 = TEST_NFC_ID_2;
+
+        @Override
+        public String getSystemCodeForService(int userHandle, ComponentName service) {
+            return systemCode;
+        }
+
+        @Override
+        public boolean registerSystemCodeForService(int userHandle, ComponentName service,
+            String systemCode) {
+            this.systemCode = systemCode;
+            return true;
+        }
+
+        @Override
+        public boolean removeSystemCodeForService(int userHandle, ComponentName service) {
+            systemCode = "";
+            return true;
+        }
+
+        @Override
+        public String getNfcid2ForService(int userHandle, ComponentName service) {
+            return nfcid2;
+        }
+
+        @Override
+        public boolean setNfcid2ForService(int userHandle, ComponentName service, String nfcid2) {
+            this.nfcid2 = nfcid2;
+            return true;
+        }
+
+        @Override
+        public boolean enableNfcFForegroundService(ComponentName service) {
+            return true;
+        }
+
+        @Override
+        public boolean disableNfcFForegroundService() {
+            return true;
+        }
+
+        @Override
+        public List<NfcFServiceInfo> getNfcFServices(int userHandle) {
+            return new ArrayList<NfcFServiceInfo>();
+        }
+
+        @Override
+        public int getMaxNumOfRegisterableSystemCodes() {
+            return 0;
+        }
+    }
+
     @Test
     public void getNonNullInstance() {
         NfcFCardEmulation instance = NfcFCardEmulation.getInstance(mAdapter);
@@ -74,67 +128,51 @@ public class NfcFCardEmulationTest {
 
     @Test
     public void testGetSystemCodeForService() throws NoSuchFieldException, RemoteException {
-        NfcFCardEmulation instance = createMockedInstance();
-        String code = "System Code";
-        when(mockEmulation.getSystemCodeForService(anyInt(),any(ComponentName.class)))
-            .thenReturn(code);
+        NfcFCardEmulation instance = createInstance();
         String result = instance.getSystemCodeForService(mService);
-        Assert.assertEquals(result, code);
+        Assert.assertEquals(result, SYSTEM_CODE_FROM_SERVICE);
     }
 
     @Test
     public void testRegisterCodeForService() throws NoSuchFieldException, RemoteException {
-        NfcFCardEmulation instance = createMockedInstance();
-        String code = "4000";
-        when(mockEmulation.registerSystemCodeForService(anyInt(), any(ComponentName.class), anyString()))
-            .thenReturn(true);
-        boolean result = instance.registerSystemCodeForService(mService, code);
+        NfcFCardEmulation instance = createInstance();
+        boolean result = instance.registerSystemCodeForService(mService, SYSTEM_CODE_TO_REGISTER);
         Assert.assertTrue(result);
     }
 
     @Test
     public void testUnregisterSystemCodeForService() throws NoSuchFieldException, RemoteException {
-        NfcFCardEmulation instance = createMockedInstance();
-        when(mockEmulation.removeSystemCodeForService(anyInt(), any(ComponentName.class)))
-            .thenReturn(true);
+        NfcFCardEmulation instance = createInstance();
         boolean result = instance.unregisterSystemCodeForService(mService);
         Assert.assertTrue(result);
     }
 
     @Test
     public void testGetNfcid2ForService() throws NoSuchFieldException, RemoteException {
-        NfcFCardEmulation instance = createMockedInstance();
-        String testNfcid2 = "02FE000000000000";
-        when(mockEmulation.getNfcid2ForService(anyInt(), any(ComponentName.class)))
-            .thenReturn(testNfcid2);
+        NfcFCardEmulation instance = createInstance();
         String result = instance.getNfcid2ForService(mService);
-        Assert.assertEquals(result, testNfcid2);
+        Assert.assertEquals(result, TEST_NFC_ID_2);
     }
 
     @Test
     public void testSetNfcid2ForService() throws NoSuchFieldException, RemoteException {
-        NfcFCardEmulation instance = createMockedInstance();
-        String testNfcid2 = "02FE000000000000";
-        when(mockEmulation.setNfcid2ForService(anyInt(), any(ComponentName.class), anyString()))
-            .thenReturn(true);
-        boolean result = instance.setNfcid2ForService(mService, testNfcid2);
+        NfcFCardEmulation instance = createInstance();
+        boolean result = instance.setNfcid2ForService(mService, TEST_NFC_ID_2);
         Assert.assertTrue(result);
     }
 
     @Test
     public void testEnableService() throws NoSuchFieldException, RemoteException {
-        NfcFCardEmulation instance = createMockedInstance();
+        NfcFCardEmulation instance = createInstance();
         Activity activity = createAndResumeActivity();
-        when(mockEmulation.enableNfcFForegroundService(any(ComponentName.class))).thenReturn(true);
         boolean result = instance.enableService(activity, mService);
         Assert.assertTrue(result);
     }
 
     @Test
     public void testDisableService() throws NoSuchFieldException, RemoteException {
-        NfcFCardEmulation instance = createMockedInstance();
+        NfcFCardEmulation instance = createInstance();
         Activity activity = createAndResumeActivity();
-        when(mockEmulation.disableNfcFForegroundService()).thenReturn(true);
         boolean result = instance.disableService(activity);
         Assert.assertTrue(result);
     }
@@ -149,9 +187,10 @@ public class NfcFCardEmulationTest {
         return activity;
     }
 
-    private NfcFCardEmulation createMockedInstance() throws NoSuchFieldException {
+    private NfcFCardEmulation createInstance() throws NoSuchFieldException {
         NfcFCardEmulation instance = NfcFCardEmulation.getInstance(mAdapter);
-        FieldSetter.setField(instance, instance.getClass().getDeclaredField("sService"), mockEmulation);
+        FieldSetter.setField(instance, instance.getClass().getDeclaredField("sService"),
+            mEmulation);
         return instance;
     }
 }

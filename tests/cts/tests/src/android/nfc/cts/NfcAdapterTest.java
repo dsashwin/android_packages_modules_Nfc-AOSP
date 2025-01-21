@@ -1,5 +1,6 @@
 package android.nfc.cts;
 
+import static android.content.pm.PackageManager.PERMISSION_GRANTED;
 import static android.Manifest.permission.NFC_SET_CONTROLLER_ALWAYS_ON;
 import static android.nfc.NfcOemExtension.HCE_ACTIVATE;
 import static android.nfc.cardemulation.CardEmulation.PROTOCOL_AND_TECHNOLOGY_ROUTE_ESE;
@@ -13,16 +14,10 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assume.assumeTrue;
-import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
-import static org.mockito.Mockito.anyBoolean;
-import static org.mockito.Mockito.anyInt;
 import static org.mockito.Mockito.anyString;
-import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.doThrow;
-import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.spy;
-import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import android.app.Activity;
@@ -35,8 +30,22 @@ import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.pm.PackageManager;
 import android.nfc.AvailableNfcAntenna;
+import android.nfc.Entry;
 import android.nfc.Flags;
+import android.nfc.IAppCallback;
 import android.nfc.INfcAdapter;
+import android.nfc.INfcAdapterExtras;
+import android.nfc.INfcCardEmulation;
+import android.nfc.INfcControllerAlwaysOnListener;
+import android.nfc.INfcDta;
+import android.nfc.INfcFCardEmulation;
+import android.nfc.INfcOemExtensionCallback;
+import android.nfc.INfcTag;
+import android.nfc.INfcUnlockHandler;
+import android.nfc.INfcVendorNciCallback;
+import android.nfc.INfcWlcStateListener;
+import android.nfc.IT4tNdefNfcee;
+import android.nfc.ITagRemovedCallback;
 import android.nfc.NdefMessage;
 import android.nfc.NfcAdapter;
 import android.nfc.NfcAntennaInfo;
@@ -48,10 +57,13 @@ import android.nfc.T4tNdefNfcee;
 import android.nfc.T4tNdefNfceeCcFileInfo;
 import android.nfc.Tag;
 import android.nfc.TechListParcel;
+import android.nfc.WlcListenerDeviceInfo;
 import android.nfc.cardemulation.ApduServiceInfo;
 import android.nfc.cardemulation.CardEmulation;
+import android.nfc.cardemulation.PollingFrame;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.IBinder;
 import android.os.RemoteException;
 import android.os.ResultReceiver;
 import android.os.UserHandle;
@@ -89,7 +101,11 @@ import java.util.function.Consumer;
 public class NfcAdapterTest {
 
     private static final long MAX_POLLING_PAUSE_TIMEOUT = 40000;
-    @Mock private INfcAdapter mService;
+    private static final NfcAntennaInfo NFC_ANTENNA_INFO = new NfcAntennaInfo(0, 0, false,
+        new ArrayList<AvailableNfcAntenna>());
+
+    private TestNfcAdapterService mService;
+
     @Mock private DevicePolicyManager mDevicePolicyManager;
     private INfcAdapter mSavedService;
     private Context mContext;
@@ -99,6 +115,13 @@ public class NfcAdapterTest {
     private boolean supportsHardware() {
         final PackageManager pm = mContext.getPackageManager();
         return pm.hasSystemFeature(PackageManager.FEATURE_NFC);
+    }
+
+    private boolean hasInteractAcrossUsersFullPermission() {
+        PackageManager pm = InstrumentationRegistry.getContext().getPackageManager();
+        return pm.checkPermission(
+            "android.permission.INTERACT_ACROSS_USERS_FULL", "android.nfc.cts")
+            == PERMISSION_GRANTED;
     }
 
     @Before
@@ -113,6 +136,7 @@ public class NfcAdapterTest {
         Assume.assumeTrue(NfcUtils.enableNfc(adapter, mContext));
         mSavedService = (INfcAdapter) (
             new FieldReader(adapter, adapter.getClass().getDeclaredField("sService")).read());
+        mService = new TestNfcAdapterService();
     }
 
     @After
@@ -137,8 +161,8 @@ public class NfcAdapterTest {
 
     @Test
     public void testAddNfcUnlockHandler() {
-            NfcAdapter adapter = getDefaultAdapter();
-            adapter.addNfcUnlockHandler(new CtsNfcUnlockHandler(), new String[]{"IsoDep"});
+        NfcAdapter adapter = getDefaultAdapter();
+        adapter.addNfcUnlockHandler(new CtsNfcUnlockHandler(), new String[]{"IsoDep"});
     }
 
     @Test
@@ -184,8 +208,6 @@ public class NfcAdapterTest {
                 = PendingIntent.getActivity(ApplicationProvider.getApplicationContext(),
                     0, intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_MUTABLE);
             String[][] techLists = new String[][]{new String[]{}};
-            doNothing().when(mService).setForegroundDispatch(any(PendingIntent.class),
-                any(IntentFilter[].class), any(TechListParcel.class));
             adapter.enableForegroundDispatch(activity, pendingIntent, null, techLists);
     }
 
@@ -205,57 +227,49 @@ public class NfcAdapterTest {
 
     @Test
     public void testEnableSecureNfc() throws RemoteException {
-        NfcAdapter adapter = createMockedInstance();
-        when(mService.setNfcSecure(anyBoolean())).thenReturn(true);
+        NfcAdapter adapter = createInstance();
         boolean result = adapter.enableSecureNfc(true);
         Assert.assertTrue(result);
     }
 
     @Test
     public void testGetNfcAntennaInfo() throws NoSuchFieldException, RemoteException {
-        NfcAdapter adapter = createMockedInstance();
-        NfcAntennaInfo info = new NfcAntennaInfo(0, 0, false,
-            new ArrayList<AvailableNfcAntenna>());
-        when(mService.getNfcAntennaInfo()).thenReturn(info);
+        NfcAdapter adapter = createInstance();
         NfcAntennaInfo result = adapter.getNfcAntennaInfo();
-        Assert.assertEquals(info, result);
-        resetMockedInstance();
+        Assert.assertEquals(NFC_ANTENNA_INFO, result);
+        resetInstance();
     }
 
     @Test
     public void testIgnore() throws NoSuchFieldException, RemoteException {
-        NfcAdapter adapter = createMockedInstance();
+        NfcAdapter adapter = createInstance();
         Tag tag = new Tag(new byte[]{0x00}, new int[]{}, new Bundle[]{}, 0, 0L, null);
-        when(mService.ignore(anyInt(), anyInt(), eq(null))).thenReturn(true);
         boolean result = adapter.ignore(tag, 0, null, null);
         Assert.assertTrue(result);
     }
 
     @Test
     public void testIsControllerAlwaysOn() throws NoSuchFieldException, RemoteException {
-        NfcAdapter adapter = createMockedInstance();
-        when(mService.isControllerAlwaysOn()).thenReturn(true);
+        NfcAdapter adapter = createInstance();
         boolean result = adapter.isControllerAlwaysOn();
         Assert.assertTrue(result);
-        resetMockedInstance();
+        resetInstance();
     }
 
     @Test
     public void testIsControllerAlwaysOnSupported() throws NoSuchFieldException, RemoteException {
-        NfcAdapter adapter = createMockedInstance();
-        when(mService.isControllerAlwaysOnSupported()).thenReturn(true);
+        NfcAdapter adapter = createInstance();
         boolean result = adapter.isControllerAlwaysOnSupported();
         Assert.assertTrue(result);
-        resetMockedInstance();
+        resetInstance();
     }
 
     @Test
     public void testIsEnabled() throws NoSuchFieldException, RemoteException {
-        NfcAdapter adapter = createMockedInstance();
-        when(mService.getState()).thenReturn(NfcAdapter.STATE_ON);
+        NfcAdapter adapter = createInstance();
         boolean result = adapter.isEnabled();
         Assert.assertTrue(result);
-        resetMockedInstance();
+        resetInstance();
     }
 
     @Test
@@ -269,37 +283,33 @@ public class NfcAdapterTest {
     @Test
     @RequiresFlagsEnabled(Flags.FLAG_ENABLE_NFC_READER_OPTION)
     public void testIsReaderOptionSupported() throws NoSuchFieldException, RemoteException {
-        NfcAdapter adapter = createMockedInstance();
-        when(mService.isReaderOptionSupported()).thenReturn(true);
+        NfcAdapter adapter = createInstance();
         boolean result = adapter.isReaderOptionSupported();
         Assert.assertTrue(result);
-        resetMockedInstance();
+        resetInstance();
     }
 
     @Test
     @RequiresFlagsEnabled(Flags.FLAG_ENABLE_NFC_MAINLINE)
     public void testAdapterState() throws NoSuchFieldException, RemoteException {
-        NfcAdapter adapter = createMockedInstance();
-        when(mService.getState()).thenReturn(NfcAdapter.STATE_ON);
+        NfcAdapter adapter = createInstance();
         Assert.assertEquals(adapter.getAdapterState(), NfcAdapter.STATE_ON);
-        resetMockedInstance();
+        resetInstance();
     }
 
     @Test
     public void testIsSecureNfcEnabled() throws NoSuchFieldException, RemoteException {
-        NfcAdapter adapter = createMockedInstance();
-        when(mService.isNfcSecureEnabled()).thenReturn(true);
+        NfcAdapter adapter = createInstance();
         boolean result = adapter.isSecureNfcEnabled();
         Assert.assertTrue(result);
     }
 
     @Test
     public void testIsSecureNfcSupported() throws NoSuchFieldException, RemoteException {
-        NfcAdapter adapter = createMockedInstance();
-        when(mService.deviceSupportsNfcSecure()).thenReturn(true);
+        NfcAdapter adapter = createInstance();
         boolean result = adapter.isSecureNfcSupported();
         Assert.assertTrue(result);
-        resetMockedInstance();
+        resetInstance();
     }
 
     @Test
@@ -530,6 +540,7 @@ public class NfcAdapterTest {
     @RequiresFlagsEnabled({android.nfc.Flags.FLAG_NFC_OBSERVE_MODE,
             android.permission.flags.Flags.FLAG_WALLET_ROLE_ENABLED})
     public void testAllowTransaction_walletRoleEnabled() {
+        assumeTrue(hasInteractAcrossUsersFullPermission());
         WalletRoleTestUtils.runWithRole(mContext, WalletRoleTestUtils.CTS_PACKAGE_NAME, () -> {
             NfcAdapter adapter = getDefaultAdapter();
             adapter.notifyHceDeactivated();
@@ -544,6 +555,7 @@ public class NfcAdapterTest {
     @RequiresFlagsEnabled({android.nfc.Flags.FLAG_NFC_OBSERVE_MODE,
             android.permission.flags.Flags.FLAG_WALLET_ROLE_ENABLED})
     public void testDisallowTransaction_walletRoleEnabled() {
+        assumeTrue(hasInteractAcrossUsersFullPermission());
         WalletRoleTestUtils.runWithRole(mContext, WalletRoleTestUtils.CTS_PACKAGE_NAME, () -> {
             NfcAdapter adapter = getDefaultAdapter();
             adapter.notifyHceDeactivated();
@@ -606,11 +618,11 @@ public class NfcAdapterTest {
     public void testEnableByDeviceOwner() throws NoSuchFieldException, RemoteException {
         denyPermission(android.Manifest.permission.WRITE_SECURE_SETTINGS);
         when(mDevicePolicyManager.getDeviceOwnerUser())
-                .thenReturn(new UserHandle(UserHandle.getCallingUserId()));
+            .thenReturn(new UserHandle(UserHandle.getCallingUserId()));
         when(mDevicePolicyManager.getDeviceOwnerComponentOnAnyUser())
-                .thenReturn(ComponentName.createRelative("com.android.nfc", ".AdapterTest"));
+            .thenReturn(ComponentName.createRelative("com.android.nfc", ".AdapterTest"));
         when(mContext.getSystemService(DevicePolicyManager.class))
-                .thenReturn(mDevicePolicyManager);
+            .thenReturn(mDevicePolicyManager);
         NfcAdapter adapter = getDefaultAdapter();
         boolean result = adapter.enable();
         Assert.assertTrue(result);
@@ -621,11 +633,11 @@ public class NfcAdapterTest {
     public void testDisableByDeviceOwner() throws NoSuchFieldException, RemoteException {
         denyPermission(android.Manifest.permission.WRITE_SECURE_SETTINGS);
         when(mDevicePolicyManager.getDeviceOwnerUser())
-                .thenReturn(new UserHandle(UserHandle.getCallingUserId()));
+            .thenReturn(new UserHandle(UserHandle.getCallingUserId()));
         when(mDevicePolicyManager.getDeviceOwnerComponentOnAnyUser())
-                .thenReturn(ComponentName.createRelative("com.android.nfc", ".AdapterTest"));
+            .thenReturn(ComponentName.createRelative("com.android.nfc", ".AdapterTest"));
         when(mContext.getSystemService(DevicePolicyManager.class))
-                .thenReturn(mDevicePolicyManager);
+            .thenReturn(mDevicePolicyManager);
         NfcAdapter adapter = getDefaultAdapter();
         boolean result = adapter.disable();
         Assert.assertTrue(result);
@@ -762,24 +774,24 @@ public class NfcAdapterTest {
     @RequiresFlagsEnabled(Flags.FLAG_NFC_OEM_EXTENSION)
     public void testOemExtensionMaybeTriggerFirmwareUpdate()
             throws InterruptedException, RemoteException {
-        NfcAdapter nfcAdapter = createMockedInstance();
+        NfcAdapter nfcAdapter = createInstance();
         Assert.assertNotNull(nfcAdapter);
         NfcOemExtension nfcOemExtension = nfcAdapter.getNfcOemExtension();
         Assert.assertNotNull(nfcOemExtension);
         nfcOemExtension.maybeTriggerFirmwareUpdate();
-        verify(mService).checkFirmware();
+        Assert.assertTrue(mService.getCheckedFirmware());
     }
 
     @Test
     @RequiresFlagsEnabled(Flags.FLAG_NFC_OEM_EXTENSION)
     public void testOemExtensionTriggerInitialization()
             throws InterruptedException, RemoteException {
-        NfcAdapter nfcAdapter = createMockedInstance();
+        NfcAdapter nfcAdapter = createInstance();
         Assert.assertNotNull(nfcAdapter);
         NfcOemExtension nfcOemExtension = nfcAdapter.getNfcOemExtension();
         Assert.assertNotNull(nfcOemExtension);
         nfcOemExtension.triggerInitialization();
-        verify(mService).triggerInitialization();
+        Assert.assertTrue(mService.getTriggeredInitialization());
     }
 
     @Test
@@ -1193,18 +1205,18 @@ public class NfcAdapterTest {
         return adapter;
     }
 
-    private NfcAdapter createMockedInstance() {
+    private NfcAdapter createInstance() {
         NfcAdapter adapter = NfcAdapter.getDefaultAdapter(mContext);
         try {
             FieldSetter.setField(adapter, adapter.getClass().getDeclaredField("sService"),
-                    mService);
+                mService);
         } catch (NoSuchFieldException nsfe)  {
             throw new RuntimeException(nsfe);
         }
         return adapter;
     }
 
-    private void resetMockedInstance() {
+    private void resetInstance() {
         NfcAdapter adapter = NfcAdapter.getDefaultAdapter(mContext);
         try {
             FieldSetter.setField(adapter, adapter.getClass().getDeclaredField("sService"),
@@ -1237,11 +1249,316 @@ public class NfcAdapterTest {
                 .enforceCallingOrSelfPermission(eq(permission), anyString());
     }
 
+    final class TestNfcAdapterService extends INfcAdapter.Stub {
+        private boolean isTagIntentAppPreferenceSupported;
+        private INfcWlcStateListener wlcStateListener;
+        private boolean checkedFirmware = false;
+        private boolean initialized = false;
+
+        public void setIsTagIntentAppPreferenceSupported(boolean isSupported) {
+            isTagIntentAppPreferenceSupported = isSupported;
+        }
+
+        public boolean isWlcStateListenerRegistered() {
+            return wlcStateListener != null;
+        }
+
+        public boolean getCheckedFirmware() {
+            return checkedFirmware;
+        }
+
+        public boolean getTriggeredInitialization() {
+            return initialized;
+        }
+
+        @Override
+        public INfcTag getNfcTagInterface() {
+            return null;
+        }
+
+        @Override
+        public INfcCardEmulation getNfcCardEmulationInterface() {
+            return null;
+        }
+
+        @Override
+        public INfcFCardEmulation getNfcFCardEmulationInterface() {
+            return null;
+        }
+
+        @Override
+        public INfcAdapterExtras getNfcAdapterExtrasInterface(String pkg) {
+            return null;
+        }
+
+        @Override
+        public INfcDta getNfcDtaInterface(String pkg) {
+            return null;
+        }
+
+        @Override
+        public int getState() {
+            return NfcAdapter.STATE_ON;
+        }
+
+        @Override
+        public boolean disable(boolean saveState, String pkg) {
+            return true;
+        }
+
+        @Override
+        public boolean enable(String pkg) {
+            return true;
+        }
+
+        @Override
+        public int pausePolling(long timeoutInMs) {
+            return 0;
+        }
+
+        @Override
+        public int resumePolling() {
+            return 0;
+        }
+
+        @Override
+        public void setForegroundDispatch(PendingIntent intent,
+            IntentFilter[] filters, TechListParcel techLists) {}
+
+        @Override
+        public void setAppCallback(IAppCallback callback) {}
+
+        @Override
+        public boolean ignore(int nativeHandle, int debounceMs, ITagRemovedCallback callback) {
+            return true;
+        }
+
+        @Override
+        public void dispatch(Tag tag) {}
+
+        @Override
+        public void setReaderMode (IBinder b, IAppCallback callback, int flags, Bundle extras,
+            String pkg) {}
+
+        @Override
+        public void addNfcUnlockHandler(INfcUnlockHandler unlockHandler, int[] techList) {}
+
+        @Override
+        public void removeNfcUnlockHandler(INfcUnlockHandler unlockHandler) {}
+
+        @Override
+        public void verifyNfcPermission() {}
+
+        @Override
+        public boolean isNfcSecureEnabled() {
+            return true;
+        }
+
+        @Override
+        public boolean deviceSupportsNfcSecure() {
+            return true;
+        }
+
+        @Override
+        public boolean setNfcSecure(boolean enable) {
+            return true;
+        }
+
+        @Override
+        public NfcAntennaInfo getNfcAntennaInfo() {
+            return NFC_ANTENNA_INFO;
+        }
+
+        @Override
+        public void setControllerAlwaysOn(int mode) {}
+
+        @Override
+        public boolean isControllerAlwaysOn() {
+            return true;
+        }
+
+        @Override
+        public boolean isControllerAlwaysOnSupported() {
+            return true;
+        }
+
+        @Override
+        public void registerControllerAlwaysOnListener(INfcControllerAlwaysOnListener listener) {}
+
+        @Override
+        public void unregisterControllerAlwaysOnListener(INfcControllerAlwaysOnListener listener) {}
+
+        @Override
+        public boolean isTagIntentAppPreferenceSupported() {
+            return isTagIntentAppPreferenceSupported;
+        }
+
+        @Override
+        public Map getTagIntentAppPreferenceForUser(int userId) {
+            return null;
+        }
+
+        @Override
+        public int setTagIntentAppPreferenceForUser(int userId, String pkg, boolean allow) {
+            return 0;
+        }
+
+        @Override
+        public boolean isReaderOptionEnabled() {
+            return true;
+        }
+
+        @Override
+        public boolean isReaderOptionSupported() {
+            return true;
+        }
+
+        @Override
+        public boolean enableReaderOption(boolean enable, String pkg) {
+            return true;
+        }
+
+        @Override
+        public boolean isObserveModeSupported() {
+            return true;
+        }
+
+        @Override
+        public boolean isObserveModeEnabled() {
+            return true;
+        }
+
+        @Override
+        public boolean setObserveMode(boolean enabled, String pkg) {
+            return true;
+        }
+
+        @Override
+        public boolean setWlcEnabled(boolean enable) {
+            return true;
+        }
+
+        @Override
+        public boolean isWlcEnabled() {
+            return true;
+        }
+
+        @Override
+        public void registerWlcStateListener(INfcWlcStateListener listener) {
+            wlcStateListener = listener;
+        }
+
+        @Override
+        public void unregisterWlcStateListener(INfcWlcStateListener listener) {
+            if (wlcStateListener == listener) {
+                wlcStateListener = null;
+            }
+        }
+
+        @Override
+        public WlcListenerDeviceInfo getWlcListenerDeviceInfo() {
+            return null;
+        }
+
+        @Override
+        public void updateDiscoveryTechnology(IBinder b, int pollFlags, int listenFlags,
+            String pkg) {}
+
+        @Override
+        public void notifyPollingLoop(PollingFrame frame) {}
+
+        @Override
+        public void notifyHceDeactivated() {}
+
+        @Override
+        public void notifyTestHceData(int technology, byte[] data) {}
+
+        @Override
+        public int sendVendorNciMessage(int mt, int gid, int oid, byte[] payload) {
+            return 0;
+        }
+
+        @Override
+        public void registerVendorExtensionCallback(INfcVendorNciCallback callbacks) {}
+
+        @Override
+        public void unregisterVendorExtensionCallback(INfcVendorNciCallback callbacks) {}
+
+        @Override
+        public void registerOemExtensionCallback(INfcOemExtensionCallback callbacks) {}
+
+        @Override
+        public void unregisterOemExtensionCallback(INfcOemExtensionCallback callbacks) {}
+
+        @Override
+        public void clearPreference() {}
+
+        @Override
+        public void setScreenState() {}
+
+        @Override
+        public void checkFirmware() {
+            checkedFirmware = true;
+        }
+
+        @Override
+        public Map fetchActiveNfceeList() {
+            return null;
+        }
+
+        @Override
+        public void triggerInitialization() {
+            initialized = true;
+        }
+
+        @Override
+        public boolean getSettingStatus() {
+            return true;
+        }
+
+        @Override
+        public boolean isTagPresent() {
+            return true;
+        }
+
+        @Override
+        public List<Entry> getRoutingTableEntryList() {
+            return new ArrayList<Entry>();
+        }
+
+        @Override
+        public void indicateDataMigration(boolean inProgress, String pkg) {}
+
+        @Override
+        public int commitRouting() {
+            return 0;
+        }
+
+        @Override
+        public boolean isTagIntentAllowed(String pkg, int userId) {
+            return true;
+        }
+
+        @Override
+        public IT4tNdefNfcee getT4tNdefNfceeInterface() {
+            return null;
+        }
+
+        @Override
+        public long getMaxPausePollingTimeoutMs() {
+            return 0L;
+        }
+    }
+
+    final class TestWlcStateListener implements NfcAdapter.WlcStateListener {
+        @Override
+        public void onWlcStateChanged(WlcListenerDeviceInfo wlcListenerDeviceInfo) {}
+    }
+
     @Test
     @RequiresFlagsEnabled(Flags.FLAG_NFC_CHECK_TAG_INTENT_PREFERENCE)
     public void testIsTagIntentAllowed() throws NoSuchFieldException, RemoteException {
-        when(mService.isTagIntentAllowed(anyString(), anyInt())).thenReturn(true);
-        NfcAdapter adapter = createMockedInstance();
+        NfcAdapter adapter = createInstance();
         boolean result = adapter.isTagIntentAllowed();
         Assert.assertTrue(result);
     }
@@ -1250,8 +1567,8 @@ public class NfcAdapterTest {
     @RequiresFlagsEnabled(Flags.FLAG_NFC_CHECK_TAG_INTENT_PREFERENCE)
     public void testIsTagIntentAppPreferenceSupported() throws NoSuchFieldException,
              RemoteException {
-        when(mService.isTagIntentAppPreferenceSupported()).thenReturn(true);
-        NfcAdapter adapter = createMockedInstance();
+        mService.setIsTagIntentAppPreferenceSupported(true);
+        NfcAdapter adapter = createInstance();
         boolean result = adapter.isTagIntentAppPreferenceSupported();
         Assert.assertTrue(result);
     }
@@ -1260,8 +1577,8 @@ public class NfcAdapterTest {
     @RequiresFlagsEnabled(Flags.FLAG_NFC_CHECK_TAG_INTENT_PREFERENCE)
     public void testIsTagIntentAllowedWhenNotSupported() throws NoSuchFieldException,
              RemoteException {
-        when(mService.isTagIntentAppPreferenceSupported()).thenReturn(false);
-        NfcAdapter adapter = createMockedInstance();
+        mService.setIsTagIntentAppPreferenceSupported(false);
+        NfcAdapter adapter = createInstance();
         boolean result = adapter.isTagIntentAllowed();
         Assert.assertTrue(result);
     }
@@ -1269,19 +1586,19 @@ public class NfcAdapterTest {
     @Test
     @RequiresFlagsEnabled(Flags.FLAG_ENABLE_NFC_CHARGING)
     public void testRegisterWlcStateListener() throws RemoteException {
-        NfcAdapter adapter = createMockedInstance();
-        NfcAdapter.WlcStateListener listener = mock(NfcAdapter.WlcStateListener.class);
+        NfcAdapter adapter = createInstance();
+        NfcAdapter.WlcStateListener listener = new TestWlcStateListener();
         adapter.registerWlcStateListener(Executors.newSingleThreadExecutor(), listener);
-        verify(mService).registerWlcStateListener(any());
+        Assert.assertTrue(mService.isWlcStateListenerRegistered());
     }
 
     @Test
     @RequiresFlagsEnabled(Flags.FLAG_ENABLE_NFC_CHARGING)
     public void testUnregisterWlcStateListener() throws RemoteException {
-        NfcAdapter adapter = createMockedInstance();
-        NfcAdapter.WlcStateListener listener = mock(NfcAdapter.WlcStateListener.class);
+        NfcAdapter adapter = createInstance();
+        NfcAdapter.WlcStateListener listener = new TestWlcStateListener();
         adapter.registerWlcStateListener(Executors.newSingleThreadExecutor(), listener);
         adapter.unregisterWlcStateListener(listener);
-        verify(mService).unregisterWlcStateListener(any());
+        Assert.assertFalse(mService.isWlcStateListenerRegistered());
     }
 }
