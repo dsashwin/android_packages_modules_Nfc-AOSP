@@ -242,10 +242,6 @@ class NfcHalDeathRecipient : public hidl_death_recipient {
     ALOGE(
         "NfcHalDeathRecipient::serviceDied - Nfc-Hal service died. Killing "
         "NfcService");
-    if (mNfcDeathHal) {
-      mNfcDeathHal->unlinkToDeath(this);
-    }
-    mNfcDeathHal = NULL;
     exit(0);
   }
   void finalize() {
