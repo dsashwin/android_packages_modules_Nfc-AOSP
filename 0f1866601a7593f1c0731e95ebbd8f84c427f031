@@ -16,6 +16,24 @@
       "message": "This has been copy pastaed a bunch of times already, seems like it\u0027s probably time to refactor it into a standalone helper function",
       "revId": "0f1866601a7593f1c0731e95ebbd8f84c427f031",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf562c1a_6a0b95ba",
+        "filename": "libnfc-nci/tools/casimir/src/controller.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 1593,
+      "author": {
+        "id": 1978537
+      },
+      "writtenOn": "2025-01-22T22:30:25Z",
+      "side": 1,
+      "message": "sounds like a good follow up",
+      "parentUuid": "60598262_0f7fe64d",
+      "revId": "0f1866601a7593f1c0731e95ebbd8f84c427f031",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
