@@ -73,7 +73,6 @@ cc_test {
         "general-tests",
         "mts-nfc",
     ],
-    test_config_template: "nfc_test_config_template.xml",
     // Support multilib variants (using different suffix per sub-architecture), which is needed on
     // build targets with secondary architectures, as the MTS test suite packaging logic flattens
     // all test artifacts into a single `testcases` directory.
