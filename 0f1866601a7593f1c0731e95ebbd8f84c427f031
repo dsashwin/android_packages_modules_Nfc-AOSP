@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60598262_0f7fe64d",
+        "filename": "libnfc-nci/tools/casimir/src/controller.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 1593,
+      "author": {
+        "id": 1974730
+      },
+      "writtenOn": "2025-01-22T22:29:30Z",
+      "side": 1,
+      "message": "This has been copy pastaed a bunch of times already, seems like it\u0027s probably time to refactor it into a standalone helper function",
+      "revId": "0f1866601a7593f1c0731e95ebbd8f84c427f031",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
