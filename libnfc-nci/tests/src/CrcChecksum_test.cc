@@ -96,7 +96,7 @@ TEST_F(CrcChecksumFileTest, VerifyFileIntegrity) {
   std::string data = "Hello, CRC!";
   uint16_t expectedChecksum = crcChecksumCompute(
           reinterpret_cast<const unsigned char*>(data.c_str()), data.size());
-  std::string filename = "test_file_with_crc.bin";
+  std::string filename = "/data/nfc/test_file_with_crc.bin";
   writeFileWithChecksum(filename, data, expectedChecksum);
   bool result = crcChecksumVerifyIntegrity(filename.c_str());
   EXPECT_TRUE(result);
@@ -110,7 +110,7 @@ TEST_F(CrcChecksumFileTest, VerifyFileIntegrityWithCorruptedChecksum)
   uint16_t expectedChecksum = crcChecksumCompute(
           reinterpret_cast<const unsigned char*>(data.c_str()), data.size());
   uint16_t corruptedChecksum = expectedChecksum + 1;
-  std::string filename = "test_file_with_corrupted_crc.bin";
+  std::string filename = "/data/nfc/test_file_with_corrupted_crc.bin";
   writeFileWithChecksum(filename, data, corruptedChecksum);
   bool result = crcChecksumVerifyIntegrity(filename.c_str());
   EXPECT_FALSE(result);
@@ -119,7 +119,7 @@ TEST_F(CrcChecksumFileTest, VerifyFileIntegrityWithCorruptedChecksum)
 
 TEST_F(CrcChecksumFileTest, FileWithMissingChecksum) {
     std::string data = "Hello, CRC!";
-    std::string filename = "test_missing_checksum.bin";
+    std::string filename = "/data/nfc/test_missing_checksum.bin";
     std::ofstream file(filename, std::ios::binary);
     file.write(data.c_str(), data.size());
     bool result = crcChecksumVerifyIntegrity(filename.c_str());
@@ -128,18 +128,18 @@ TEST_F(CrcChecksumFileTest, FileWithMissingChecksum) {
 }
 
 TEST_F(CrcChecksumFileTest, EmptyFile) {
-    std::string filename = "test_empty_file.bin";
-    std::ofstream file(filename, std::ios::binary);
-    bool result = crcChecksumVerifyIntegrity(filename.c_str());
-    EXPECT_FALSE(result);
-    remove(filename.c_str());
+  std::string filename = "/data/nfc/test_empty_file.bin";
+  std::ofstream file(filename, std::ios::binary);
+  bool result = crcChecksumVerifyIntegrity(filename.c_str());
+  EXPECT_FALSE(result);
+  remove(filename.c_str());
 }
 
 TEST_F(CrcChecksumFileTest, LargeFile) {
     std::string data(10 * 1024 * 1024, 'A');
     uint16_t checksum = crcChecksumCompute(
             reinterpret_cast<const unsigned char*>(data.c_str()), data.size());
-    std::string filename = "test_large_file.bin";
+    std::string filename = "/data/nfc/test_large_file.bin";
     writeFileWithChecksum(filename, data, checksum);
     bool result = crcChecksumVerifyIntegrity(filename.c_str());
     EXPECT_TRUE(result);
