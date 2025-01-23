@@ -21,8 +21,8 @@
        <option name="push" value="{MODULE}->/data/local/tmp/{MODULE}" />
        <option name="append-bitness" value="true" />
    </target_preparer>
-   <test class="com.android.tradefed.testtype.rust.RustBinaryTest" >
-       <option name="test-device-path" value="/data/local/tmp" />
+   <test class="com.android.tradefed.testtype.GTest" >
+       <option name="native-test-device-path" value="/data/local/tmp" />
        <option name="module-name" value="{MODULE}" />
    </test>
    <object type="module_controller"
