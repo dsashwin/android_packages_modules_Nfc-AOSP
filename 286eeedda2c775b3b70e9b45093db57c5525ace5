@@ -3,6 +3,85 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e44f9cb4_376fb0a8",
+        "filename": "NfcNci/nci/jni/NativeNfcManager.cpp",
+        "patchSetId": 19
+      },
+      "lineNbr": 3013,
+      "author": {
+        "id": 1974730
+      },
+      "writtenOn": "2025-01-23T16:58:25Z",
+      "side": 1,
+      "message": "It might be nicer to use `std::vector::reserve` along with `std::copy` or something like that. `std::vector::insert` can also be used to insert a list of values.",
+      "revId": "286eeedda2c775b3b70e9b45093db57c5525ace5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0013b999_d2c4121a",
+        "filename": "NfcNci/nci/jni/NativeNfcManager.cpp",
+        "patchSetId": 19
+      },
+      "lineNbr": 3025,
+      "author": {
+        "id": 1974730
+      },
+      "writtenOn": "2025-01-23T16:58:25Z",
+      "side": 1,
+      "message": "I think breaking this block out into a helper function would be nice. It\u0027s exactly the same code as the other place where we use `NFA_SendVsCommand`.",
+      "revId": "286eeedda2c775b3b70e9b45093db57c5525ace5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83d7f9ab_414f50d9",
+        "filename": "NfcNci/src/com/android/nfc/ExitFrame.java",
+        "patchSetId": 19
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1974730
+      },
+      "writtenOn": "2025-01-23T16:58:25Z",
+      "side": 1,
+      "message": "@NonNull",
+      "fixSuggestions": [
+        {
+          "fixId": "75c9a8d4_0da8053f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "NfcNci/src/com/android/nfc/ExitFrame.java",
+              "range": {
+                "startLine": 18,
+                "startChar": 0,
+                "endLine": 18,
+                "endChar": 0
+              },
+              "replacement": "import android.annotation.NonNull;\n"
+            },
+            {
+              "path": "NfcNci/src/com/android/nfc/ExitFrame.java",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": "    public ExitFrame(@NonNull String pollingLoopFilter) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "286eeedda2c775b3b70e9b45093db57c5525ace5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ac92c35a_5f3db087",
         "filename": "NfcNci/src/com/android/nfc/ExitFrame.java",
         "patchSetId": 19
