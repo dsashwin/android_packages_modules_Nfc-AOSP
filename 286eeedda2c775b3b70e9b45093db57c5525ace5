@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac92c35a_5f3db087",
+        "filename": "NfcNci/src/com/android/nfc/ExitFrame.java",
+        "patchSetId": 19
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 3671816
+      },
+      "writtenOn": "2025-01-23T16:57:01Z",
+      "side": 1,
+      "message": "Considering that PLPF API is due to a remake, this is not very important and may be ignored,\n\nBut existing `registerPollingLoopPatternFilter` API allows to register a single character, like `*`, which would cause this charAt call to raise `StringIndexOutOfBoundsException`.",
+      "revId": "286eeedda2c775b3b70e9b45093db57c5525ace5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
