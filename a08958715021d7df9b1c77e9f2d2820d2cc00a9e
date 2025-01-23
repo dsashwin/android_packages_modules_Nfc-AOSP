@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "729eb267_d0331481",
+        "filename": "NfcNci/src/com/android/nfc/ExitFrame.java",
+        "patchSetId": 16
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1949311
+      },
+      "writtenOn": "2025-01-23T16:17:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "126f2ad1_df677769",
+      "revId": "a08958715021d7df9b1c77e9f2d2820d2cc00a9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9dc6644_0e459109",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "It is 16, I\u0027ll  update that as well",
       "parentUuid": "f9dc6644_0e459109",
+      "revId": "a08958715021d7df9b1c77e9f2d2820d2cc00a9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d44c2217_c79f11ce",
+        "filename": "NfcNci/src/com/android/nfc/ExitFrame.java",
+        "patchSetId": 16
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1949311
+      },
+      "writtenOn": "2025-01-23T16:17:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d36f5cd1_ffcb7ac5",
       "revId": "a08958715021d7df9b1c77e9f2d2820d2cc00a9e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -155,6 +191,24 @@
       "side": 1,
       "message": "Yes, I misread HostEmulationManager and didn\u0027t think we saved frames where autotransact was false, will fix",
       "parentUuid": "89eb4c82_dca30687",
+      "revId": "a08958715021d7df9b1c77e9f2d2820d2cc00a9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "754385fb_c4e78702",
+        "filename": "NfcNci/src/com/android/nfc/cardemulation/CardEmulationManager.java",
+        "patchSetId": 16
+      },
+      "lineNbr": 1668,
+      "author": {
+        "id": 1949311
+      },
+      "writtenOn": "2025-01-23T16:17:12Z",
+      "side": 1,
+      "message": "Done. Had to drop support for patterns right now because we don\u0027t have an API to get the patterns with autotransact true.",
+      "parentUuid": "d4a2f4b2_3ae9e38b",
       "revId": "a08958715021d7df9b1c77e9f2d2820d2cc00a9e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
