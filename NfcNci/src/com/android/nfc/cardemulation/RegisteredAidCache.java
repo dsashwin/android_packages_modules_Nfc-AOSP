@@ -18,8 +18,7 @@ package com.android.nfc.cardemulation;
 
 import android.annotation.FlaggedApi;
 import android.annotation.NonNull;
-import android.annotation.TargetApi;
-import android.app.ActivityManager;
+import android.annotation.SuppressLint;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.pm.PackageManager;
@@ -1319,6 +1318,7 @@ public class RegisteredAidCache {
         }
     }
 
+    @SuppressLint("NewApi")
     private void generateAssociatedRoleServicesLocked(int userId) {
         if (!Flags.nfcAssociatedRoleServices()) {
             return;
