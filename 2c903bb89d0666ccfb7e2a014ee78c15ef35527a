@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f61ac42_58f530b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3671816
+      },
+      "writtenOn": "2025-01-23T19:52:23Z",
+      "side": 1,
+      "message": "This CL was migrated over from [3329135](https://android-review.googlesource.com/c/platform/packages/apps/Nfc/+/3329135). It adds a test for validating that polling frames arrive to the end application in under a specific delay after being sent.\n\nConsidering that results of this test depend on a non-realtime aspects, it may show intermettient results on weak hardware or a overloaded system, because of that, the timings were made and can be increased to be even more lenient..",
+      "revId": "2c903bb89d0666ccfb7e2a014ee78c15ef35527a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
