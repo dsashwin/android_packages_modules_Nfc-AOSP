@@ -16,6 +16,24 @@
       "message": "Hello Roshan/Alisher,\n\nWe do not have access to 391771035 can you please just indicate the failure or resgression caused by the patch (reason for this revert).",
       "revId": "e089a81f0d99e348e68756cb88feb6a58b042987",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e76e2b3e_1099f20e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3031218
+      },
+      "writtenOn": "2025-01-24T11:16:08Z",
+      "side": 1,
+      "message": "@rpius@google.com, @alisher@google.com : Please share the details of regression",
+      "parentUuid": "69c3bf6a_ee59230f",
+      "revId": "e089a81f0d99e348e68756cb88feb6a58b042987",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
