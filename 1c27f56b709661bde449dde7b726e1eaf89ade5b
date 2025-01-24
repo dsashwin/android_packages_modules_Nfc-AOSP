@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0bb6a7c_3f5646fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3716647
+      },
+      "writtenOn": "2025-01-24T18:19:31Z",
+      "side": 1,
+      "message": "Fixed a typo error",
+      "revId": "1c27f56b709661bde449dde7b726e1eaf89ade5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
