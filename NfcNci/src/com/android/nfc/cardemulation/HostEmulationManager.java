@@ -50,6 +50,7 @@ import android.os.Message;
 import android.os.Messenger;
 import android.os.PowerManager;
 import android.os.RemoteException;
+import android.os.SystemClock;
 import android.os.Trace;
 import android.os.UserHandle;
 import android.sysprop.NfcProperties;
@@ -64,6 +65,7 @@ import com.android.nfc.ForegroundUtils;
 import com.android.nfc.NfcInjector;
 import com.android.nfc.NfcService;
 import com.android.nfc.NfcStatsLog;
+import com.android.nfc.PerfettoTrigger;
 import com.android.nfc.cardemulation.RegisteredAidCache.AidResolveInfo;
 import com.android.nfc.cardemulation.util.StatsdUtils;
 import com.android.nfc.flags.Flags;
@@ -124,6 +126,8 @@ public class HostEmulationManager {
     static final String EVENT_HCE_BIND_PAYMENT_SERVICE = "hce_bind_payment_service";
     static final String EVENT_HCE_BIND_SERVICE = "hce_bind_service";
     static final String EVENT_HCE_COMMAND_APDU = "hce_command_apdu";
+    static final long TRACE_SLOW_TAP_THRESHOLD_MILLIS = 2000; // 2s
+    static final String TRIGGER_NAME_SLOW_TAP = "android.nfc.slow-tap";
 
     final Context mContext;
     final RegisteredAidCache mAidCache;
@@ -142,6 +146,8 @@ public class HostEmulationManager {
     static final long DONT_IMMEDIATELY_UNBIND_SERVICES = 365533082L;
 
     INfcOemExtensionCallback mNfcOemExtensionCallback;
+
+    long mFieldOnTime;
 
     // All variables below protected by mLock
 
@@ -698,6 +704,10 @@ public class HostEmulationManager {
             mHandler.postDelayed(mEnableObserveModeAfterTransactionRunnable,
                 RE_ENABLE_OBSERVE_MODE_DELAY_MS);
         }
+
+        if (fieldOn && nfcHceLatencyEvents()) {
+            mFieldOnTime = SystemClock.elapsedRealtime();
+        }
     }
 
     public void onHostEmulationActivated() {
@@ -978,6 +988,12 @@ public class HostEmulationManager {
 
             if (nfcHceLatencyEvents()) {
                 Trace.endAsyncSection(EVENT_HCE_ACTIVATED, 0);
+
+                long endTime = SystemClock.elapsedRealtime();
+                long tapDuration = endTime - mFieldOnTime;
+                if (tapDuration > TRACE_SLOW_TAP_THRESHOLD_MILLIS) {
+                    PerfettoTrigger.trigger(TRIGGER_NAME_SLOW_TAP);
+                }
             }
         }
     }

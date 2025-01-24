@@ -61,6 +61,7 @@ import com.android.nfc.NfcEventLog;
 import com.android.nfc.NfcInjector;
 import com.android.nfc.NfcService;
 import com.android.nfc.NfcStatsLog;
+import com.android.nfc.PerfettoTrigger;
 import com.android.nfc.cardemulation.util.StatsdUtils;
 
 import org.junit.After;
@@ -127,12 +128,14 @@ public class HostEmulationManagerTest {
     public void setUp() {
         mStaticMockSession =
                 ExtendedMockito.mockitoSession()
+                        .mockStatic(android.nfc.Flags.class)
                         .mockStatic(com.android.nfc.flags.Flags.class)
                         .mockStatic(NfcStatsLog.class)
                         .mockStatic(UserHandle.class)
                         .mockStatic(NfcAdapter.class)
                         .mockStatic(NfcService.class)
                         .mockStatic(NfcInjector.class)
+                        .mockStatic(PerfettoTrigger.class)
                         .strictness(Strictness.LENIENT)
                         .startMocking();
         MockitoAnnotations.initMocks(this);
@@ -1347,6 +1350,24 @@ public class HostEmulationManagerTest {
         assertEquals(HostEmulationManager.STATE_IDLE, mHostEmulationManager.mState);
         assertNull(mHostEmulationManager.mPollingFramesToSend);
         assertNull(mHostEmulationManager.mUnprocessedPollingFrames);
+    }
+
+    @Test
+    public void testSlowTapTrace() {
+        when(android.nfc.Flags.nfcHceLatencyEvents()).thenReturn(true);
+        mHostEmulationManager.onFieldChangeDetected(true);
+        mHostEmulationManager.onHostEmulationActivated();
+
+        assertTrue(mHostEmulationManager.mFieldOnTime
+                > HostEmulationManager.TRACE_SLOW_TAP_THRESHOLD_MILLIS);
+
+        mHostEmulationManager.mFieldOnTime -=
+                HostEmulationManager.TRACE_SLOW_TAP_THRESHOLD_MILLIS - 1;
+
+        mHostEmulationManager.onHostEmulationDeactivated();
+
+        ExtendedMockito.verify(
+                () -> PerfettoTrigger.trigger(HostEmulationManager.TRIGGER_NAME_SLOW_TAP));
     }
 
     private void verifyTapAgainLaunched(ApduServiceInfo service, String category) {
