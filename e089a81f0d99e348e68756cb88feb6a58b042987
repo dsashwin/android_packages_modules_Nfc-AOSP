@@ -34,6 +34,24 @@
       "parentUuid": "69c3bf6a_ee59230f",
       "revId": "e089a81f0d99e348e68756cb88feb6a58b042987",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0388e980_51d8eacb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-01-27T18:02:58Z",
+      "side": 1,
+      "message": "Looks like the `android.nfc.cts.NfcAdapterTest#testSendVendorCmd` CTS test is failing with these changes.",
+      "parentUuid": "e76e2b3e_1099f20e",
+      "revId": "e089a81f0d99e348e68756cb88feb6a58b042987",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
