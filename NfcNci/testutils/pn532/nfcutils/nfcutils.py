@@ -23,7 +23,10 @@ def create_select_apdu(aid_hex):
     aid_bytes = bytearray.fromhex(aid_hex)
     return bytearray.fromhex("00A40400") + bytearray([len(aid_bytes)]) + aid_bytes
 
-def poll_and_transact(pn532, command_apdus, response_apdus, custom_frame = None):
+def poll_and_transact(
+        pn532, command_apdus, response_apdus, custom_frame = None,
+        *, technology="A"
+    ):
     """Polls for an NFC Type-A tag 50 times. If tag is found, performs a transaction.
 
     :param pn532: PN532 device
@@ -36,7 +39,12 @@ def poll_and_transact(pn532, command_apdus, response_apdus, custom_frame = None)
     transacted = False
     tag = None
     for i in range(_NUM_POLLING_LOOPS):
-        tag = pn532.poll_a()
+        if technology == "A":
+            tag = pn532.poll_a()
+        elif technology == "B":
+            tag = pn532.poll_b()
+        else:
+            raise ValueError(f"Unknown technology type {technology}")
         if tag is not None:
             transacted = tag.transact(command_apdus, response_apdus)
             pn532.mute()
