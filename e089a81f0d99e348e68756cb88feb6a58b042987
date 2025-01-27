@@ -52,6 +52,24 @@
       "parentUuid": "e76e2b3e_1099f20e",
       "revId": "e089a81f0d99e348e68756cb88feb6a58b042987",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83f01a3a_9df8c12b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-01-27T18:08:31Z",
+      "side": 1,
+      "message": "```\n01-23 07:17:30.828  8128  8128 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***\n01-23 07:17:30.828  8128  8128 F DEBUG   : Build fingerprint: \u0027generic/aosp_cf_x86_64_only_phone/vsoc_x86_64_only:Baklava/MAIN.3fb7be3f/12958478:userdebug/test-keys\u0027\n01-23 07:17:30.828  8128  8128 F DEBUG   : Revision: \u00270\u0027\n01-23 07:17:30.828  8128  8128 F DEBUG   : ABI: \u0027x86_64\u0027\n01-23 07:17:30.828  8128  8128 F DEBUG   : Timestamp: 2025-01-23 07:17:30.274883333+0000\n01-23 07:17:30.828  8128  8128 F DEBUG   : Process uptime: 2888s\n01-23 07:17:30.828  8128  8128 F DEBUG   : Cmdline: com.android.nfc\n01-23 07:17:30.828  8128  8128 F DEBUG   : pid: 1106, tid: 8073, name: Thread-41  \u003e\u003e\u003e com.android.nfc \u003c\u003c\u003c\n01-23 07:17:30.828  8128  8128 F DEBUG   : uid: 1027\n01-23 07:17:30.828  8128  8128 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------\n01-23 07:17:30.828  8128  8128 F DEBUG   :     rax 0000000000000000  rbx 0000000000000452  rcx 000077146bf02374  rdx 0000000000000006\n01-23 07:17:30.828  8128  8128 F DEBUG   :     r8  3b0f3cc27bb4f2de  r9  3b0f3cc27bb4f2de  r10 00007711c0528260  r11 0000000000000203\n01-23 07:17:30.828  8128  8128 F DEBUG   :     r12 00007711c0528330  r13 0000000000000000  r14 0000000000001f89  r15 000077127a4d3030\n01-23 07:17:30.828  8128  8128 F DEBUG   :     rdi 0000000000000452  rsi 0000000000001f89\n01-23 07:17:30.828  8128  8128 F DEBUG   :     rbp 00007711c0528300  rsp 00007711c0528260  rip 000077146bf02374\n01-23 07:17:30.828  8128  8128 F DEBUG   : 9 total frames\n01-23 07:17:30.828  8128  8128 F DEBUG   : backtrace:\n01-23 07:17:30.828  8128  8128 F DEBUG   :       #00 pc 000000000005a374  /apex/com.android.runtime/lib64/bionic/libc.so (abort+196) (BuildId: ec395c55119bd0d881e63a5ec2a8ddf5)\n01-23 07:17:30.828  8128  8128 F DEBUG   :       #01 pc 000000000011f0f0  /apex/com.android.nfcservices/lib64/libnfc_nci_jni.so (android::nfaDeviceManagementCallback(unsigned char, tNFA_DM_CBACK_DATA*)+4688) (BuildId: c5b27c17fad05ae345ba0dba08259a22)\n01-23 07:17:30.829  8128  8128 F DEBUG   :       #02 pc 000000000014b51f  /apex/com.android.nfcservices/lib64/libnfc_nci_jni.so (nfa_dm_nfc_response_cback(unsigned short, tNFC_RESPONSE*)+991) (BuildId: c5b27c17fad05ae345ba0dba08259a22)\n01-23 07:17:30.829  8128  8128 F DEBUG   :       #03 pc 0000000000188eff  /apex/com.android.nfcservices/lib64/libnfc_nci_jni.so (nfc_ncif_cmd_timeout()+271) (BuildId: c5b27c17fad05ae345ba0dba08259a22)\n01-23 07:17:30.829  8128  8128 F DEBUG   :       #04 pc 000000000018f6e3  /apex/com.android.nfcservices/lib64/libnfc_nci_jni.so (nfc_process_timer_evt()+179) (BuildId: c5b27c17fad05ae345ba0dba08259a22)\n01-23 07:17:30.829  8128  8128 F DEBUG   :       #05 pc 000000000018fe0a  /apex/com.android.nfcservices/lib64/libnfc_nci_jni.so (nfc_task(unsigned int)+554) (BuildId: c5b27c17fad05ae345ba0dba08259a22)\n01-23 07:17:30.829  8128  8128 F DEBUG   :       #06 pc 00000000001d2fda  /apex/com.android.nfcservices/lib64/libnfc_nci_jni.so (gki_task_entry(void*)+90) (BuildId: c5b27c17fad05ae345ba0dba08259a22)\n01-23 07:17:30.829  8128  8128 F DEBUG   :       #07 pc 000000000006ab52  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*)+66) (BuildId: ec395c55119bd0d881e63a5ec2a8ddf5)\n01-23 07:17:30.829  8128  8128 F DEBUG   :       #08 pc 000000000005d8ad  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+61) (BuildId: ec395c55119bd0d881e63a5ec2a8ddf5)\n```",
+      "parentUuid": "0388e980_51d8eacb",
+      "revId": "e089a81f0d99e348e68756cb88feb6a58b042987",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
