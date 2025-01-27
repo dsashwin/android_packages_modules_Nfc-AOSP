@@ -97,9 +97,7 @@ cc_library {
     visibility: [
         "//cts:__subpackages__",
         "//hardware/interfaces/nfc/aidl/vts/functional:__subpackages__",
-        "//packages/apps/Nfc:__subpackages__",
         "//packages/modules/Nfc:__subpackages__",
-        "//packages/modules/Nfc/libnfc-nci:__subpackages__",
         "//test/sts:__subpackages__",
     ],
 }
