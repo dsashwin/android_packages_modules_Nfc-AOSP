@@ -674,7 +674,6 @@ impl State {
                 _ => (),
             }
         }
-
         // [NCI] 6.2 RF Interface Mapping Configuration
         //
         // The NFCC SHALL set the default mapping of RF Interface to RF Protocols /
@@ -1748,7 +1747,7 @@ impl<'a> Controller<'a> {
             )
         }) {
             match technology {
-                rf::Technology::NfcA => {
+                rf::Technology::NfcA if format == rf::PollingFrameFormat::Short => {
                     self.send_rf(rf::NfcAPollResponseBuilder {
                         protocol: rf::Protocol::Undetermined,
                         receiver: cmd.get_sender(),
@@ -1761,8 +1760,37 @@ impl<'a> Controller<'a> {
                     })
                     .await?
                 }
-                // TODO(b/346715736) implement support for NFC-B technology
-                rf::Technology::NfcB => (),
+                rf::Technology::NfcB if crc_valid => {
+                    self.send_rf(rf::NfcBPollResponseBuilder {
+                        protocol: rf::Protocol::Undetermined,
+                        receiver: cmd.get_sender(),
+                        sender: self.id,
+                        bitrate: rf::BitRate::BitRate106KbitS,
+                        power_level: 255,
+                        nfcid0: self.state.config_parameters.lb_nfcid0,
+                        application_data: self.state.config_parameters.lb_application_data.to_le_bytes(),
+                        protocol_info: [
+                            match self.state.config_parameters.lb_bit_rate {
+                                // Assume that different BR in both
+                                // Directions is allowed
+                                // NFC_BIT_RATE_106
+                                0x00 => 0x00,
+                                // NFC_BIT_RATE_212
+                                0x01 => 0x11,
+                                // NFC_BIT_RATE_424
+                                0x02 => 0x33,
+                                // NFC_BIT_RATE_848
+                                0x03 => 0x77,
+                                // Fallback to default: 106kbps
+                                _ => 0x00
+                            },
+                            self.state.config_parameters.lb_sensb_info,
+                            self.state.config_parameters.lb_fwi_adc_fo,
+                            self.state.config_parameters.lb_sfgi,
+                        ]
+                    })
+                    .await?
+                },
                 rf::Technology::NfcF => (),
                 _ => (),
             }
@@ -1951,6 +1979,72 @@ impl<'a> Controller<'a> {
         Ok(())
     }
 
+    async fn t4bt_select_command(&mut self, cmd: rf::T4BTSelectCommand) -> Result<()> {
+        info!("[{}] t4bt_select_command()", self.id);
+
+        match self.state.rf_state {
+            RfState::Discovery => (),
+            RfState::ListenSleep { id } if id == cmd.get_sender() => (),
+            _ => return Ok(()),
+        };
+
+        // TODO: validate that the protocol and technology are
+        // valid for the current discovery settings.
+
+        // TODO: use listen mode routing table to decide which
+        // interface should be used for the activating device.
+
+        self.state.rf_state = RfState::ListenActive {
+            id: cmd.get_sender(),
+            rf_technology: rf::Technology::NfcB,
+            rf_protocol: rf::Protocol::IsoDep,
+            rf_interface: nci::RfInterfaceType::IsoDep,
+        };
+
+        self.send_rf(rf::T4BTSelectResponseBuilder {
+            receiver: cmd.get_sender(),
+            sender: self.id,
+            bitrate: rf::BitRate::BitRate106KbitS,
+            power_level: 255,
+            // MBLI = 0 means that the NFC Forum Device in Listen Mode provides
+            // no information about its internal input buffer size
+            mbli: 0,
+            //
+            did: 4,
+            hi_layer_response : self.state.config_parameters.li_b_h_info_resp.clone(),
+        })
+        .await?;
+
+        info!("[{}] RF_INTF_ACTIVATED_NTF", self.id);
+        info!("         DiscoveryID: {:?}", nci::RfDiscoveryId::from_index(0));
+        info!("         Interface: ISO-DEP");
+        info!("         Protocol: ISO-DEP");
+        info!("         ActivationTechnology: NFC_B_PASSIVE_LISTEN");
+        info!("         ATTRIB: {:02X?}", cmd.encode_to_vec());
+
+        self.send_control(nci::RfIntfActivatedNotificationBuilder {
+            rf_discovery_id: nci::RfDiscoveryId::from_index(0),
+            rf_interface: nci::RfInterfaceType::IsoDep,
+            rf_protocol: nci::RfProtocolType::IsoDep,
+            activation_rf_technology_and_mode: nci::RfTechnologyAndMode::NfcBPassiveListenMode,
+            max_data_packet_payload_size: MAX_DATA_PACKET_PAYLOAD_SIZE,
+            initial_number_of_credits: 1,
+            // No parameters are currently defined for NFC-B Listen Mode.
+            rf_technology_specific_parameters: vec![],
+            data_exchange_rf_technology_and_mode: nci::RfTechnologyAndMode::NfcBPassiveListenMode,
+            data_exchange_transmit_bit_rate: nci::BitRate::BitRate106KbitS,
+            data_exchange_receive_bit_rate: nci::BitRate::BitRate106KbitS,
+            activation_parameters: nci::NfcBIsoDepListenModeActivationParametersBuilder {
+                attrib_command: cmd.encode_to_vec()?,
+            }
+            .build()
+            .encode_to_vec()?,
+        })
+        .await?;
+
+        Ok(())
+    }
+
     async fn data_packet(&mut self, data: rf::Data) -> Result<()> {
         info!("[{}] data_packet()", self.id);
 
@@ -2052,6 +2146,7 @@ impl<'a> Controller<'a> {
             // changed to RFST_LISTEN_ACTIVE.
             T4ATSelectCommand(cmd) => self.t4at_select_command(cmd).await,
             T4ATSelectResponse(cmd) => self.t4at_select_response(cmd).await,
+            T4BTSelectCommand(cmd) => self.t4bt_select_command(cmd).await,
             SelectCommand(_) => unimplemented!(),
             DeactivateNotification(cmd) => self.deactivate_notification(cmd).await,
             Data(cmd) => self.data_packet(cmd).await,

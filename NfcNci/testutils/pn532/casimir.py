@@ -98,9 +98,21 @@ class Casimir(Reader):
         self.log.debug("got sender_id: " + str(sender_id))
         return CasimirTag(self, sender_id)
 
-    def poll_b(self, *, afi=0x00):
+    def poll_b(self, *, afi=0x00, wupb=True, timeslots=1):
         """Attempts to detect target for NFC type B."""
-        raise RuntimeError("not implemented")
+        response = self._send_command(
+            "PollB",
+            {
+                "afi": afi,
+                "wupb": wupb,
+                "timeslots": timeslots,
+            }
+        )
+        if not isinstance(response, dict):
+            return None
+        sender_id = response.get("senderId", response.get("sender_id")) or 0
+        self.log.debug("got sender_id: " + str(sender_id))
+        return CasimirTag(self, sender_id)
 
     def send_broadcast(
         self,
