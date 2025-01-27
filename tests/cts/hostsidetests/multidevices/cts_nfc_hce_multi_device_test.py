@@ -786,6 +786,7 @@ class CtsNfcHceMultiDeviceTestCases(base_test.BaseTestClass):
     @CddTest(requirements = ["7.4.4/C-2-2", "7.4.4/C-1-2"])
     def test_tap_50_times(self):
         """Tests that 50 consecutive APDU exchanges are successful.
+        out of 50, 25 taps are performed via NFC A, 25 times via NFC B
 
         Test Steps:
          1. Start emulator activity.
@@ -809,8 +810,10 @@ class CtsNfcHceMultiDeviceTestCases(base_test.BaseTestClass):
                                                       _TRANSPORT_SERVICE_1)
         for i in range(50):
             if self.pn532:
-                tag_detected, transacted = poll_and_transact(self.pn532, command_apdus,
-                                                             response_apdus)
+                tag_detected, transacted = poll_and_transact(
+                    self.pn532, command_apdus, response_apdus,
+                    technology="A" if i < 25 else "B"
+                )
                 asserts.assert_true(
                     tag_detected, _FAILED_TAG_MSG
                 )
