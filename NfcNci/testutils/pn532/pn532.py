@@ -373,9 +373,13 @@ class PN532(Reader):
             self.log.debug(f"Got Type A tag, SEL_RES={tag.sel_res}")
         return tag
 
-    def poll_b(self, *, afi=0x00):
+    def poll_b(self, *, afi=0x00, wupb=True, timeslots=1):
         """Attempts to detect target for NFC type B."""
         self.log.debug("Polling B")
+        if wupb is not True:
+            raise RuntimeError("PN532 does not support poll_b for REQB")
+        if timeslots != 1:
+            raise RuntimeError("PN532 decides the timeslot value itself")
         tag = self.in_list_passive_target(
             br_ty=BrTy.TYPE_B_106, initiator_data=(afi,)
         )
