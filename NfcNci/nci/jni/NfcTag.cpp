@@ -502,7 +502,7 @@ void NfcTag::createNativeNfcTag(tNFA_ACTIVATED& activationData) {
     return;
   }
 
-  JNIEnv* e = NULL;
+  //  JNIEnv* e = NULL;
   ScopedAttach attach(mNativeData->vm, &e);
   if (e == NULL) {
     LOG(ERROR) << StringPrintf("%s: jni env is null", fn);
@@ -1393,7 +1393,7 @@ bool NfcTag::isNdefDetectionTimedOut() { return mNdefDetectionTimedOut; }
 **
 *******************************************************************************/
 void NfcTag::notifyTagDiscovered(bool discovered) {
-  JNIEnv* e = NULL;
+  //  JNIEnv* e = NULL;
   ScopedAttach attach(mNativeData->vm, &e);
   if (e == NULL) {
     LOG(ERROR) << "jni env is null";
