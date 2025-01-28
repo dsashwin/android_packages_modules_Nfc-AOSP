@@ -1763,7 +1763,24 @@ impl<'a> Controller<'a> {
                 }
                 // TODO(b/346715736) implement support for NFC-B technology
                 rf::Technology::NfcB => (),
-                rf::Technology::NfcF => (),
+                rf::Technology::NfcF => {
+                    self.send_rf(rf::NfcFPollResponseBuilder {
+                        protocol: rf::Protocol::Undetermined,
+                        receiver: cmd.get_sender(),
+                        sender: self.id,
+                        bitrate: rf::BitRate::BitRate212KbitS,
+                        power_level: 255,
+                        // TODO: set proper values based on system code routing
+                        nfcid2: [0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07],
+                        pad0: [0x00, 0x00],
+                        pad1: [0x00, 0x00],
+                        mrti_check: 0x00,
+                        mrti_update: 0x00,
+                        pad2: 0x00,
+                        rd: vec![]
+                    })
+                    .await?
+                },
                 _ => (),
             }
         }

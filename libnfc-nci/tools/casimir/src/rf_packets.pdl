@@ -153,6 +153,28 @@ packet NfcAPollResponse : RfPacket (technology = NFC_A, packet_type = POLL_RESPO
     bit_frame_sdd: 8,
 }
 
+/// Cf [DIGITAL 1.0] Table 25: SENSF_RES format
+packet NfcFPollResponse : RfPacket (technology = NFC_A, packet_type = POLL_RESPONSE) {
+    // Cf [DIGITAL 1.0] Table 44: NFCID2 Format
+    // Byte 1, Byte 2
+    // - `01h` `FEh`   NFC-DEP Protocol supported, Bytes 3 to 8 are random
+    // - `02h` `FEh`   T3T Platform supported, Bytes 3 to 8 are random
+    // - All other     T3T Platform supported; Bytes 3 to 8 are proprietary
+    nfcid2 : 8[8],
+    // cf [DIGITAL 1.0] Requirements 84: PAD0
+    pad0 : 8[2],
+    // cf [DIGITAL 1.0] Requirements 85: PAD1
+    pad1 : 8[2],
+    // cf [DIGITAL 1.0] Requirements 86: MRTI Check
+    mrti_check : 8,
+    // cf [DIGITAL 1.0] Requirements 87: MRTI Update
+    mrti_update : 8,
+    // cf [DIGITAL 1.0] Requirements 88: PAD2
+    pad2 : 8,
+    // cf [DIGITAL 1.0] Requirements 89: Request Data (RD)
+    rd : 8[],
+}
+
 /// Select command for an NFC-A Listener using ISO-DEP protocol (Type-4A Tag platform).
 /// Contains information from the RATS Command.
 /// Cf [DIGITAL] 14.6.1 RATS Command.
