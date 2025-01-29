@@ -1,0 +1,65 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c240f484_5dab2b1f",
+        "filename": "NfcNci/src/com/android/nfc/cardemulation/HostEmulationManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-01-29T18:48:02Z",
+      "side": 1,
+      "message": "If you pipe this through [DeviceConfigFacade](https://source.corp.google.com/h/android/platform/superproject/main/+/main:packages/modules/Nfc/NfcNci/src/com/android/nfc/DeviceConfigFacade.java), you can change this on the fly for testing.",
+      "range": {
+        "startLine": 129,
+        "startChar": 22,
+        "endLine": 129,
+        "endChar": 53
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1680ed6f_f44874db",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "NfcNci/src/com/android/nfc/cardemulation/HostEmulationManager.java",
+              "range": {
+                "startLine": 64,
+                "startChar": 0,
+                "endLine": 64,
+                "endChar": 0
+              },
+              "replacement": "import com.android.nfc.DeviceConfigFacade;\n"
+            },
+            {
+              "path": "NfcNci/src/com/android/nfc/cardemulation/HostEmulationManager.java",
+              "range": {
+                "startLine": 129,
+                "startChar": 0,
+                "endLine": 130,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "NfcNci/src/com/android/nfc/cardemulation/HostEmulationManager.java",
+              "range": {
+                "startLine": 994,
+                "startChar": 0,
+                "endLine": 995,
+                "endChar": 0
+              },
+              "replacement": "                if (tapDuration \u003e DeviceConfigFacade.getInstance().getTraceSlowTapThresholdMillis()) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5f096079fc51e37dbddf035f2a5bdf411a334483",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
