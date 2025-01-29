@@ -16,6 +16,24 @@
       "message": "This flag was erroneously added when I fixed up the prior patch after the file rename, so cleaning that up here.",
       "revId": "6637ceb042e1b8dd753fefa30ff9a3f1525fee5f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb56b3d8_dca53861",
+        "filename": "NfcNci/flags/nfc_flags.aconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1974730
+      },
+      "writtenOn": "2025-01-29T23:06:02Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "1960551d_acbc6993",
+      "revId": "6637ceb042e1b8dd753fefa30ff9a3f1525fee5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
