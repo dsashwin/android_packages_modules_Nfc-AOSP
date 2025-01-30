@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcf1c60a_d6e91c80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-01-30T22:26:34Z",
+      "side": 1,
+      "message": "Need to wait for aosp/3469308 to merge down to goog/main for resolving the merge conflcit here.",
+      "revId": "9ee670c156a87a383a03556d85afff53a8e113da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
