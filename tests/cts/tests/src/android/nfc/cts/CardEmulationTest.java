@@ -62,6 +62,10 @@ import com.android.compatibility.common.util.ApiTest;
 import com.android.compatibility.common.util.CommonTestUtils;
 import com.android.compatibility.common.util.SystemUtil;
 
+import com.android.nfc.cardemulation.CardEmulationManager;
+import com.android.nfc.DeviceConfigFacade;
+import com.android.nfc.NfcInjector;
+
 import org.junit.After;
 import org.junit.Assert;
 import org.junit.Before;
@@ -120,6 +124,11 @@ public class CardEmulationTest {
         FieldReader serviceField = new FieldReader(instance,
                 instance.getClass().getDeclaredField("sService"));
         mOldService = (INfcCardEmulation) serviceField.read();
+
+        NfcInjector nfcInjector = NfcInjector.getInstance();
+        DeviceConfigFacade deviceConfigFacade = nfcInjector.getDeviceConfigFacade();
+        CardEmulationManager cardEmulationManager = new CardEmulationManager(mContext, nfcInjector, deviceConfigFacade);
+        INfcCardEmulation realEmulation = cardEmulationManager.getNfcCardEmulationInterface();
     }
 
     @After
