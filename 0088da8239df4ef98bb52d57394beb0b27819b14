@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a26a221_3e20b0e8",
+        "filename": "NfcNci/testutils/nfcreplay.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 3671816
+      },
+      "writtenOn": "2025-01-31T20:42:13Z",
+      "side": 1,
+      "message": "this may warrant a separate CL, but since this code has been written I\u0027ve updated \"send_broadcast\" to work independently of poll_x method, so it can be removed if matching the trace more closely is a priority.",
+      "revId": "0088da8239df4ef98bb52d57394beb0b27819b14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
