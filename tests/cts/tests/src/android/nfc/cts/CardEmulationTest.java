@@ -264,7 +264,8 @@ public class CardEmulationTest {
     }
 
     @Test
-    public void testSetPreferredService() throws NoSuchFieldException, RemoteException {
+    public void testSetPreferredService()
+            throws NoSuchFieldException, RemoteException, InterruptedException {
         CardEmulation instance = createMockedInstance();
         Activity activity = createAndResumeActivity();
         when(mEmulation.setPreferredService(any(ComponentName.class))).thenReturn(true);
@@ -273,7 +274,8 @@ public class CardEmulationTest {
     }
 
     @Test
-    public void testUnsetPreferredService() throws NoSuchFieldException, RemoteException {
+    public void testUnsetPreferredService()
+            throws NoSuchFieldException, RemoteException, InterruptedException {
         CardEmulation instance = createMockedInstance();
         Activity activity = createAndResumeActivity();
         when(mEmulation.unsetPreferredService()).thenReturn(true);
@@ -283,15 +285,19 @@ public class CardEmulationTest {
 
     @Test
     public void testSupportsAidPrefixRegistration() throws NoSuchFieldException, RemoteException {
-        CardEmulation instance = createMockedInstance();
-        when(mEmulation.supportsAidPrefixRegistration()).thenReturn(true);
-        boolean result = instance.supportsAidPrefixRegistration();
-        Assert.assertTrue(result);
+        try {
+            CardEmulation instance = createMockedInstance();
+            when(mEmulation.supportsAidPrefixRegistration()).thenReturn(true);
+            boolean result = instance.supportsAidPrefixRegistration();
+            Assert.assertTrue(result);
+        } finally {
+            restoreOriginalService();
+        }
     }
 
     @Test
-    public void testGetAidsForPreferredPaymentService() throws NoSuchFieldException,
-        RemoteException {
+    public void testGetAidsForPreferredPaymentService()
+            throws NoSuchFieldException, RemoteException {
         CardEmulation instance = createMockedInstance();
         ArrayList<AidGroup> dynamicAidGroups = new ArrayList<AidGroup>();
         ArrayList<String> aids = new ArrayList<String>();
@@ -385,7 +391,7 @@ public class CardEmulationTest {
     @Test
     @RequiresFlagsEnabled(android.nfc.Flags.FLAG_NFC_READ_POLLING_LOOP)
     @RequiresFlagsDisabled(android.permission.flags.Flags.FLAG_WALLET_ROLE_ENABLED)
-    public void testTypeAPollingLoopToDefault() {
+    public void testTypeAPollingLoopToDefault() throws InterruptedException {
         assumeVsrApiGreaterThanUdc();
         ComponentName originalDefault = null;
         mAdapter.notifyHceDeactivated();
@@ -497,11 +503,12 @@ public class CardEmulationTest {
         ArrayList<EventLogEntry> mEvents = new ArrayList<EventLogEntry>();
         ArrayList<EventLogEntry>[] mSpecificEvents = new ArrayList[8];
 
-        EventPollLoopReceiver(Context context) {
+        EventPollLoopReceiver(Context context) throws InterruptedException {
           this(context, false);
         }
 
-        EventPollLoopReceiver(Context context, boolean shouldBroadcastToRemoteEventListener) {
+        EventPollLoopReceiver(Context context, boolean shouldBroadcastToRemoteEventListener)
+                throws InterruptedException {
             super(new ArrayList<>(), null);
             mContext = context;
 
@@ -515,7 +522,7 @@ public class CardEmulationTest {
             }
         }
 
-        private void broadcastToRemoteEventListener() {
+        private void broadcastToRemoteEventListener() throws InterruptedException {
             CountDownLatch latch = new CountDownLatch(1);
 
             final Intent intent = new Intent();
@@ -537,11 +544,8 @@ public class CardEmulationTest {
                         }
                     },
                     handler, Activity.RESULT_OK, null, null);
-            try {
-                if (!latch.await(5, TimeUnit.SECONDS)) {
-                    Assert.fail("Did not receive the expected broadcast within the elapsed time");
-                }
-            } catch (InterruptedException ie) {
+            if (!latch.await(5, TimeUnit.SECONDS)) {
+                Assert.fail("Did not receive the expected broadcast within the elapsed time");
             }
             handlerThread.quit();
         }
@@ -619,21 +623,15 @@ public class CardEmulationTest {
             }
         }
 
-        void waitForEvents() {
-            try {
-                if (!mLatch.await(5, TimeUnit.SECONDS)) {
-                    Assert.fail("Did not receive all events within the elapsed time");
-                }
-            } catch (InterruptedException ie) {
+        void waitForEvents() throws InterruptedException {
+            if (!mLatch.await(5, TimeUnit.SECONDS)) {
+                Assert.fail("Did not receive all events within the elapsed time");
             }
         }
 
-        void waitForEvents(int type) {
-            try {
-                if (!mLatches[type].await(5, TimeUnit.SECONDS)) {
-                    Assert.fail("Did not receive all events within the elapsed time");
-                }
-            } catch (InterruptedException ie) {
+        void waitForEvents(int type) throws InterruptedException {
+            if (!mLatches[type].await(5, TimeUnit.SECONDS)) {
+                Assert.fail("Did not receive all events within the elapsed time");
             }
         }
 
@@ -1061,7 +1059,7 @@ public class CardEmulationTest {
 
     @Test
     @RequiresFlagsEnabled(android.nfc.Flags.FLAG_NFC_READ_POLLING_LOOP)
-    public void testTypeAPollingLoopToForeground() {
+    public void testTypeAPollingLoopToForeground() throws InterruptedException {
         assumeVsrApiGreaterThanUdc();
         NfcAdapter adapter = NfcAdapter.getDefaultAdapter(mContext);
         adapter.notifyHceDeactivated();
@@ -1090,7 +1088,7 @@ public class CardEmulationTest {
     @Test
     @RequiresFlagsEnabled(Flags.FLAG_NFC_OBSERVE_MODE)
     public void testSetShouldDefaultToObserveModeShouldDefaultToObserveModeDynamic()
-            throws InterruptedException {
+            throws InterruptedException, AssertionError {
         NfcAdapter adapter = NfcAdapter.getDefaultAdapter(mContext);
         assumeObserveModeSupported(adapter);
         adapter.notifyHceDeactivated();
@@ -1110,11 +1108,8 @@ public class CardEmulationTest {
             Assert.assertTrue(
                     cardEmulation.setShouldDefaultToObserveModeForService(backgroundService, true));
             // Observe mode is set asynchronously, so just wait a bit to let it happen.
-            try {
-                CommonTestUtils.waitUntil(
-                        "Observe mode hasn't been set", 1, () -> adapter.isObserveModeEnabled());
-            } catch (InterruptedException|AssertionError e) {
-            }
+            CommonTestUtils.waitUntil(
+                    "Observe mode hasn't been set", 1, () -> adapter.isObserveModeEnabled());
             Assert.assertTrue(adapter.isObserveModeEnabled());
         } finally {
             Assert.assertTrue(cardEmulation.unsetPreferredService(activity));
@@ -1215,7 +1210,7 @@ public class CardEmulationTest {
 
     @Test
     @RequiresFlagsEnabled(android.nfc.Flags.FLAG_NFC_READ_POLLING_LOOP)
-    public void testTypeAOneLoopPollingLoopToForeground() {
+    public void testTypeAOneLoopPollingLoopToForeground() throws InterruptedException {
         assumeVsrApiGreaterThanUdc();
         NfcAdapter adapter = NfcAdapter.getDefaultAdapter(mContext);
         adapter.notifyHceDeactivated();
@@ -1236,11 +1231,7 @@ public class CardEmulationTest {
                 adapter.notifyPollingLoop(frame);
             }
             synchronized (sCurrentPollLoopReceiver) {
-                try {
-                    sCurrentPollLoopReceiver.wait(5000);
-                } catch (InterruptedException ie) {
-                    Assert.assertNull(ie);
-                }
+                sCurrentPollLoopReceiver.wait(5000);
             }
             sCurrentPollLoopReceiver.test();
         } finally {
@@ -1254,7 +1245,7 @@ public class CardEmulationTest {
     @Test
     @RequiresFlagsEnabled(android.nfc.Flags.FLAG_NFC_READ_POLLING_LOOP)
     @RequiresFlagsDisabled(android.permission.flags.Flags.FLAG_WALLET_ROLE_ENABLED)
-    public void testTypeABNoOffPollingLoopToDefault() {
+    public void testTypeABNoOffPollingLoopToDefault() throws InterruptedException {
         assumeVsrApiGreaterThanUdc();
         ComponentName originalDefault = null;
         NfcAdapter adapter = NfcAdapter.getDefaultAdapter(mContext);
@@ -1281,7 +1272,7 @@ public class CardEmulationTest {
     @Test
     @RequiresFlagsEnabled({android.nfc.Flags.FLAG_NFC_READ_POLLING_LOOP,
             android.permission.flags.Flags.FLAG_WALLET_ROLE_ENABLED})
-    public void testTypeAPollingLoopToForegroundWithWalletHolder() {
+    public void testTypeAPollingLoopToForegroundWithWalletHolder() throws InterruptedException {
         assumeVsrApiGreaterThanUdc();
         NfcAdapter adapter = NfcAdapter.getDefaultAdapter(mContext);
         adapter.notifyHceDeactivated();
@@ -1341,7 +1332,7 @@ public class CardEmulationTest {
 
     @Test
     @RequiresFlagsEnabled(android.nfc.Flags.FLAG_NFC_READ_POLLING_LOOP)
-    public void testTwoCustomPollingLoopToPreferredCustomAndBackgroundDynamic() {
+    public void testTwoCustomPollingLoopToPreferredCustomAndBackgroundDynamic() throws InterruptedException {
         assumeVsrApiGreaterThanUdc();
         NfcAdapter adapter = NfcAdapter.getDefaultAdapter(mContext);
         assumeObserveModeSupported(adapter);
@@ -1382,11 +1373,7 @@ public class CardEmulationTest {
                 adapter.notifyPollingLoop(frame);
             }
             synchronized (sCurrentPollLoopReceiver) {
-                try {
                     sCurrentPollLoopReceiver.wait(5000);
-                } catch (InterruptedException ie) {
-                    Assert.assertNull(ie);
-                }
             }
             Assert.assertEquals(frames.size(), sCurrentPollLoopReceiver.mReceivedFrames.size());
             Assert.assertEquals(2, sCurrentPollLoopReceiver.mReceivedServiceNames.size());
@@ -1399,7 +1386,7 @@ public class CardEmulationTest {
     }
     @Test
     @RequiresFlagsEnabled(android.nfc.Flags.FLAG_NFC_READ_POLLING_LOOP)
-    public void testTwoCustomPollingLoopToCustomAndBackgroundDynamic() {
+    public void testTwoCustomPollingLoopToCustomAndBackgroundDynamic() throws InterruptedException {
         assumeVsrApiGreaterThanUdc();
         NfcAdapter adapter = NfcAdapter.getDefaultAdapter(mContext);
         assumeObserveModeSupported(adapter);
@@ -1440,11 +1427,7 @@ public class CardEmulationTest {
                 adapter.notifyPollingLoop(frame);
             }
             synchronized (sCurrentPollLoopReceiver) {
-                try {
-                    sCurrentPollLoopReceiver.wait(5000);
-                } catch (InterruptedException ie) {
-                    Assert.assertNull(ie);
-                }
+                sCurrentPollLoopReceiver.wait(5000);
             }
             Assert.assertEquals(frames.size(),
                     sCurrentPollLoopReceiver.mReceivedFrames.size());
@@ -1460,7 +1443,7 @@ public class CardEmulationTest {
 
     @Test
     @RequiresFlagsEnabled(android.nfc.Flags.FLAG_NFC_READ_POLLING_LOOP)
-    public void testCustomPollingLoopToCustomDynamic() {
+    public void testCustomPollingLoopToCustomDynamic() throws InterruptedException {
         NfcAdapter adapter = NfcAdapter.getDefaultAdapter(mContext);
         assumeVsrApiGreaterThanUdc();
         adapter.notifyHceDeactivated();
@@ -1480,7 +1463,7 @@ public class CardEmulationTest {
 
     @Test
     @RequiresFlagsEnabled(android.nfc.Flags.FLAG_NFC_READ_POLLING_LOOP)
-    public void testCustomPollingLoopToCustomDynamicAndRemove() {
+    public void testCustomPollingLoopToCustomDynamicAndRemove() throws InterruptedException {
         assumeVsrApiGreaterThanUdc();
         NfcAdapter adapter = NfcAdapter.getDefaultAdapter(mContext);
         adapter.notifyHceDeactivated();
@@ -1519,7 +1502,7 @@ public class CardEmulationTest {
 
     @Test
     @RequiresFlagsEnabled(android.nfc.Flags.FLAG_NFC_READ_POLLING_LOOP)
-    public void testCustomPollingLoopToCustomWithPrefixDynamic() {
+    public void testCustomPollingLoopToCustomWithPrefixDynamic() throws InterruptedException {
         assumeVsrApiGreaterThanUdc();
         NfcAdapter adapter = NfcAdapter.getDefaultAdapter(mContext);
         adapter.notifyHceDeactivated();
@@ -1543,7 +1526,7 @@ public class CardEmulationTest {
 
     @Test
     @RequiresFlagsEnabled(android.nfc.Flags.FLAG_NFC_READ_POLLING_LOOP)
-    public void testCustomPollingLoopToCustomWithPrefix() {
+    public void testCustomPollingLoopToCustomWithPrefix() throws InterruptedException {
         assumeVsrApiGreaterThanUdc();
         NfcAdapter adapter = NfcAdapter.getDefaultAdapter(mContext);
         adapter.notifyHceDeactivated();
@@ -1563,7 +1546,7 @@ public class CardEmulationTest {
     @Test
     @RequiresFlagsEnabled(android.nfc.Flags.FLAG_NFC_READ_POLLING_LOOP)
     @RequiresFlagsDisabled(android.permission.flags.Flags.FLAG_WALLET_ROLE_ENABLED)
-    public void testThreeWayConflictPollingLoopToForegroundDynamic() {
+    public void testThreeWayConflictPollingLoopToForegroundDynamic() throws InterruptedException {
         assumeVsrApiGreaterThanUdc();
         ComponentName originalDefault = null;
         NfcAdapter adapter = NfcAdapter.getDefaultAdapter(mContext);
@@ -1603,7 +1586,8 @@ public class CardEmulationTest {
 
     @Test
     @RequiresFlagsEnabled(android.nfc.Flags.FLAG_NFC_READ_POLLING_LOOP)
-    public void testBackgroundForegroundConflictPollingLoopToForegroundDynamic() {
+    public void testBackgroundForegroundConflictPollingLoopToForegroundDynamic()
+            throws InterruptedException {
         assumeVsrApiGreaterThanUdc();
         NfcAdapter adapter = NfcAdapter.getDefaultAdapter(mContext);
         adapter.notifyHceDeactivated();
@@ -1637,7 +1621,8 @@ public class CardEmulationTest {
     @Test
     @RequiresFlagsEnabled(android.nfc.Flags.FLAG_NFC_READ_POLLING_LOOP)
     @RequiresFlagsDisabled(android.permission.flags.Flags.FLAG_WALLET_ROLE_ENABLED)
-    public void testBackgroundPaymentConflictPollingLoopToPaymentDynamic() {
+    public void testBackgroundPaymentConflictPollingLoopToPaymentDynamic()
+            throws InterruptedException {
         assumeVsrApiGreaterThanUdc();
         NfcAdapter adapter = NfcAdapter.getDefaultAdapter(mContext);
         adapter.notifyHceDeactivated();
@@ -1672,7 +1657,7 @@ public class CardEmulationTest {
 
     @Test
     @RequiresFlagsEnabled(android.nfc.Flags.FLAG_NFC_READ_POLLING_LOOP)
-    public void testCustomPollingLoopToCustom() {
+    public void testCustomPollingLoopToCustom() throws InterruptedException {
         assumeVsrApiGreaterThanUdc();
         NfcAdapter adapter = NfcAdapter.getDefaultAdapter(mContext);
         adapter.notifyHceDeactivated();
@@ -1689,7 +1674,7 @@ public class CardEmulationTest {
     @Test
     @RequiresFlagsEnabled(android.nfc.Flags.FLAG_NFC_READ_POLLING_LOOP)
     @RequiresFlagsDisabled(android.permission.flags.Flags.FLAG_WALLET_ROLE_ENABLED)
-    public void testThreeWayConflictPollingLoopToForeground() {
+    public void testThreeWayConflictPollingLoopToForeground() throws InterruptedException {
         assumeVsrApiGreaterThanUdc();
         ComponentName originalDefault = null;
         NfcAdapter adapter = NfcAdapter.getDefaultAdapter(mContext);
@@ -1719,7 +1704,8 @@ public class CardEmulationTest {
     @Test
     @RequiresFlagsEnabled({android.nfc.Flags.FLAG_NFC_READ_POLLING_LOOP,
             android.permission.flags.Flags.FLAG_WALLET_ROLE_ENABLED})
-    public void testThreeWayConflictPollingLoopToForegroundWithWalletHolder() {
+    public void testThreeWayConflictPollingLoopToForegroundWithWalletHolder()
+            throws InterruptedException {
         assumeVsrApiGreaterThanUdc();
         NfcAdapter adapter = NfcAdapter.getDefaultAdapter(mContext);
         adapter.notifyHceDeactivated();
@@ -1745,7 +1731,8 @@ public class CardEmulationTest {
 
     @Test
     @RequiresFlagsEnabled(android.nfc.Flags.FLAG_NFC_READ_POLLING_LOOP)
-    public void testBackgroundForegroundConflictPollingLoopToForeground() {
+    public void testBackgroundForegroundConflictPollingLoopToForeground()
+            throws InterruptedException {
         assumeVsrApiGreaterThanUdc();
         NfcAdapter adapter = NfcAdapter.getDefaultAdapter(mContext);
         adapter.notifyHceDeactivated();
@@ -1772,7 +1759,7 @@ public class CardEmulationTest {
     @Test
     @RequiresFlagsEnabled(android.nfc.Flags.FLAG_NFC_READ_POLLING_LOOP)
     @RequiresFlagsDisabled(android.permission.flags.Flags.FLAG_WALLET_ROLE_ENABLED)
-    public void testBackgroundPaymentConflictPollingLoopToPayment() {
+    public void testBackgroundPaymentConflictPollingLoopToPayment() throws InterruptedException {
         assumeVsrApiGreaterThanUdc();
         NfcAdapter adapter = NfcAdapter.getDefaultAdapter(mContext);
         adapter.notifyHceDeactivated();
@@ -1843,8 +1830,6 @@ public class CardEmulationTest {
                 PollingCheck.check("Observe mode not disabled", 4000,
                         () -> !adapter.isObserveModeEnabled());
                 adapter.notifyHceDeactivated();
-            } catch (Exception ex) {
-                throw new RuntimeException(ex);
             } finally {
                 adapter.setObserveModeEnabled(false);
             }
@@ -1881,8 +1866,6 @@ public class CardEmulationTest {
             Thread.currentThread().sleep(4000);
             Assert.assertTrue(adapter.isObserveModeEnabled());
             adapter.notifyHceDeactivated();
-        } catch (Exception ex) {
-            throw new RuntimeException(ex);
         } finally {
             adapter.setObserveModeEnabled(false);
         }
@@ -1929,8 +1912,6 @@ public class CardEmulationTest {
             Thread.currentThread().sleep(5000);
             Assert.assertTrue(adapter.isObserveModeEnabled());
             adapter.notifyHceDeactivated();
-        } catch (Exception ex) {
-            throw new RuntimeException(ex);
         } finally {
             adapter.setObserveModeEnabled(false);
         }
@@ -2002,8 +1983,6 @@ public class CardEmulationTest {
                         () -> !adapter.isObserveModeEnabled());
                 adapter.notifyHceDeactivated();
                 PollingCheck.check("Observe mode not enabled", 3000, adapter::isObserveModeEnabled);
-            } catch (Exception e) {
-                throw new RuntimeException(e);
             } finally {
                 adapter.setObserveModeEnabled(false);
             }
@@ -2143,8 +2122,6 @@ public class CardEmulationTest {
                         () -> !adapter.isObserveModeEnabled());
                 adapter.notifyHceDeactivated();
                 PollingCheck.check("Observe mode not enabled", 3000, adapter::isObserveModeEnabled);
-            } catch (Exception e) {
-                throw new RuntimeException(e);
             } finally {
                 adapter.setObserveModeEnabled(false);
             }
@@ -2171,30 +2148,27 @@ public class CardEmulationTest {
 
     }
 
-    static void ensureUnlocked() {
+    static void ensureUnlocked() throws InterruptedException, AssertionError {
         final Context context = InstrumentationRegistry.getInstrumentation().getContext();
         final UserManager userManager = context.getSystemService(UserManager.class);
         assumeFalse(userManager.isHeadlessSystemUserMode());
         final Instrumentation instrumentation = InstrumentationRegistry.getInstrumentation();
         final PowerManager pm = context.getSystemService(PowerManager.class);
         final KeyguardManager km = context.getSystemService(KeyguardManager.class);
-        try {
-            if (pm != null && !pm.isInteractive()) {
-                runShellCommand("input keyevent KEYCODE_WAKEUP");
-                CommonTestUtils.waitUntil("Device does not wake up after 5 seconds", 5,
-                        () -> pm != null && pm.isInteractive());
-            }
-            if (km != null && km.isKeyguardLocked()) {
-                CommonTestUtils.waitUntil("Device does not unlock after 30 seconds", 30,
-                        () -> {
-                        SystemUtil.runWithShellPermissionIdentity(
-                                () -> instrumentation.sendKeyDownUpSync(
-                                        (KeyEvent.KEYCODE_MENU)));
-                        return km != null && !km.isKeyguardLocked();
-                    }
-                );
-            }
-        } catch (InterruptedException|AssertionError e) {
+        if (pm != null && !pm.isInteractive()) {
+            runShellCommand("input keyevent KEYCODE_WAKEUP");
+            CommonTestUtils.waitUntil("Device does not wake up after 5 seconds", 5,
+                    () -> pm != null && pm.isInteractive());
+        }
+        if (km != null && km.isKeyguardLocked()) {
+            CommonTestUtils.waitUntil("Device does not unlock after 30 seconds", 30,
+                    () -> {
+                    SystemUtil.runWithShellPermissionIdentity(
+                            () -> instrumentation.sendKeyDownUpSync(
+                                    (KeyEvent.KEYCODE_MENU)));
+                    return km != null && !km.isKeyguardLocked();
+                }
+            );
         }
     }
 
@@ -2300,7 +2274,7 @@ public class CardEmulationTest {
     }
 
     private List<PollingFrame> notifyPollingLoopAndWait(
-            ArrayList<PollingFrame> frames, String serviceName) {
+            ArrayList<PollingFrame> frames, String serviceName) throws InterruptedException {
         NfcAdapter adapter = NfcAdapter.getDefaultAdapter(mContext);
         PollLoopReceiver pollLoopReceiver = new PollLoopReceiver(frames, serviceName);
         boolean receiveFromWalletRoleHoder =
@@ -2315,11 +2289,7 @@ public class CardEmulationTest {
         }
 
         synchronized (pollLoopReceiver) {
-            try {
-                pollLoopReceiver.wait(10000);
-            } catch (InterruptedException ie) {
-                Assert.assertNull(ie);
-            }
+            pollLoopReceiver.wait(10000);
         }
         pollLoopReceiver.test();
         Assert.assertEquals(frames.size(), pollLoopReceiver.mFrameIndex);
@@ -2335,7 +2305,7 @@ public class CardEmulationTest {
     @RequiresFlagsEnabled(android.permission.flags.Flags.FLAG_WALLET_ROLE_ENABLED)
     @Test
     public void testAidResolutionWithRoleHolder_anotherAppHoldsForeground()
-            throws NoSuchFieldException {
+            throws NoSuchFieldException, InterruptedException  {
         restoreOriginalService();
         Activity activity = createAndResumeActivity();
         CardEmulation instance = CardEmulation.getInstance(mAdapter);
@@ -2609,7 +2579,7 @@ public class CardEmulationTest {
 
     @RequiresFlagsEnabled(Flags.FLAG_NFC_OVERRIDE_RECOVER_ROUTING_TABLE)
     @Test
-    public void testOverrideRoutingTable() {
+    public void testOverrideRoutingTable() throws InterruptedException {
         NfcAdapter adapter = NfcAdapter.getDefaultAdapter(mContext);
         Assert.assertTrue(NfcUtils.enableNfc(adapter, mContext));
         final Activity activity = createAndResumeActivity();
@@ -2627,7 +2597,7 @@ public class CardEmulationTest {
 
     @RequiresFlagsEnabled(Flags.FLAG_NFC_OVERRIDE_RECOVER_ROUTING_TABLE)
     @Test
-    public void testRecoverRoutingTable() {
+    public void testRecoverRoutingTable() throws InterruptedException {
         NfcAdapter adapter = NfcAdapter.getDefaultAdapter(mContext);
         Assert.assertTrue(NfcUtils.enableNfc(adapter, mContext));
         final Activity activity = createAndResumeActivity();
@@ -2639,12 +2609,16 @@ public class CardEmulationTest {
     @Test
     public void testSetServiceEnabledForCategoryOther()
             throws NoSuchFieldException, RemoteException {
-        CardEmulation instance = createMockedInstance();
-        when(mEmulation.setServiceEnabledForCategoryOther(
-                anyInt(), any(ComponentName.class), anyBoolean()))
-                .thenReturn(SET_SERVICE_ENABLED_STATUS_OK);
-        int result = instance.setServiceEnabledForCategoryOther(mService, true);
-        Assert.assertEquals(SET_SERVICE_ENABLED_STATUS_OK, result);
+        try {
+            CardEmulation instance = createMockedInstance();
+            when(mEmulation.setServiceEnabledForCategoryOther(
+                    anyInt(), any(ComponentName.class), anyBoolean()))
+                    .thenReturn(SET_SERVICE_ENABLED_STATUS_OK);
+            int result = instance.setServiceEnabledForCategoryOther(mService, true);
+            Assert.assertEquals(SET_SERVICE_ENABLED_STATUS_OK, result);
+        } finally {
+            restoreOriginalService();
+        }
     }
 
     @RequiresFlagsEnabled(Flags.FLAG_ENABLE_CARD_EMULATION_EUICC)
@@ -2699,7 +2673,7 @@ public class CardEmulationTest {
             getVsrApiLevel() > Build.VERSION_CODES.UPSIDE_DOWN_CAKE);
     }
 
-    private Activity createAndResumeActivity() {
+    private Activity createAndResumeActivity() throws InterruptedException {
         ensureUnlocked();
         Intent intent
             = new Intent(ApplicationProvider.getApplicationContext(),
