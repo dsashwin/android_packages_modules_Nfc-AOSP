@@ -1,3 +1,19 @@
+/*
+ * Copyright (C) 2025 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
 package android.nfc;
 
 import static org.junit.Assert.assertFalse;
@@ -31,21 +47,21 @@ public class NfcAdapterTest {
     @Mock
     private PackageManager mPackageManager;
     @Mock
-    NfcServiceManager mNfcServiceManager;
+    private NfcServiceManager mNfcServiceManager;
     @Mock
-    NfcServiceManager.ServiceRegisterer mServiceRegisterer;
+    private NfcServiceManager.ServiceRegisterer mServiceRegisterer;
     @Mock
-    IBinder mIBinder;
+    private IBinder mIBinder;
     @Mock
-    INfcAdapter mINfcAdapterServices;
+    private INfcAdapter mINfcAdapterServices;
     @Mock
-    INfcTag mTag;
+    private INfcTag mTag;
     @Mock
-    INfcFCardEmulation mNfcFCardEmulation;
+    private INfcFCardEmulation mNfcFCardEmulation;
     @Mock
-    INfcCardEmulation mINfcCardEmulation;
+    private INfcCardEmulation mINfcCardEmulation;
     @Mock
-    NfcManager mNfcManager;
+    private NfcManager mNfcManager;
 
     private MockitoSession mMockitoSession;
 
@@ -121,6 +137,7 @@ public class NfcAdapterTest {
             throw new RuntimeException(nsfe);
         }
         Tag tag = mock(Tag.class);
+
         adapter.dispatch(tag);
         verify(mINfcAdapterServices).dispatch(tag);
     }
@@ -143,14 +160,6 @@ public class NfcAdapterTest {
         assertFalse(createNfcInstance().enableNdefPush());
     }
 
-//    @Test(expected = IllegalStateException.class)
-//    public void testEnforceResumed() throws RemoteException {
-//        Activity activity = mock(Activity.class);
-//        when(activity.isResumed()).thenReturn(false);
-//
-//        createNfcInstance().enforceResumed(activity);
-//    }
-
     @Test(expected = IllegalArgumentException.class)
     public void testGetDefaultAdapterWithNullContext() {
         NfcAdapter.getDefaultAdapter(null);
@@ -163,5 +172,77 @@ public class NfcAdapterTest {
         NfcAdapter.getDefaultAdapter(mMockContext);
     }
 
+    @Test(expected = UnsupportedOperationException.class)
+    public void testGetNfcAdapterExtrasInterfaceWithNullContext() throws RemoteException {
+        NfcAdapter nfcAdapter = createNfcInstance();
+        try {
+            FieldSetter.setField(nfcAdapter, nfcAdapter.getClass().getDeclaredField("mContext"),
+                    null);
+        } catch (NoSuchFieldException nsfe) {
+            throw new RuntimeException(nsfe);
+        }
 
+        nfcAdapter.getNfcAdapterExtrasInterface();
+    }
+
+    @Test
+    public void testGetNfcAdapterExtrasInterface() throws RemoteException {
+        NfcAdapter adapter = createNfcInstance();
+        try {
+            FieldSetter.setField(adapter, adapter.getClass().getDeclaredField("sService"),
+                    mINfcAdapterServices);
+            FieldSetter.setField(adapter, adapter.getClass().getDeclaredField("mContext"),
+                    mMockContext);
+        } catch (NoSuchFieldException nsfe) {
+            throw new RuntimeException(nsfe);
+        }
+        when(mMockContext.getPackageName()).thenReturn("android.nfc");
+
+        adapter.getNfcAdapterExtrasInterface();
+        verify(mINfcAdapterServices).getNfcAdapterExtrasInterface("android.nfc");
+    }
+
+    @Test(expected = UnsupportedOperationException.class)
+    public void testGetNfcDtaInterfaceWithNullContext() throws RemoteException {
+        NfcAdapter nfcAdapter = createNfcInstance();
+        try {
+            FieldSetter.setField(nfcAdapter, nfcAdapter.getClass().getDeclaredField("mContext"),
+                    null);
+        } catch (NoSuchFieldException nsfe) {
+            throw new RuntimeException(nsfe);
+        }
+        nfcAdapter.getNfcDtaInterface();
+    }
+
+    @Test
+    public void testGetNfcDtaInterface() throws RemoteException {
+        NfcAdapter adapter = createNfcInstance();
+        try {
+            FieldSetter.setField(adapter, adapter.getClass().getDeclaredField("sService"),
+                    mINfcAdapterServices);
+            FieldSetter.setField(adapter, adapter.getClass().getDeclaredField("mContext"),
+                    mMockContext);
+        } catch (NoSuchFieldException nsfe) {
+            throw new RuntimeException(nsfe);
+        }
+        when(mMockContext.getPackageName()).thenReturn("android.nfc");
+
+        adapter.getNfcDtaInterface();
+        verify(mINfcAdapterServices).getNfcDtaInterface("android.nfc");
+    }
+
+    @Test
+    public void testGetNfcFCardEmulationService() throws RemoteException {
+        NfcAdapter nfcAdapter = createNfcInstance();
+        try {
+            FieldSetter.setField(nfcAdapter, nfcAdapter.getClass().getDeclaredField("sService"),
+                    mINfcAdapterServices);
+        } catch (NoSuchFieldException nsfe) {
+            throw new RuntimeException(nsfe);
+        }
+        when(mINfcAdapterServices.getState()).thenReturn(NfcAdapter.STATE_ON);
+
+        nfcAdapter.getNfcFCardEmulationService();
+        verify(mINfcAdapterServices).getState();
+    }
 }
