@@ -52,6 +52,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8eb42a5_c2ad1cce",
+        "filename": "tests/cts/tests/src/android/nfc/cts/CardEmulationTest.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 950,
+      "author": {
+        "id": 1978537
+      },
+      "writtenOn": "2025-01-31T18:15:54Z",
+      "side": 1,
+      "message": "No, I have resolved this so it works on Cuttlefish",
+      "parentUuid": "f47eea15_dfa65e87",
+      "range": {
+        "startLine": 950,
+        "startChar": 4,
+        "endLine": 950,
+        "endChar": 7
+      },
+      "revId": "95c30876ed4a93aded744b9c82ba8f2ec04e6868",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cacdc7d8_1b13372e",
@@ -65,6 +89,30 @@
       "writtenOn": "2025-01-31T17:23:31Z",
       "side": 1,
       "message": "Please fix this WARNING reported by Check Contents: Lines longer than 100 characters should be wrapped to improve readability; see https://source.android.com/setup/contribute/code-style#limit-line-length for more details. See go/ayeaye-long-lines for ayeaye-specific info.\n\nAnalyzer Description: Validates that changes do not have prohibited expressions in them.\nOwner: ayeaye-team@google.com\n\nLines longer than 100 characters should be wrapped to improve readability; see https://source.android.com/setup/contribute/code-style#limit-line-length for more details. See go/ayeaye-long-lines for ayeaye-specific info.",
+      "range": {
+        "startLine": 999,
+        "startChar": 0,
+        "endLine": 999,
+        "endChar": 107
+      },
+      "revId": "95c30876ed4a93aded744b9c82ba8f2ec04e6868",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e27e2a1_6948d51f",
+        "filename": "tests/cts/tests/src/android/nfc/cts/CardEmulationTest.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 999,
+      "author": {
+        "id": 1978537
+      },
+      "writtenOn": "2025-01-31T18:15:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cacdc7d8_1b13372e",
       "range": {
         "startLine": 999,
         "startChar": 0,
@@ -98,6 +146,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c337dae8_e99754a8",
+        "filename": "tests/cts/tests/src/android/nfc/cts/CardEmulationTest.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1007,
+      "author": {
+        "id": 1978537
+      },
+      "writtenOn": "2025-01-31T18:15:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0add8767_bb333043",
+      "range": {
+        "startLine": 1007,
+        "startChar": 0,
+        "endLine": 1007,
+        "endChar": 105
+      },
+      "revId": "95c30876ed4a93aded744b9c82ba8f2ec04e6868",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24861e5c_1d7ab2ae",
@@ -111,6 +183,30 @@
       "writtenOn": "2025-01-31T17:23:31Z",
       "side": 1,
       "message": "Please fix this WARNING reported by Check Contents: Lines longer than 100 characters should be wrapped to improve readability; see https://source.android.com/setup/contribute/code-style#limit-line-length for more details. See go/ayeaye-long-lines for ayeaye-specific info.\n\nAnalyzer Description: Validates that changes do not have prohibited expressions in them.\nOwner: ayeaye-team@google.com\n\nLines longer than 100 characters should be wrapped to improve readability; see https://source.android.com/setup/contribute/code-style#limit-line-length for more details. See go/ayeaye-long-lines for ayeaye-specific info.",
+      "range": {
+        "startLine": 1015,
+        "startChar": 0,
+        "endLine": 1015,
+        "endChar": 110
+      },
+      "revId": "95c30876ed4a93aded744b9c82ba8f2ec04e6868",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d160e6f6_6ceb0ddc",
+        "filename": "tests/cts/tests/src/android/nfc/cts/CardEmulationTest.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 1978537
+      },
+      "writtenOn": "2025-01-31T18:15:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24861e5c_1d7ab2ae",
       "range": {
         "startLine": 1015,
         "startChar": 0,
