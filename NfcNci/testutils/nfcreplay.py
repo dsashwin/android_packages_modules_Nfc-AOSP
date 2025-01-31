@@ -47,7 +47,7 @@ _ERROR_STR = "     ERROR: {}"
 _COLUMN_WIDTH = 80
 
 # Directory for generated test cases and files for the emulator app.
-_EMULATOR_APP_PARSED_DIR = "src/com/android/nfc/emulatorapp/parsed_files/"
+_EMULATOR_APP_PARSED_DIR = "src/com/android/nfc/apduapp/parsed_files/"
 
 
 def send_nfc_a_data(reader: PN532) -> str | None:

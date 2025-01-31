@@ -77,7 +77,7 @@ file, rather than its path. It is assumed that this file is located within
 emulatorapp/parsed_files, where it was originally created.
 
 ```
-adb shell am start -n com.android.nfc.emulatorapp/.MainActivity --es "snoop_file" "$PARSED_SNOOP_FILE"
+adb shell am start -n com.android.nfc.apduapp/.MainActivity --es "snoop_file" "$PARSED_SNOOP_FILE"
 ```
 
 When you are ready to start the transaction, press the "Start Host APDU Service"

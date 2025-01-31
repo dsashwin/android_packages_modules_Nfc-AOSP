@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.android.nfc.emulatorapp
+package com.android.nfc.apduapp
 
 import android.content.ComponentName
 import android.content.pm.PackageManager
@@ -45,10 +45,10 @@ class MainActivity : AppCompatActivity() {
     viewModel.uiState.observe(this, observer)
     EmulatorHostApduService.viewModel = viewModel
 
-    findViewById<MaterialButton>(R.id.service_button).setOnClickListener {
-      startHostApduService()
-      findViewById<MaterialButton>(R.id.service_button).isEnabled = false
-    }
+    //findViewById<MaterialButton>(R.id.service_button).setOnClickListener {
+    //  startHostApduService()
+    //  findViewById<MaterialButton>(R.id.service_button).isEnabled = false
+    //}
 
     val snoopFile = intent.getStringExtra(SNOOP_FILE_FLAG)
     if (snoopFile != null) {
@@ -56,6 +56,8 @@ class MainActivity : AppCompatActivity() {
       updateService(apdus)
       viewModel.setSnoopFile(snoopFile)
     }
+
+    startHostApduService()
   }
 
   private fun startHostApduService() {

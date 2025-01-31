@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.android.nfc.emulatorapp
+package com.android.nfc.apduapp
 
 import android.nfc.cardemulation.HostApduService
 import android.nfc.cardemulation.PollingFrame
