@@ -989,6 +989,50 @@ public final class NfcAdapter {
     }
 
     /**
+     * Listener to be called when the service is reconnected.
+     * @hide
+     */
+    @FunctionalInterface
+    public interface NfcServiceConnectionListener {
+        /*
+         * Callback for when service is reconnected.
+         */
+        void onNfcServiceConnection();
+    }
+
+    /**
+     * Listeners for NfcService being reconnected.
+     * @hide
+     */
+    public static List<NfcServiceConnectionListener> sConnectionListeners = null;
+
+    /**
+     * Register a listern for service reconnections.
+     * @hide
+     */
+    public static void registerServiceConnectionListener(NfcServiceConnectionListener listener) {
+        if (sConnectionListeners == null) {
+            sConnectionListeners = new ArrayList<>();
+        }
+        synchronized (sConnectionListeners) {
+            sConnectionListeners.add(listener);
+        }
+    }
+
+    /**
+     * Unegister a listern for service reconnections.
+     * @hide
+     */
+    public static void unregisterServiceConnectionListener(NfcServiceConnectionListener listener) {
+        if (sConnectionListeners == null) {
+            return;
+        }
+        synchronized (sConnectionListeners) {
+            sConnectionListeners.remove(listener);
+        }
+    }
+
+    /**
      * NFC service dead - attempt best effort recovery
      * @hide
      */
@@ -1032,6 +1076,14 @@ public final class NfcAdapter {
                 sNfcFCardEmulationService = null;
                 Log.e(TAG,
                         "could not retrieve NFC-F card emulation service during service recovery");
+            }
+        }
+        if (sService != null
+                && (!sHasNfcFeature || sTagService != null)
+                && (!sHasCeFeature || sCardEmulationService != null)
+                && sConnectionListeners != null) {
+            for (NfcServiceConnectionListener listener : sConnectionListeners) {
+                listener.onNfcServiceConnection();
             }
         }
     }

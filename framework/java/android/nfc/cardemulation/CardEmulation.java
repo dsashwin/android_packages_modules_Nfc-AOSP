@@ -72,7 +72,7 @@ import java.util.regex.Pattern;
  * {@link PackageManager#FEATURE_NFC_HOST_CARD_EMULATION} to be present
  * on the device.
  */
-public final class CardEmulation {
+public final class CardEmulation implements NfcAdapter.NfcServiceConnectionListener {
     private static final Pattern AID_PATTERN = Pattern.compile("[0-9A-Fa-f]{10,32}\\*?\\#?");
     private static final Pattern PLPF_PATTERN = Pattern.compile("[0-9A-Fa-f,\\?,\\*\\.]*");
 
@@ -1470,7 +1470,24 @@ public final class CardEmulation {
         }
         synchronized (mNfcEventCallbacks) {
             mNfcEventCallbacks.put(listener, executor);
-            callService(() -> sService.registerNfcEventCallback(mINfcEventCallback));
+            if (mNfcEventCallbacks.size() == 1) {
+                callService(() -> sService.registerNfcEventCallback(mINfcEventCallback));
+                NfcAdapter.registerServiceConnectionListener(this);
+            }
+        }
+    }
+
+
+    /**
+     * @hide
+     */
+    @Override
+    public void onNfcServiceConnection() {
+        synchronized (mNfcEventCallbacks) {
+            sService = NfcAdapter.getCardEmulationService();
+            if (mNfcEventCallbacks.size() > 0) {
+                callService(() -> sService.registerNfcEventCallback(mINfcEventCallback));
+            }
         }
     }
 
@@ -1489,6 +1506,7 @@ public final class CardEmulation {
             mNfcEventCallbacks.remove(listener);
             if (mNfcEventCallbacks.size() == 0) {
                 callService(() -> sService.unregisterNfcEventCallback(mINfcEventCallback));
+                NfcAdapter.unregisterServiceConnectionListener(this);
             }
         }
     }
