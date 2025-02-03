@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "47d6af52_5c5cb7aa",
+        "filename": "NfcNci/nci/jni/NativeNfcManager.cpp",
+        "patchSetId": 19
+      },
+      "lineNbr": 3023,
+      "author": {
+        "id": 1151328
+      },
+      "writtenOn": "2025-02-03T15:59:48Z",
+      "side": 1,
+      "message": "The command needs to be send in RFST_IDLE. Therefore, a call to startRfDiscovery (false) before and startRfDiscovery(true) .after",
+      "revId": "286eeedda2c775b3b70e9b45093db57c5525ace5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0013b999_d2c4121a",
         "filename": "NfcNci/nci/jni/NativeNfcManager.cpp",
         "patchSetId": 19
