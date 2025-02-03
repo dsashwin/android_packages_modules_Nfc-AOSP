@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eda2d9c7_0a0348af",
+        "filename": "framework/java/android/nfc/cardemulation/HostApduService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-02-03T17:38:32Z",
+      "side": 0,
+      "message": "Can you instead add a `getMsgHandler()` in this class to obtain the `MsgHandler` from the test and you can then post() messages to the handler to verify different message handling scenarios from the test.",
+      "range": {
+        "startLine": 282,
+        "startChar": 0,
+        "endLine": 283,
+        "endChar": 65
+      },
+      "revId": "8299393d8f9b4e4422e909b6956ebdb126b4fef3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
