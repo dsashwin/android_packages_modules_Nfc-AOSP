@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fde3918_0687e920",
+        "filename": "framework/java/android/nfc/NfcAdapter.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-02-03T17:35:18Z",
+      "side": 1,
+      "message": "Initialize this array statically, seems to have no benefit in doing this lazily and unnecessarily complicates the logic below. Just check `sConnectionListeners.empty()` instead below",
+      "range": {
+        "startLine": 1015,
+        "startChar": 11,
+        "endLine": 1015,
+        "endChar": 53
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7248b1f3_c5bd639f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "framework/java/android/nfc/NfcAdapter.java",
+              "range": {
+                "startLine": 594,
+                "startChar": 0,
+                "endLine": 594,
+                "endChar": 0
+              },
+              "replacement": "    /** Listeners for NfcService being reconnected. */\n    static List\u003cNfcServiceConnectionListener\u003e sConnectionListeners \u003d new ArrayList\u003c\u003e();\n\n"
+            },
+            {
+              "path": "framework/java/android/nfc/NfcAdapter.java",
+              "range": {
+                "startLine": 1002,
+                "startChar": 0,
+                "endLine": 1008,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "framework/java/android/nfc/NfcAdapter.java",
+              "range": {
+                "startLine": 1014,
+                "startChar": 0,
+                "endLine": 1017,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "framework/java/android/nfc/NfcAdapter.java",
+              "range": {
+                "startLine": 1027,
+                "startChar": 0,
+                "endLine": 1030,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "framework/java/android/nfc/NfcAdapter.java",
+              "range": {
+                "startLine": 1083,
+                "startChar": 0,
+                "endLine": 1085,
+                "endChar": 0
+              },
+              "replacement": "                \u0026\u0026 (!sHasCeFeature || sCardEmulationService !\u003d null)) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "717476b8f3dfe0f7067de9758a5001b6b500371c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c4f1cb5_7cf5a9e2",
+        "filename": "framework/java/android/nfc/NfcAdapter.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1084,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-02-03T17:35:18Z",
+      "side": 1,
+      "message": "this assumes `sConnectionListeners` is null when all listeners are unregistered, but you are not doing that inside `unregisterServiceConnectionListener`.",
+      "range": {
+        "startLine": 1084,
+        "startChar": 19,
+        "endLine": 1084,
+        "endChar": 47
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c04a972a_53987d86",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "framework/java/android/nfc/NfcAdapter.java",
+              "range": {
+                "startLine": 1027,
+                "startChar": 0,
+                "endLine": 1030,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "framework/java/android/nfc/NfcAdapter.java",
+              "range": {
+                "startLine": 1031,
+                "startChar": 0,
+                "endLine": 1032,
+                "endChar": 0
+              },
+              "replacement": "            if (sConnectionListeners !\u003d null) {\n                sConnectionListeners.remove(listener);\n            }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "717476b8f3dfe0f7067de9758a5001b6b500371c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
