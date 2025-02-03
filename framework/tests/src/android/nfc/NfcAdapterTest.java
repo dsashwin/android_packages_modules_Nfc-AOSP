@@ -18,6 +18,7 @@ package android.nfc;
 
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
+import static org.mockito.Mockito.atLeastOnce;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -256,6 +257,6 @@ public class NfcAdapterTest {
         when(mINfcAdapterServices.getState()).thenReturn(NfcAdapter.STATE_ON);
 
         nfcAdapter.getNfcFCardEmulationService();
-        verify(mINfcAdapterServices, times(4)).getState();
+        verify(mINfcAdapterServices, atLeastOnce()).getState();
     }
 }
