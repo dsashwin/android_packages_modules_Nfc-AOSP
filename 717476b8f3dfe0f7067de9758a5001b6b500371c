@@ -82,6 +82,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0029586_50250d7a",
+        "filename": "framework/java/android/nfc/NfcAdapter.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 1978537
+      },
+      "writtenOn": "2025-02-03T18:39:22Z",
+      "side": 1,
+      "message": "changed this to use `linkToDeath()` based on feedback from @jwillcox@google.com. PTAL",
+      "parentUuid": "2fde3918_0687e920",
+      "range": {
+        "startLine": 1015,
+        "startChar": 11,
+        "endLine": 1015,
+        "endChar": 53
+      },
+      "revId": "717476b8f3dfe0f7067de9758a5001b6b500371c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c4f1cb5_7cf5a9e2",
@@ -129,6 +153,30 @@
           ]
         }
       ],
+      "revId": "717476b8f3dfe0f7067de9758a5001b6b500371c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47e338e4_25efe762",
+        "filename": "framework/java/android/nfc/NfcAdapter.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1084,
+      "author": {
+        "id": 1978537
+      },
+      "writtenOn": "2025-02-03T18:39:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c4f1cb5_7cf5a9e2",
+      "range": {
+        "startLine": 1084,
+        "startChar": 19,
+        "endLine": 1084,
+        "endChar": 47
+      },
       "revId": "717476b8f3dfe0f7067de9758a5001b6b500371c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
