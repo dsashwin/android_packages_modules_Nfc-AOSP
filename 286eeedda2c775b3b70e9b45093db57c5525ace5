@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "492a84c2_61095cb3",
+        "filename": "NfcNci/nci/jni/NativeNfcManager.cpp",
+        "patchSetId": 19
+      },
+      "lineNbr": 3023,
+      "author": {
+        "id": 1949311
+      },
+      "writtenOn": "2025-02-03T20:57:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47d6af52_5c5cb7aa",
+      "revId": "286eeedda2c775b3b70e9b45093db57c5525ace5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0013b999_d2c4121a",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-01-23T16:58:25Z",
       "side": 1,
       "message": "I think breaking this block out into a helper function would be nice. It\u0027s exactly the same code as the other place where we use `NFA_SendVsCommand`.",
+      "revId": "286eeedda2c775b3b70e9b45093db57c5525ace5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f077beb_23be44d8",
+        "filename": "NfcNci/nci/jni/NativeNfcManager.cpp",
+        "patchSetId": 19
+      },
+      "lineNbr": 3025,
+      "author": {
+        "id": 1949311
+      },
+      "writtenOn": "2025-02-03T20:57:14Z",
+      "side": 1,
+      "message": "Added a TODO but want to get this CL submitted sooner",
+      "parentUuid": "0013b999_d2c4121a",
       "revId": "286eeedda2c775b3b70e9b45093db57c5525ace5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -99,6 +135,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0fbc8040_7cbc04aa",
+        "filename": "NfcNci/src/com/android/nfc/ExitFrame.java",
+        "patchSetId": 19
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1949311
+      },
+      "writtenOn": "2025-02-03T20:57:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83d7f9ab_414f50d9",
+      "revId": "286eeedda2c775b3b70e9b45093db57c5525ace5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ac92c35a_5f3db087",
         "filename": "NfcNci/src/com/android/nfc/ExitFrame.java",
         "patchSetId": 19
@@ -128,6 +182,24 @@
       "side": 1,
       "message": "I think it\u0027s worth making ExitFrame robust and support patterns so we don\u0027t have to come back to this in the next release, so unresolving and will update",
       "parentUuid": "ac92c35a_5f3db087",
+      "revId": "286eeedda2c775b3b70e9b45093db57c5525ace5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "884995e1_795881d2",
+        "filename": "NfcNci/src/com/android/nfc/ExitFrame.java",
+        "patchSetId": 19
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1949311
+      },
+      "writtenOn": "2025-02-03T20:57:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e2c36ad_c569743b",
       "revId": "286eeedda2c775b3b70e9b45093db57c5525ace5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
