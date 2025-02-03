@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "eff051b2_43b59274",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1891081
+      },
+      "writtenOn": "2025-02-03T20:11:30Z",
+      "side": 1,
+      "message": "Oh, should it be \"resetting\"?",
+      "parentUuid": "cebfa280_a1b9e8c6",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 50
+      },
+      "revId": "1c27f56b709661bde449dde7b726e1eaf89ade5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c0bb6a7c_3f5646fd",
