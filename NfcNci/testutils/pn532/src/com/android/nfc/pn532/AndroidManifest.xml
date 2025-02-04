@@ -17,6 +17,6 @@
 <!-- Stub AndroidManifest.xml to build resources -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.android.nfc.pn532">
-    <uses-sdk android:targetSdkVersion="35" android:minSdkVersion="35"/>
+    <uses-sdk android:targetSdkVersion="36" android:minSdkVersion="36"/>
     <application />
 </manifest>
