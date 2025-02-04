@@ -45,17 +45,14 @@ class MainActivity : AppCompatActivity() {
     viewModel.uiState.observe(this, observer)
     EmulatorHostApduService.viewModel = viewModel
 
-    findViewById<MaterialButton>(R.id.service_button).setOnClickListener {
-      startHostApduService()
-      findViewById<MaterialButton>(R.id.service_button).isEnabled = false
-    }
-
     val snoopFile = intent.getStringExtra(SNOOP_FILE_FLAG)
     if (snoopFile != null) {
       val apdus = openAndParseFile(PARSED_FILES_DIR + snoopFile)
       updateService(apdus)
       viewModel.setSnoopFile(snoopFile)
     }
+
+    startHostApduService()
   }
 
   private fun startHostApduService() {
@@ -111,7 +108,7 @@ class MainActivity : AppCompatActivity() {
 
   companion object {
     private const val TAG = "EmulatorHostApduServiceLog"
-    private const val SNOOP_FILE_FLAG = "snoop_file"
+    const val SNOOP_FILE_FLAG = "snoop_file"
     private const val PARSED_FILES_DIR = "src/com/android/nfc/emulatorapp/parsed_files/"
   }
 }
