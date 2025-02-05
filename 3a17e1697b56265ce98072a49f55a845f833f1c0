@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "731eb37a_f15818d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3601933
+      },
+      "writtenOn": "2025-02-05T10:18:05Z",
+      "side": 1,
+      "message": "Dear,\n\nPlease help review this modification,\n\nBy the way, can you help to merge these two changes? 🌻 Many thanks. 🙏\n\n\nhttps://android-review.googlesource.com/q/topic:%22Minor+code+improvements%22",
+      "revId": "3a17e1697b56265ce98072a49f55a845f833f1c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
