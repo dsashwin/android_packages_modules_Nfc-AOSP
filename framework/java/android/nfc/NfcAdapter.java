@@ -925,7 +925,7 @@ public final class NfcAdapter {
         mLock = new Object();
         mControllerAlwaysOnListener = new NfcControllerAlwaysOnListener(getService());
         mNfcWlcStateListener = new NfcWlcStateListener(getService());
-        mNfcVendorNciCallbackListener = new NfcVendorNciCallbackListener(getService());
+        mNfcVendorNciCallbackListener = new NfcVendorNciCallbackListener(this);
         mNfcOemExtension = new NfcOemExtension(mContext, this);
     }
 

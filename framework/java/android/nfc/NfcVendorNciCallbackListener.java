@@ -19,7 +19,6 @@ import android.annotation.NonNull;
 import android.nfc.NfcAdapter.NfcVendorNciCallback;
 import android.os.Binder;
 import android.os.RemoteException;
-import android.util.Log;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -30,11 +29,11 @@ import java.util.concurrent.Executor;
  */
 public final class NfcVendorNciCallbackListener extends INfcVendorNciCallback.Stub {
     private static final String TAG = "Nfc.NfcVendorNciCallbacks";
-    private final INfcAdapter mAdapter;
+    private final NfcAdapter mAdapter;
     private boolean mIsRegistered = false;
     private final Map<NfcVendorNciCallback, Executor> mCallbackMap = new HashMap<>();
 
-    public NfcVendorNciCallbackListener(@NonNull INfcAdapter adapter) {
+    public NfcVendorNciCallbackListener(@NonNull NfcAdapter adapter) {
         mAdapter = adapter;
     }
 
@@ -45,14 +44,8 @@ public final class NfcVendorNciCallbackListener extends INfcVendorNciCallback.St
             }
             mCallbackMap.put(callback, executor);
             if (!mIsRegistered) {
-                try {
-                    mAdapter.registerVendorExtensionCallback(this);
-                    mIsRegistered = true;
-                } catch (RemoteException e) {
-                    Log.w(TAG, "Failed to register adapter state callback");
-                    mCallbackMap.remove(callback);
-                    throw e.rethrowFromSystemServer();
-                }
+                NfcAdapter.callService(() -> mAdapter.getService()
+                        .registerVendorExtensionCallback(NfcVendorNciCallbackListener.this));
             }
         }
     }
@@ -63,14 +56,8 @@ public final class NfcVendorNciCallbackListener extends INfcVendorNciCallback.St
                 return;
             }
             if (mCallbackMap.size() == 1) {
-                try {
-                    mAdapter.unregisterVendorExtensionCallback(this);
-                    mIsRegistered = false;
-                    mCallbackMap.remove(callback);
-                } catch (RemoteException e) {
-                    Log.w(TAG, "Failed to unregister AdapterStateCallback with service");
-                    throw e.rethrowFromSystemServer();
-                }
+                NfcAdapter.callService(() -> mAdapter.getService()
+                        .unregisterVendorExtensionCallback(NfcVendorNciCallbackListener.this));
             } else {
                 mCallbackMap.remove(callback);
             }
