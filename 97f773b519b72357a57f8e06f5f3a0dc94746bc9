@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4246d6e1_0b2cc9f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-02-05T20:27:04Z",
+      "side": 1,
+      "message": "a",
+      "revId": "97f773b519b72357a57f8e06f5f3a0dc94746bc9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0ee5ffa_b839cbd5",
+        "filename": "framework/java/android/nfc/NfcVendorNciCallbackListener.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-02-05T20:27:04Z",
+      "side": 1,
+      "message": "This also needs to handle the binder death and re-register the callback, file a bug to add this as well.",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 93
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5323ef86_ca1fc3c0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "framework/java/android/nfc/NfcVendorNciCallbackListener.java",
+              "range": {
+                "startLine": 47,
+                "startChar": 0,
+                "endLine": 47,
+                "endChar": 0
+              },
+              "replacement": "                // TODO(b/324143519): Handle binder death and re-register.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "97f773b519b72357a57f8e06f5f3a0dc94746bc9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
