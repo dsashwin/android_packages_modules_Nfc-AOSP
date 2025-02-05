@@ -22,6 +22,30 @@
       },
       "revId": "f960d5e6cbc33cce5ae9857afcff49e39b7a3fad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d292edc_cbb62302",
+        "filename": "tests/cts/tests/src/android/nfc/cts/CardEmulationTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1968105
+      },
+      "writtenOn": "2025-02-05T16:33:08Z",
+      "side": 1,
+      "message": "I think this method is still necessary, since some of the tests modify the INfcCardEmulation object in ways that affect the behavior of successive tests (i.e. by adding/removing AID groups or setting/unsetting the preferred service).",
+      "parentUuid": "b7131104_5fc2bd6f",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 39
+      },
+      "revId": "f960d5e6cbc33cce5ae9857afcff49e39b7a3fad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
