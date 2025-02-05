@@ -57,6 +57,30 @@
       ],
       "revId": "97f773b519b72357a57f8e06f5f3a0dc94746bc9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d7ad93b_ed95cfd7",
+        "filename": "framework/java/android/nfc/NfcVendorNciCallbackListener.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1978537
+      },
+      "writtenOn": "2025-02-05T22:28:43Z",
+      "side": 1,
+      "message": "filed b/394658575",
+      "parentUuid": "d0ee5ffa_b839cbd5",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 93
+      },
+      "revId": "97f773b519b72357a57f8e06f5f3a0dc94746bc9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
