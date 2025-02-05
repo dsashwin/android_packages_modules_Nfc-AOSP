@@ -46,6 +46,30 @@
       },
       "revId": "f960d5e6cbc33cce5ae9857afcff49e39b7a3fad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29b2f238_dabac8d8",
+        "filename": "tests/cts/tests/src/android/nfc/cts/CardEmulationTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1949311
+      },
+      "writtenOn": "2025-02-05T18:15:52Z",
+      "side": 1,
+      "message": "Since we never actually set `sService` to anything now that `setMockService()` is removed, my initial thought was that mOldService and sService would always be the same so we don\u0027t need to reset it. Do you have an example of the above happening?\n\nMaybe we can have setUp() and tearDown() reset things like preferred services",
+      "parentUuid": "6d292edc_cbb62302",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 39
+      },
+      "revId": "f960d5e6cbc33cce5ae9857afcff49e39b7a3fad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
