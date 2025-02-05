@@ -19,8 +19,6 @@ import android.annotation.NonNull;
 import android.nfc.NfcAdapter.NfcVendorNciCallback;
 import android.os.Binder;
 import android.os.RemoteException;
-import android.util.Log;
-
 import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.Executor;
@@ -29,33 +27,25 @@ import java.util.concurrent.Executor;
  * @hide
  */
 public final class NfcVendorNciCallbackListener extends INfcVendorNciCallback.Stub {
-    private static final String TAG = "Nfc.NfcVendorNciCallbacks";
-    private final INfcAdapter mAdapter;
-    private boolean mIsRegistered = false;
-    private final Map<NfcVendorNciCallback, Executor> mCallbackMap = new HashMap<>();
+  private static final String TAG = "Nfc.NfcVendorNciCallbacks";
+  private boolean mIsRegistered = false;
+  private final Map<NfcVendorNciCallback, Executor> mCallbackMap = new HashMap<>();
 
-    public NfcVendorNciCallbackListener(@NonNull INfcAdapter adapter) {
-        mAdapter = adapter;
-    }
+  public NfcVendorNciCallbackListener() {}
 
-    public void register(@NonNull Executor executor, @NonNull NfcVendorNciCallback callback) {
-        synchronized (this) {
-            if (mCallbackMap.containsKey(callback)) {
-                return;
-            }
-            mCallbackMap.put(callback, executor);
-            if (!mIsRegistered) {
-                try {
-                    mAdapter.registerVendorExtensionCallback(this);
-                    mIsRegistered = true;
-                } catch (RemoteException e) {
-                    Log.w(TAG, "Failed to register adapter state callback");
-                    mCallbackMap.remove(callback);
-                    throw e.rethrowFromSystemServer();
-                }
-            }
-        }
+  public void register(@NonNull Executor executor, @NonNull NfcVendorNciCallback callback) {
+    synchronized (this) {
+      if (mCallbackMap.containsKey(callback)) {
+        return;
+      }
+      mCallbackMap.put(callback, executor);
+      if (!mIsRegistered) {
+        NfcAdapter.callService(()
+                                   -> NfcAdapter.getService().registerVendorExtensionCallback(
+                                       NfcVendorNciCallbackListener.this));
+      }
     }
+  }
 
     public void unregister(@NonNull NfcVendorNciCallback callback) {
         synchronized (this) {
@@ -63,14 +53,10 @@ public final class NfcVendorNciCallbackListener extends INfcVendorNciCallback.St
                 return;
             }
             if (mCallbackMap.size() == 1) {
-                try {
-                    mAdapter.unregisterVendorExtensionCallback(this);
-                    mIsRegistered = false;
-                    mCallbackMap.remove(callback);
-                } catch (RemoteException e) {
-                    Log.w(TAG, "Failed to unregister AdapterStateCallback with service");
-                    throw e.rethrowFromSystemServer();
-                }
+              NfcAdapter.callService(
+                  ()
+                      -> NfcAdapter.getService().unregisterVendorExtensionCallback(
+                          NfcVendorNciCallbackListener.this));
             } else {
                 mCallbackMap.remove(callback);
             }

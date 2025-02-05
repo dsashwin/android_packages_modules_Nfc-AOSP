@@ -20,16 +20,19 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
 import android.os.RemoteException;
-
+import com.android.dx.mockito.inline.extended.ExtendedMockito;
+import java.util.concurrent.Executor;
+import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
-
-import java.util.concurrent.Executor;
+import org.mockito.MockitoSession;
+import org.mockito.quality.Strictness;
 
 public class NfcVendorNciCallbackListenerTest {
     @Mock
@@ -40,10 +43,23 @@ public class NfcVendorNciCallbackListenerTest {
     private Executor mExecutor;
     private NfcVendorNciCallbackListener mListener;
 
+    private MockitoSession mStaticMockSession;
+
     @Before
     public void setUp() {
-        MockitoAnnotations.initMocks(this);
-        mListener = new NfcVendorNciCallbackListener(mINfcAdapter);
+      mStaticMockSession = ExtendedMockito.mockitoSession()
+                               .mockStatic(NfcAdapter.class)
+                               .strictness(Strictness.LENIENT)
+                               .initMocks(this)
+                               .startMocking();
+      MockitoAnnotations.initMocks(this);
+      when(NfcAdapter.getService()).thenReturn(mINfcAdapter);
+      mListener = new NfcVendorNciCallbackListener();
+    }
+
+    @After
+    public void tearDown() {
+      mStaticMockSession.finishMocking();
     }
 
     @Test
