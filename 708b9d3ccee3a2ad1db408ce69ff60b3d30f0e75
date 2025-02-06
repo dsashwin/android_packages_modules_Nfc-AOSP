@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bed7d132_bcf9dbf4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-02-06T18:35:42Z",
+      "side": 1,
+      "message": "Can you help verify if this change breaks any of our existing BT handover tests?",
+      "revId": "708b9d3ccee3a2ad1db408ce69ff60b3d30f0e75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
