@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "43467141_6e202e86",
+        "filename": "NfcNci/src/com/android/nfc/ExitFrame.java",
+        "patchSetId": 22
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1949311
+      },
+      "writtenOn": "2025-02-06T18:29:20Z",
+      "side": 1,
+      "message": "@rpius@google.com any thoughts here? I think it would take a pretty big refactor of HostEmulationManager to keep observe mode disabled while a * autotransact frame is active. I think a better long term plan would be to disallow \"match all\" frames recommend the service set its default observe mode state to false.",
+      "parentUuid": "2a81da54_e1454a22",
+      "revId": "f136eb00b2577bf6eee9389f1f8096af1092115a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "baabe89e_6838aeb0",
         "filename": "NfcNci/src/com/android/nfc/ExitFrame.java",
         "patchSetId": 22
@@ -31,6 +49,30 @@
       "writtenOn": "2025-02-06T08:18:53Z",
       "side": 1,
       "message": "Does it mean that Exit Frame is only planned in Type A ?",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 24
+      },
+      "revId": "f136eb00b2577bf6eee9389f1f8096af1092115a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f35a72c_64db51d8",
+        "filename": "NfcNci/src/com/android/nfc/ExitFrame.java",
+        "patchSetId": 22
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1949311
+      },
+      "writtenOn": "2025-02-06T18:29:20Z",
+      "side": 1,
+      "message": "For now yes. If we have a use case for B we can add another frame or potentially a future API for apps to specify which NFC technology they want to autotransact.",
+      "parentUuid": "baabe89e_6838aeb0",
       "range": {
         "startLine": 84,
         "startChar": 0,
@@ -54,6 +96,24 @@
       "writtenOn": "2025-02-06T08:18:53Z",
       "side": 1,
       "message": "Same as above. It would be good to be able to use a differernt Power state depending on the Exit Frame.",
+      "revId": "f136eb00b2577bf6eee9389f1f8096af1092115a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67941c6f_435b89f1",
+        "filename": "NfcNci/src/com/android/nfc/ExitFrame.java",
+        "patchSetId": 22
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1949311
+      },
+      "writtenOn": "2025-02-06T18:29:20Z",
+      "side": 1,
+      "message": "Same above, we don\u0027t see a use case right now but can adjust if one exists.",
+      "parentUuid": "dc17a9a1_380facc0",
       "revId": "f136eb00b2577bf6eee9389f1f8096af1092115a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
