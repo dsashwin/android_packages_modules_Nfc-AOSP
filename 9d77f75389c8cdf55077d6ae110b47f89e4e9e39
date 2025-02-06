@@ -22,6 +22,30 @@
       },
       "revId": "9d77f75389c8cdf55077d6ae110b47f89e4e9e39",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4354cc55_4445ddb0",
+        "filename": "tests/cts/tests/src/android/nfc/cts/NfcAdapterTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1968105
+      },
+      "writtenOn": "2025-02-06T17:10:32Z",
+      "side": 1,
+      "message": "The original version had testEnableReaderMode() and testDisableReaderMode(), but they\u0027re combined into one test here.",
+      "parentUuid": "7a506fa9_2af1f102",
+      "range": {
+        "startLine": 150,
+        "startChar": 16,
+        "endLine": 150,
+        "endChar": 46
+      },
+      "revId": "9d77f75389c8cdf55077d6ae110b47f89e4e9e39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
