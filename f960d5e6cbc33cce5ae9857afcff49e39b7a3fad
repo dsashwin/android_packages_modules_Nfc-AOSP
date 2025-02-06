@@ -70,6 +70,30 @@
       },
       "revId": "f960d5e6cbc33cce5ae9857afcff49e39b7a3fad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfcddfb7_a0f5373c",
+        "filename": "tests/cts/tests/src/android/nfc/cts/CardEmulationTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1968105
+      },
+      "writtenOn": "2025-02-06T16:24:02Z",
+      "side": 1,
+      "message": "I just modified the tests across all three classes to reset the services to their original states after the test is complete.",
+      "parentUuid": "29b2f238_dabac8d8",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 39
+      },
+      "revId": "f960d5e6cbc33cce5ae9857afcff49e39b7a3fad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
