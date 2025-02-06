@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a951d0f1_ce967e1b",
+        "filename": "NfcNci/src/com/android/nfc/ExitFrame.java",
+        "patchSetId": 22
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-02-06T19:44:08Z",
+      "side": 1,
+      "message": "\u003e As an option, you can also enforce a minimum non-wildcard frame length for Exit Frames.\n\nYeah, that makes more sense. WE should fail registrations within only *. that should not be allowed. We dont allow that even in AID prefix matching, so it is consistent.",
+      "parentUuid": "bcee307d_49cfe97a",
+      "revId": "f136eb00b2577bf6eee9389f1f8096af1092115a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "baabe89e_6838aeb0",
         "filename": "NfcNci/src/com/android/nfc/ExitFrame.java",
         "patchSetId": 22
