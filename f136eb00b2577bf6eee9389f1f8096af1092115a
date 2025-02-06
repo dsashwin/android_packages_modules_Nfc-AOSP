@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bcee307d_49cfe97a",
+        "filename": "NfcNci/src/com/android/nfc/ExitFrame.java",
+        "patchSetId": 22
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 3671816
+      },
+      "writtenOn": "2025-02-06T19:39:36Z",
+      "side": 1,
+      "message": "As an option, you can also enforce a minimum non-wildcard frame length for Exit Frames.\n\nSomething like 2 may be restricting enough, and it would still allow some proprietary card-tech-specific polling frames to be used (B\u0027, ST25TB, etc).\n\nThe limit can also be added to `registerPollingLoopPatternFilterForService` in order to prevent non-primary-wallet apps from abusing that API by registering full wildcard matches.",
+      "parentUuid": "43467141_6e202e86",
+      "revId": "f136eb00b2577bf6eee9389f1f8096af1092115a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "baabe89e_6838aeb0",
         "filename": "NfcNci/src/com/android/nfc/ExitFrame.java",
         "patchSetId": 22
