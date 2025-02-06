@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd22b2bb_926e4584",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3601933
+      },
+      "writtenOn": "2025-02-06T01:00:48Z",
+      "side": 1,
+      "message": "Dear Roshan and George,\n\nCan you help to submit this modification? So that I can merge it into Xiaomi\u0027s main line to keep Xiaomi\u0027s code linearly synchronized with Google\u0027s. Thank you.",
+      "revId": "988eee87829f235903e4b4a978965822a286e473",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
