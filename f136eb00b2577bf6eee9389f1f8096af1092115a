@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e1a80f60_f0530a05",
+        "filename": "NfcNci/src/com/android/nfc/ExitFrame.java",
+        "patchSetId": 22
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1949311
+      },
+      "writtenOn": "2025-02-06T19:53:37Z",
+      "side": 1,
+      "message": "\u003e The limit can also be added to registerPollingLoopPatternFilterForService in order to prevent non-primary-wallet apps from abusing that API by registering full wildcard matches.\n\nI think this makes more sense than adding it here",
+      "parentUuid": "a951d0f1_ce967e1b",
+      "revId": "f136eb00b2577bf6eee9389f1f8096af1092115a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "baabe89e_6838aeb0",
         "filename": "NfcNci/src/com/android/nfc/ExitFrame.java",
         "patchSetId": 22
