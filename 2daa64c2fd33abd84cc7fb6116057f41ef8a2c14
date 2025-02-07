@@ -40,6 +40,30 @@
       ],
       "revId": "2daa64c2fd33abd84cc7fb6116057f41ef8a2c14",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32bd3cb6_24d10a23",
+        "filename": "NfcNci/src/com/android/nfc/handover/BluetoothPeripheralHandover.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-02-07T04:57:45Z",
+      "side": 1,
+      "message": "Not recommended, but it\u0027s possible to use reflection.",
+      "parentUuid": "ca6cbee9_27f9749f",
+      "range": {
+        "startLine": 378,
+        "startChar": 0,
+        "endLine": 380,
+        "endChar": 46
+      },
+      "revId": "2daa64c2fd33abd84cc7fb6116057f41ef8a2c14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
