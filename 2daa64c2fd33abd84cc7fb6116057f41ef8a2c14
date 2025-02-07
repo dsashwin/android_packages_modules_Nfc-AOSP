@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca6cbee9_27f9749f",
+        "filename": "NfcNci/src/com/android/nfc/handover/BluetoothPeripheralHandover.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1306902
+      },
+      "writtenOn": "2025-02-07T03:58:25Z",
+      "side": 1,
+      "message": "Is reflection allowed for our module?\nerror: cannot find symbol\n        Method connectMethod \u003d BluetoothHidHost.class.getDeclaredMethod(",
+      "range": {
+        "startLine": 378,
+        "startChar": 0,
+        "endLine": 380,
+        "endChar": 46
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a6861759_4589619f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "NfcNci/src/com/android/nfc/handover/BluetoothPeripheralHandover.java",
+              "range": {
+                "startLine": 48,
+                "startChar": 0,
+                "endLine": 48,
+                "endChar": 0
+              },
+              "replacement": "import java.lang.reflect.Method;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2daa64c2fd33abd84cc7fb6116057f41ef8a2c14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
