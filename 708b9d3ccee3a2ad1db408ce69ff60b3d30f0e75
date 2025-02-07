@@ -39,6 +39,30 @@
       },
       "revId": "708b9d3ccee3a2ad1db408ce69ff60b3d30f0e75",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e008137_ec655b29",
+        "filename": "NfcNci/src/com/android/nfc/handover/BluetoothPeripheralHandover.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-02-07T07:47:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aca0b989_d7935088",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 44
+      },
+      "revId": "708b9d3ccee3a2ad1db408ce69ff60b3d30f0e75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
