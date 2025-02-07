@@ -981,8 +981,20 @@ public final class CardEmulation {
     @SetServiceEnabledStatusCode
     public int setServiceEnabledForCategoryOther(@NonNull ComponentName service,
             boolean status) {
+        return setServiceEnabledForCategoryOther(
+                service, mContext.getUser().getIdentifier(), status);
+    }
+
+    /**
+     * Same as {@link #setServiceEnabledForCategoryOther(ComponentName, boolean)} for a particular
+     * user.
+     * @hide
+     */
+    @SetServiceEnabledStatusCode
+    public int setServiceEnabledForCategoryOther(@NonNull ComponentName service,
+            @UserIdInt int userId, boolean status) {
         return callServiceReturn(() ->
-                sService.setServiceEnabledForCategoryOther(mContext.getUser().getIdentifier(),
+                sService.setServiceEnabledForCategoryOther(userId,
                         service, status), SET_SERVICE_ENABLED_STATUS_FAILURE_UNKNOWN_ERROR);
     }
 
