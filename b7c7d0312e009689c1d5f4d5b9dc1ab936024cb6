@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b78f86f_ed3ef5f2",
+        "filename": "NfcNci/testutils/Android.bp",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1949311
+      },
+      "writtenOn": "2025-02-07T21:59:35Z",
+      "side": 1,
+      "message": "Maybe also rename the path so it\u0027s clear this is different from the emulator app below it",
+      "range": {
+        "startLine": 31,
+        "startChar": 29,
+        "endLine": 31,
+        "endChar": 40
+      },
+      "revId": "b7c7d0312e009689c1d5f4d5b9dc1ab936024cb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
