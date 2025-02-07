@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba9b08c1_89f76cd9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1306902
+      },
+      "writtenOn": "2025-02-07T08:39:18Z",
+      "side": 1,
+      "message": "Resolve syntex error and make it build pass only.\nNot tested yet.",
+      "revId": "bf02ef7cdddb1543696387b543dcd6e22cd37ce1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
