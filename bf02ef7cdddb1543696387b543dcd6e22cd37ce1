@@ -16,6 +16,23 @@
       "message": "Resolve syntex error and make it build pass only.\nNot tested yet.",
       "revId": "bf02ef7cdddb1543696387b543dcd6e22cd37ce1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b8fd25d_6ccadfce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-02-07T22:08:56Z",
+      "side": 1,
+      "message": "georgekgchang@: This is compiling now and I did some basic testing using a BT keyboard (both connect and disconnect works). Do we have more tests that we can run for this?",
+      "revId": "bf02ef7cdddb1543696387b543dcd6e22cd37ce1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
