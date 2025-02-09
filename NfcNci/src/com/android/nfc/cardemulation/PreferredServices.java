@@ -23,7 +23,6 @@ import android.database.ContentObserver;
 import android.net.Uri;
 import android.nfc.ComponentNameAndUser;
 import android.nfc.Constants;
-import android.nfc.PackageAndUser;
 import android.nfc.cardemulation.ApduServiceInfo;
 import android.nfc.cardemulation.CardEmulation;
 import android.nfc.cardemulation.Utils;
@@ -38,7 +37,6 @@ import android.provider.Settings;
 import android.provider.Settings.SettingNotFoundException;
 import android.sysprop.NfcProperties;
 import android.util.Log;
-import android.util.Pair;
 import android.util.proto.ProtoOutputStream;
 
 import com.android.nfc.ForegroundUtils;
@@ -143,9 +141,8 @@ public class PreferredServices implements com.android.nfc.ForegroundUtils.Callba
         loadDefaultsFromSettings(currentUserId, false);
 
         if (mWalletRoleObserver.isWalletRoleFeatureEnabled()) {
-            PackageAndUser holder = mWalletRoleObserver.getDefaultWalletRoleHolder(
-                    currentUserId);
-            onWalletRoleHolderChanged(holder.getPackage(), holder.getUserId());
+            String holder = mWalletRoleObserver.getDefaultWalletRoleHolder(currentUserId);
+            onWalletRoleHolderChanged(holder, currentUserId);
         }
     }
 
@@ -353,9 +350,9 @@ public class PreferredServices implements com.android.nfc.ForegroundUtils.Callba
 
         if(mWalletRoleObserver.isWalletRoleFeatureEnabled()
                 && mUserIdDefaultWalletHolder >= 0) {
-            PackageAndUser roleHolder = mWalletRoleObserver
-                    .getDefaultWalletRoleHolder(mUserIdDefaultWalletHolder);
-            onWalletRoleHolderChanged(roleHolder.getPackage(), roleHolder.getUserId());
+            onWalletRoleHolderChanged(mWalletRoleObserver
+                            .getDefaultWalletRoleHolder(mUserIdDefaultWalletHolder),
+                    mUserIdDefaultWalletHolder);
         }
     }
 
