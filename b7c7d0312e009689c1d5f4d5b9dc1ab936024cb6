@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f4d7a954_af035322",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-02-10T20:47:41Z",
+      "side": 1,
+      "message": "Is there a bug tracking this work?",
+      "revId": "b7c7d0312e009689c1d5f4d5b9dc1ab936024cb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7b78f86f_ed3ef5f2",
         "filename": "NfcNci/testutils/Android.bp",
         "patchSetId": 7
