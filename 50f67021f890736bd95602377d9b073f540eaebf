@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e08cf58a_10cd4b1c",
+        "filename": "NfcNci/tests/testcases/hostsidetests/exitframes/nfc_exit_frame_multi_device_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1974730
+      },
+      "writtenOn": "2025-02-10T20:08:52Z",
+      "side": 1,
+      "message": "A lot of this seems to be copied from `CtsNfcHceMultiDeviceTestCases`. It would be great if we could refactor to avoid duplicate stuff. It looks like maybe `test_exit_frames()` is most (all?) of the difference? Can we put everything else in a base class?",
+      "revId": "50f67021f890736bd95602377d9b073f540eaebf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb71ebb5_c1587ba7",
+        "filename": "libnfc-nci/tools/casimir/src/controller.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1974730
+      },
+      "writtenOn": "2025-02-10T20:08:52Z",
+      "side": 1,
+      "message": "I think it would better if this was parsed into an enum. You can use something like that bitflags crate, perhaps? https://docs.rs/bitflags/latest/bitflags/",
+      "revId": "50f67021f890736bd95602377d9b073f540eaebf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c56546d_b78d9ddb",
+        "filename": "libnfc-nci/tools/casimir/src/controller.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1974730
+      },
+      "writtenOn": "2025-02-10T20:08:52Z",
+      "side": 1,
+      "message": "Probably same for this too?",
+      "revId": "50f67021f890736bd95602377d9b073f540eaebf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e395f556_c6f56dd8",
+        "filename": "libnfc-nci/tools/casimir/src/controller.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 1853,
+      "author": {
+        "id": 1974730
+      },
+      "writtenOn": "2025-02-10T20:08:52Z",
+      "side": 1,
+      "message": "If you use `\u0026Vec\u003cu8\u003e` you can avoid the `clone()` above.",
+      "revId": "50f67021f890736bd95602377d9b073f540eaebf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "084c8f72_0f5f698f",
+        "filename": "libnfc-nci/tools/casimir/src/controller.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 1866,
+      "author": {
+        "id": 1974730
+      },
+      "writtenOn": "2025-02-10T20:08:52Z",
+      "side": 1,
+      "message": "Is this so that you can `continue` on the outer loop? You can use labels for that, see https://doc.rust-lang.org/rust-by-example/flow_control/loop/nested.html",
+      "revId": "50f67021f890736bd95602377d9b073f540eaebf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "480ac96e_8a48f771",
+        "filename": "libnfc-nci/tools/casimir/src/controller.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 1884,
+      "author": {
+        "id": 1974730
+      },
+      "writtenOn": "2025-02-10T20:08:52Z",
+      "side": 1,
+      "message": "Isn\u0027t this always true here?",
+      "revId": "50f67021f890736bd95602377d9b073f540eaebf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
