@@ -22,6 +22,29 @@
       },
       "revId": "d467fdd437e355ae6552b301c928eb1983350ada",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9728275_a85da8e2",
+        "filename": "tests/cts/tests/src/android/nfc/cts/NfcAdapterTest.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 1266,
+      "author": {
+        "id": 1949311
+      },
+      "writtenOn": "2025-02-10T23:44:45Z",
+      "side": 0,
+      "message": "Similar for these tag intent tests below, it looks like the API isn\u0027t being covered anymore",
+      "range": {
+        "startLine": 1266,
+        "startChar": 16,
+        "endLine": 1266,
+        "endChar": 38
+      },
+      "revId": "d467fdd437e355ae6552b301c928eb1983350ada",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
