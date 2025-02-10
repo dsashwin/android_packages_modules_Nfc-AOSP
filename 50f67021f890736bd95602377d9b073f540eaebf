@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "def5d0e8_a88e41e1",
+        "filename": "NfcNci/tests/testcases/hostsidetests/exitframes/nfc_exit_frame_multi_device_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1949311
+      },
+      "writtenOn": "2025-02-10T23:34:14Z",
+      "side": 1,
+      "message": "Yeah mentioned this in the CL description. Was thinking the same exact thing making a base class, but wanted some test submitted before I go OOO",
+      "parentUuid": "e08cf58a_10cd4b1c",
+      "revId": "50f67021f890736bd95602377d9b073f540eaebf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb71ebb5_c1587ba7",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-02-10T20:08:52Z",
       "side": 1,
       "message": "I think it would better if this was parsed into an enum. You can use something like that bitflags crate, perhaps? https://docs.rs/bitflags/latest/bitflags/",
+      "revId": "50f67021f890736bd95602377d9b073f540eaebf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10ffa60f_441013cc",
+        "filename": "libnfc-nci/tools/casimir/src/controller.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1949311
+      },
+      "writtenOn": "2025-02-10T23:34:14Z",
+      "side": 1,
+      "message": "Used existing technology type enum",
+      "parentUuid": "cb71ebb5_c1587ba7",
       "revId": "50f67021f890736bd95602377d9b073f540eaebf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -52,6 +88,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "892cbc08_b1ead6b8",
+        "filename": "libnfc-nci/tools/casimir/src/controller.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1949311
+      },
+      "writtenOn": "2025-02-10T23:34:14Z",
+      "side": 1,
+      "message": "I think the value here should still be u8, and then there should be a separate bitflags structure to parse the individual power states out of the byte. Renamed to make it clear this is a value and not the mask",
+      "parentUuid": "2c56546d_b78d9ddb",
+      "revId": "50f67021f890736bd95602377d9b073f540eaebf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e395f556_c6f56dd8",
@@ -65,6 +119,24 @@
       "writtenOn": "2025-02-10T20:08:52Z",
       "side": 1,
       "message": "If you use `\u0026Vec\u003cu8\u003e` you can avoid the `clone()` above.",
+      "revId": "50f67021f890736bd95602377d9b073f540eaebf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab6c5e56_e452b865",
+        "filename": "libnfc-nci/tools/casimir/src/controller.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 1853,
+      "author": {
+        "id": 1949311
+      },
+      "writtenOn": "2025-02-10T23:34:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e395f556_c6f56dd8",
       "revId": "50f67021f890736bd95602377d9b073f540eaebf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -86,6 +158,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6b3db21_0a559e4e",
+        "filename": "libnfc-nci/tools/casimir/src/controller.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 1866,
+      "author": {
+        "id": 1949311
+      },
+      "writtenOn": "2025-02-10T23:34:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "084c8f72_0f5f698f",
+      "revId": "50f67021f890736bd95602377d9b073f540eaebf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "480ac96e_8a48f771",
@@ -99,6 +189,24 @@
       "writtenOn": "2025-02-10T20:08:52Z",
       "side": 1,
       "message": "Isn\u0027t this always true here?",
+      "revId": "50f67021f890736bd95602377d9b073f540eaebf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab9d8e0c_38998be5",
+        "filename": "libnfc-nci/tools/casimir/src/controller.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 1884,
+      "author": {
+        "id": 1949311
+      },
+      "writtenOn": "2025-02-10T23:34:14Z",
+      "side": 1,
+      "message": "Refactored this a bit anyway but yes",
+      "parentUuid": "480ac96e_8a48f771",
       "revId": "50f67021f890736bd95602377d9b073f540eaebf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
