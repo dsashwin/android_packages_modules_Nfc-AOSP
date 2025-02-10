@@ -1,0 +1,115 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d2d5998_1927f948",
+        "filename": "tests/cts/tests/src/android/nfc/cts/CardEmulationTest.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 1939,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-02-10T20:46:22Z",
+      "side": 1,
+      "message": "Will this cause these tests to be skipped now? Why can\u0027t we force grant the required permissions for the test?",
+      "range": {
+        "startLine": 1939,
+        "startChar": 0,
+        "endLine": 1939,
+        "endChar": 59
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8a94d99a_048e05ed",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tests/cts/tests/src/android/nfc/cts/CardEmulationTest.java",
+              "range": {
+                "startLine": 3,
+                "startChar": 0,
+                "endLine": 4,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "tests/cts/tests/src/android/nfc/cts/CardEmulationTest.java",
+              "range": {
+                "startLine": 102,
+                "startChar": 0,
+                "endLine": 109,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "tests/cts/tests/src/android/nfc/cts/CardEmulationTest.java",
+              "range": {
+                "startLine": 1939,
+                "startChar": 0,
+                "endLine": 1940,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "tests/cts/tests/src/android/nfc/cts/CardEmulationTest.java",
+              "range": {
+                "startLine": 2176,
+                "startChar": 0,
+                "endLine": 2177,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "tests/cts/tests/src/android/nfc/cts/CardEmulationTest.java",
+              "range": {
+                "startLine": 2221,
+                "startChar": 0,
+                "endLine": 2222,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "tests/cts/tests/src/android/nfc/cts/CardEmulationTest.java",
+              "range": {
+                "startLine": 2256,
+                "startChar": 0,
+                "endLine": 2257,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "tests/cts/tests/src/android/nfc/cts/CardEmulationTest.java",
+              "range": {
+                "startLine": 2292,
+                "startChar": 0,
+                "endLine": 2293,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "tests/cts/tests/src/android/nfc/cts/CardEmulationTest.java",
+              "range": {
+                "startLine": 2396,
+                "startChar": 0,
+                "endLine": 2397,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "753af687b7ae39b5755f164f6a2479bdc0e7c89c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
