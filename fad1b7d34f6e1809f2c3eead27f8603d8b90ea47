@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54c5960f_2a466d37",
+        "filename": "NfcNci/src/com/android/nfc/NfcDispatcher.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1306902
+      },
+      "writtenOn": "2025-02-10T03:17:29Z",
+      "side": 1,
+      "message": "You can just `repo upload .` and type `yes` to run default checkstyle hook scripts.\n\n```suggestion\n        if (DBG) {\n            Log.d(TAG, \"Uid \" + Binder.getCallingUid()\n                    + (intent \u003d\u003d null ? \" Reset Foreground Dispatch\" : \" Set Foreground Dispatch\"));\n        }\n```",
+      "range": {
+        "startLine": 184,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 90
+      },
+      "revId": "fad1b7d34f6e1809f2c3eead27f8603d8b90ea47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
