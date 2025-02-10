@@ -22,6 +22,30 @@
       },
       "revId": "b7c7d0312e009689c1d5f4d5b9dc1ab936024cb6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "845df67a_023bf0b7",
+        "filename": "NfcNci/testutils/Android.bp",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1968105
+      },
+      "writtenOn": "2025-02-10T14:57:01Z",
+      "side": 1,
+      "message": "I\u0027ll save this for the next CL, just because renaming the package would make this CL really big.",
+      "parentUuid": "7b78f86f_ed3ef5f2",
+      "range": {
+        "startLine": 31,
+        "startChar": 29,
+        "endLine": 31,
+        "endChar": 40
+      },
+      "revId": "b7c7d0312e009689c1d5f4d5b9dc1ab936024cb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
