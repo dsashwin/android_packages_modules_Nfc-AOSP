@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f6795b2_63ee1184",
+        "filename": "NfcNci/src/com/android/nfc/NfcDispatcher.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1306902
+      },
+      "writtenOn": "2025-02-10T02:46:26Z",
+      "side": 1,
+      "message": "ERRORS:\n      [platform/packages/modules/Nfc] NfcNci/src/com/android/nfc/NfcDispatcher.java:184:9: if, for, while, and do require curly braces unless they are single-line statements.",
+      "range": {
+        "startLine": 184,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 92
+      },
+      "revId": "8600317fa6fe81e6eae121a04ef9df6b6509d008",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
