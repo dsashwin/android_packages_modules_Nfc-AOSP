@@ -16,6 +16,24 @@
       "message": "Style ERRORS:\n      [platform/packages/modules/Nfc] NfcNci/src/com/android/nfc/NfcDispatcher.java:184:9: if, for, while, and do require curly braces unless they are single-line statements.\n      [platform/packages/modules/Nfc] NfcNci/src/com/android/nfc/NfcDispatcher.java:184:61: \u0027+\u0027 should be on a new line.",
       "revId": "16d2f3813026bbd3444d57f110d0d133d199da20",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "418db2bd_6b0d004a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3601933
+      },
+      "writtenOn": "2025-02-10T02:41:26Z",
+      "side": 1,
+      "message": "Indeed, this needs attention.\n\nDone~",
+      "parentUuid": "f60d11fe_7116e58f",
+      "revId": "16d2f3813026bbd3444d57f110d0d133d199da20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
