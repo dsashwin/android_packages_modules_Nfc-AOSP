@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a757bc9_232dc663",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1968105
+      },
+      "writtenOn": "2025-02-10T20:52:17Z",
+      "side": 1,
+      "message": "I just created a bug for this (b/395679040), and will use it track future work.",
+      "parentUuid": "f4d7a954_af035322",
+      "revId": "b7c7d0312e009689c1d5f4d5b9dc1ab936024cb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b78f86f_ed3ef5f2",
