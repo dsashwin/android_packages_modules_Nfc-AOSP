@@ -36,7 +36,6 @@ import android.nfc.INfcFCardEmulation;
 import android.nfc.INfcOemExtensionCallback;
 import android.nfc.NfcAdapter;
 import android.nfc.NfcOemExtension;
-import android.nfc.PackageAndUser;
 import android.nfc.cardemulation.AidGroup;
 import android.nfc.cardemulation.ApduServiceInfo;
 import android.nfc.cardemulation.CardEmulation;
@@ -60,7 +59,6 @@ import android.telephony.SubscriptionManager;
 import android.telephony.TelephonyManager;
 import android.text.TextUtils;
 import android.util.Log;
-import android.util.Pair;
 import android.util.proto.ProtoOutputStream;
 
 import com.android.internal.annotations.VisibleForTesting;
@@ -252,10 +250,8 @@ public class CardEmulationManager implements RegisteredServicesCache.Callback,
         mForegroundUid = Process.INVALID_UID;
         if (mWalletRoleObserver.isWalletRoleFeatureEnabled()) {
             int currentUser = ActivityManager.getCurrentUser();
-            PackageAndUser roleHolder =
-                    mWalletRoleObserver.getDefaultWalletRoleHolder(currentUser);
-            onWalletRoleHolderChanged(roleHolder.getPackage(),
-                    roleHolder.getUserId());
+            onWalletRoleHolderChanged(
+                    mWalletRoleObserver.getDefaultWalletRoleHolder(currentUser), currentUser);
         }
 
         if (android.nfc.Flags.nfcEventListener()) {
@@ -740,13 +736,8 @@ public class CardEmulationManager implements RegisteredServicesCache.Callback,
                 return false;
             }
             if (mWalletRoleObserver.isWalletRoleFeatureEnabled()) {
-                PackageAndUser holder =
-                        mWalletRoleObserver.getDefaultWalletRoleHolder(userId);
-                if (holder.getPackage() == null) {
-                    return false;
-                }
-                return service.getPackageName().equals(
-                        holder.getPackage()) && userId == holder.getUserId();
+                return service.getPackageName()
+                        .equals(mWalletRoleObserver.getDefaultWalletRoleHolder(userId));
             }
             ComponentName defaultService =
                     getDefaultServiceForCategory(userId, category, true);
@@ -1136,8 +1127,8 @@ public class CardEmulationManager implements RegisteredServicesCache.Callback,
         public boolean isDefaultPaymentRegistered() throws RemoteException {
             if (mWalletRoleObserver.isWalletRoleFeatureEnabled()) {
                 int callingUserId = Binder.getCallingUserHandle().getIdentifier();
-                return mWalletRoleObserver.getDefaultWalletRoleHolder(
-                        callingUserId).getPackage() != null;
+                return mWalletRoleObserver
+                        .getDefaultWalletRoleHolder(callingUserId) != null;
             }
             String defaultComponent = Settings.Secure.getString(mContext.getContentResolver(),
                     Constants.SETTINGS_SECURE_NFC_PAYMENT_DEFAULT_COMPONENT);
