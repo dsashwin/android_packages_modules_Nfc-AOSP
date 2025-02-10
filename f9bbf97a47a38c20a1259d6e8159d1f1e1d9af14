@@ -1,0 +1,126 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4858516a_e27282a4",
+        "filename": "NfcNci/nci/jni/RoutingManager.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1328430
+      },
+      "writtenOn": "2025-02-10T10:21:30Z",
+      "side": 1,
+      "message": "this seems to be updated also for non-default aid, is it ok to use this as checking condition in updateDefaultRoute()?",
+      "range": {
+        "startLine": 309,
+        "startChar": 4,
+        "endLine": 309,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b4466b2d_6391ce28",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "NfcNci/nci/jni/RoutingManager.cpp",
+              "range": {
+                "startLine": 214,
+                "startChar": 0,
+                "endLine": 215,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "NfcNci/nci/jni/RoutingManager.cpp",
+              "range": {
+                "startLine": 309,
+                "startChar": 0,
+                "endLine": 310,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "NfcNci/nci/jni/RoutingManager.cpp",
+              "range": {
+                "startLine": 905,
+                "startChar": 0,
+                "endLine": 906,
+                "endChar": 0
+              },
+              "replacement": "  if (!mAidRoutingConfigured || (mDefaultEe !\u003d NFC_DH_ID)) {\n"
+            },
+            {
+              "path": "NfcNci/nci/jni/RoutingManager.cpp",
+              "range": {
+                "startLine": 910,
+                "startChar": 0,
+                "endLine": 911,
+                "endChar": 0
+              },
+              "replacement": "    if (mDefaultEe !\u003d NFC_DH_ID) {\n"
+            },
+            {
+              "path": "NfcNci/nci/jni/RoutingManager.cpp",
+              "range": {
+                "startLine": 919,
+                "startChar": 0,
+                "endLine": 920,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "f9bbf97a47a38c20a1259d6e8159d1f1e1d9af14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1e6b66e_8b050469",
+        "filename": "NfcNci/nci/jni/RoutingManager.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1328430
+      },
+      "writtenOn": "2025-02-10T10:21:30Z",
+      "side": 1,
+      "message": "shouldn\u0027t be int?",
+      "range": {
+        "startLine": 137,
+        "startChar": 2,
+        "endLine": 137,
+        "endChar": 6
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9bb7dc43_78393c81",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "NfcNci/nci/jni/RoutingManager.h",
+              "range": {
+                "startLine": 137,
+                "startChar": 0,
+                "endLine": 138,
+                "endChar": 0
+              },
+              "replacement": "  int mResolvedAidRoute;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f9bbf97a47a38c20a1259d6e8159d1f1e1d9af14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
