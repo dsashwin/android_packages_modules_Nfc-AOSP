@@ -110,6 +110,30 @@
       ],
       "revId": "753af687b7ae39b5755f164f6a2479bdc0e7c89c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e202d868_d446f582",
+        "filename": "tests/cts/tests/src/android/nfc/cts/CardEmulationTest.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 1939,
+      "author": {
+        "id": 1968105
+      },
+      "writtenOn": "2025-02-10T21:23:40Z",
+      "side": 1,
+      "message": "It looks like a recent update to WalletRoleTestUtils grants this permission, so I went ahead and removed the assume statements.",
+      "parentUuid": "3d2d5998_1927f948",
+      "range": {
+        "startLine": 1939,
+        "startChar": 0,
+        "endLine": 1939,
+        "endChar": 59
+      },
+      "revId": "753af687b7ae39b5755f164f6a2479bdc0e7c89c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
