@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a296d2b_566d3b00",
+        "filename": "tests/cts/tests/src/android/nfc/cts/NfcAdapterTest.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-02-10T21:26:13Z",
+      "side": 0,
+      "message": "I don\u0027t see a test for this API. Have we made sure that all the previously covered APIs are still covered. We are in the middle of ensurinng we have 100% API coverage for NFC module - b/388337991",
+      "range": {
+        "startLine": 149,
+        "startChar": 11,
+        "endLine": 149,
+        "endChar": 91
+      },
+      "revId": "d467fdd437e355ae6552b301c928eb1983350ada",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
