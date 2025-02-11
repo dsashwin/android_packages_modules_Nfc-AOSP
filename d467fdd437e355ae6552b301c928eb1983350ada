@@ -93,6 +93,30 @@
       },
       "revId": "d467fdd437e355ae6552b301c928eb1983350ada",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fad6c9e_43499c74",
+        "filename": "tests/cts/tests/src/android/nfc/cts/NfcAdapterTest.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 1266,
+      "author": {
+        "id": 1949311
+      },
+      "writtenOn": "2025-02-11T16:29:54Z",
+      "side": 0,
+      "message": "@rpius@google.com should we annotate these all with @ApiTest? Not sure if there is better tooling around that annotation to verify we\u0027ve covered all the public APIs",
+      "parentUuid": "8a2e95bd_878a3198",
+      "range": {
+        "startLine": 1266,
+        "startChar": 16,
+        "endLine": 1266,
+        "endChar": 38
+      },
+      "revId": "d467fdd437e355ae6552b301c928eb1983350ada",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
