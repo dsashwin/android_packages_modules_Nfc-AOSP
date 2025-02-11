@@ -169,7 +169,7 @@ public class ScreenStateHelperTest {
     @Test
     public void testCheckScreenStateProvisionModeOffLocked() {
         when(mMockPowerMngr.isInteractive()).thenReturn(false);
-        when(mMockNfcInjector.isDeviceLocked()).thenReturn(true);
+        when(mMockKeyguardMngr.isDeviceLocked()).thenReturn(true);
 
         assertEquals(SCREEN_STATE_OFF_LOCKED, mScreenStateHelper.checkScreenStateProvisionMode());
     }
@@ -177,7 +177,7 @@ public class ScreenStateHelperTest {
     @Test
     public void testCheckScreenStateProvisionModeOffUnLocked() {
         when(mMockPowerMngr.isInteractive()).thenReturn(false);
-        when(mMockNfcInjector.isDeviceLocked()).thenReturn(false);
+        when(mMockKeyguardMngr.isDeviceLocked()).thenReturn(false);
 
         assertEquals(SCREEN_STATE_OFF_UNLOCKED, mScreenStateHelper.checkScreenStateProvisionMode());
     }
@@ -185,7 +185,7 @@ public class ScreenStateHelperTest {
     @Test
     public void testCheckScreenStateProvisionModeOnLocked() {
         when(mMockPowerMngr.isInteractive()).thenReturn(true);
-        when(mMockNfcInjector.isDeviceLocked()).thenReturn(true);
+        when(mMockKeyguardMngr.isDeviceLocked()).thenReturn(true);
 
         assertEquals(SCREEN_STATE_ON_LOCKED, mScreenStateHelper.checkScreenStateProvisionMode());
     }
@@ -193,7 +193,7 @@ public class ScreenStateHelperTest {
     @Test
     public void testCheckScreenStateProvisionModeOnUnlocked() {
         when(mMockPowerMngr.isInteractive()).thenReturn(true);
-        when(mMockNfcInjector.isDeviceLocked()).thenReturn(false);
+        when(mMockKeyguardMngr.isDeviceLocked()).thenReturn(false);
 
         assertEquals(SCREEN_STATE_ON_UNLOCKED, mScreenStateHelper.checkScreenStateProvisionMode());
     }
