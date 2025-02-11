@@ -136,6 +136,30 @@
       },
       "revId": "2c10b917d883d45e7bc838ab9b7c58b7a1f69a6c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29bc06ae_082bdbc0",
+        "filename": "NfcNci/nci/jni/RoutingManager.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1153044
+      },
+      "writtenOn": "2025-02-11T10:17:56Z",
+      "side": 1,
+      "message": "yes, and mDefaultAidRouteAdded is set to false when clearRoutingEntry() is called with flag aid routing, there is not need to set it to false again when removeAidRouting() is called from clearRoutingEntry()",
+      "parentUuid": "3947e8d3_2cceee78",
+      "range": {
+        "startLine": 328,
+        "startChar": 21,
+        "endLine": 328,
+        "endChar": 37
+      },
+      "revId": "2c10b917d883d45e7bc838ab9b7c58b7a1f69a6c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
