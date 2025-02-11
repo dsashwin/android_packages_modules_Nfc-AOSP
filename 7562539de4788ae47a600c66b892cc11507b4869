@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5249100_a9d1ed94",
+        "filename": "NfcNci/src/com/android/nfc/cardemulation/RegisteredAidCache.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 983,
+      "author": {
+        "id": 1328430
+      },
+      "writtenOn": "2025-02-11T08:07:42Z",
+      "side": 1,
+      "message": "it seems setting the parameter mustRoute to false was missed here to actually route the conflict aid to DH? and there could be more than one ServiceAidInfo in the entry.getValue().",
+      "range": {
+        "startLine": 982,
+        "startChar": 28,
+        "endLine": 983,
+        "endChar": 68
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "82fe65b9_ab63825f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "NfcNci/src/com/android/nfc/cardemulation/RegisteredAidCache.java",
+              "range": {
+                "startLine": 982,
+                "startChar": 0,
+                "endLine": 983,
+                "endChar": 0
+              },
+              "replacement": "                            resolveInfo.services.addAll(entry.getValue());\n                            resolveInfo.mustRoute \u003d false;\n"
+            },
+            {
+              "path": "NfcNci/src/com/android/nfc/cardemulation/RegisteredAidCache.java",
+              "range": {
+                "startLine": 1070,
+                "startChar": 0,
+                "endLine": 1071,
+                "endChar": 0
+              },
+              "replacement": "                            resolveInfo.services.addAll(entry.getValue());\n                            resolveInfo.mustRoute \u003d false;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7562539de4788ae47a600c66b892cc11507b4869",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
