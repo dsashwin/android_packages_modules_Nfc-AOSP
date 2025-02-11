@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46933b06_708059b8",
+        "filename": "NfcNci/nci/jni/RoutingManager.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 928,
+      "author": {
+        "id": 1328430
+      },
+      "writtenOn": "2025-02-11T12:04:11Z",
+      "side": 1,
+      "message": "after default AID is added, mDefaultAidRouteAdded is not cleared.",
+      "fixSuggestions": [
+        {
+          "fixId": "0da9c2bf_57eb84e3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "NfcNci/nci/jni/RoutingManager.cpp",
+              "range": {
+                "startLine": 928,
+                "startChar": 0,
+                "endLine": 928,
+                "endChar": 0
+              },
+              "replacement": "      else\n        mDefaultAidRouteAdded \u003d true;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4b5b64c86758c0373ea4b646ad4f7e64cfd030d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
