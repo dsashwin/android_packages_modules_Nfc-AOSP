@@ -88,6 +88,30 @@
       },
       "revId": "2c10b917d883d45e7bc838ab9b7c58b7a1f69a6c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50648e6a_36c17c03",
+        "filename": "NfcNci/nci/jni/RoutingManager.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1153044
+      },
+      "writtenOn": "2025-02-11T09:24:43Z",
+      "side": 1,
+      "message": "we merged a patch that only clear the AIDs from java using clearRoutingEntry() and no longer removeAidRouting(): \"Using clearRoutingTable() to remove AIDs from routing table\".",
+      "parentUuid": "17c715c9_d5a27de4",
+      "range": {
+        "startLine": 328,
+        "startChar": 21,
+        "endLine": 328,
+        "endChar": 37
+      },
+      "revId": "2c10b917d883d45e7bc838ab9b7c58b7a1f69a6c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
