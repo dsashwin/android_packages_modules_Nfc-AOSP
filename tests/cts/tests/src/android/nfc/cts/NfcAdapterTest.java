@@ -6,6 +6,7 @@ import static android.nfc.NfcRoutingTableEntry.TYPE_AID;
 import static android.nfc.NfcRoutingTableEntry.TYPE_PROTOCOL;
 import static android.nfc.NfcRoutingTableEntry.TYPE_SYSTEM_CODE;
 import static android.nfc.NfcRoutingTableEntry.TYPE_TECHNOLOGY;
+import static android.nfc.WlcListenerDeviceInfo.STATE_DISCONNECTED;
 import static android.nfc.cardemulation.CardEmulation.PROTOCOL_AND_TECHNOLOGY_ROUTE_ESE;
 import static android.nfc.cardemulation.CardEmulation.PROTOCOL_AND_TECHNOLOGY_ROUTE_UNSET;
 
@@ -15,6 +16,7 @@ import static com.google.common.truth.Truth.assertThat;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assume.assumeTrue;
 import static org.mockito.ArgumentMatchers.eq;
@@ -1243,5 +1245,22 @@ public class NfcAdapterTest {
 
         adapter.registerWlcStateListener(Executors.newSingleThreadExecutor(), listener);
         adapter.unregisterWlcStateListener(listener);
+    }
+
+    @Test
+    @RequiresFlagsEnabled(Flags.FLAG_ENABLE_NFC_CHARGING)
+    public void testGetWlcListenerDeviceInfo() throws RemoteException {
+        NfcAdapter adapter = createMockedInstance();
+        WlcListenerDeviceInfo wlcListenerDeviceInfo =
+                new WlcListenerDeviceInfo(0, 1, 1, STATE_DISCONNECTED);
+        when(mService.getWlcListenerDeviceInfo())
+                .thenReturn(wlcListenerDeviceInfo);
+        WlcListenerDeviceInfo result = adapter.getWlcListenerDeviceInfo();
+        assertNotNull(result);
+        verify(mService).getWlcListenerDeviceInfo();
+        assertEquals(result.getProductId(), wlcListenerDeviceInfo.getProductId());
+        assertSame(result.getTemperature(), wlcListenerDeviceInfo.getTemperature());
+        assertSame(result.getBatteryLevel(), wlcListenerDeviceInfo.getBatteryLevel());
+        assertEquals(result.getState(), wlcListenerDeviceInfo.getState());
     }
 }
