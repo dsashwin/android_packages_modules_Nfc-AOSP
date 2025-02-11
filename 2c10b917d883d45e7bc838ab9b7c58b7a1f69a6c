@@ -40,6 +40,30 @@
       ],
       "revId": "2c10b917d883d45e7bc838ab9b7c58b7a1f69a6c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82358788_a4f622d1",
+        "filename": "NfcNci/nci/jni/RoutingManager.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1153044
+      },
+      "writtenOn": "2025-02-11T08:47:05Z",
+      "side": 1,
+      "message": "this flag shall only be set when default AID is added by java. It is only cleared when clearRoutingEntry() is called by java to remove all AIDs.",
+      "parentUuid": "88936d75_0773ffc7",
+      "range": {
+        "startLine": 328,
+        "startChar": 21,
+        "endLine": 328,
+        "endChar": 37
+      },
+      "revId": "2c10b917d883d45e7bc838ab9b7c58b7a1f69a6c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
