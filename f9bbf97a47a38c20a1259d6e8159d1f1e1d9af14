@@ -154,6 +154,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5417a25_b04a4478",
+        "filename": "NfcNci/nci/jni/RoutingManager.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1328430
+      },
+      "writtenOn": "2025-02-11T09:16:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bfc2ce0_ec043fde",
+      "range": {
+        "startLine": 309,
+        "startChar": 4,
+        "endLine": 309,
+        "endChar": 21
+      },
+      "revId": "f9bbf97a47a38c20a1259d6e8159d1f1e1d9af14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1e6b66e_8b050469",
