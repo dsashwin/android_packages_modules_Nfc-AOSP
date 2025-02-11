@@ -84,6 +84,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0b37050b_ebd00bba",
+        "filename": "NfcNci/nci/jni/RoutingManager.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1153044
+      },
+      "writtenOn": "2025-02-11T02:18:25Z",
+      "side": 1,
+      "message": "mAidRoutingConfigured \u003d true if some AIDs were configured for APDU services. This also means default AID route was programmed by java code. If mAidRoutingConfigured \u003d\u003d true, there is not need to program default AID from updateDefaultRoute() as it was already done. if mAidRoutingConfigured \u003d\u003d false, then we program it from updateDefaultRoute(). Requested default AID route is mDefaultEe, but this route may not be suitable (if it does not support ISO-DEP), then mResolvedAidRoute contains the programmed default AID route.",
+      "parentUuid": "4858516a_e27282a4",
+      "range": {
+        "startLine": 309,
+        "startChar": 4,
+        "endLine": 309,
+        "endChar": 21
+      },
+      "revId": "f9bbf97a47a38c20a1259d6e8159d1f1e1d9af14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b1e6b66e_8b050469",
         "filename": "NfcNci/nci/jni/RoutingManager.h",
         "patchSetId": 3
@@ -119,6 +143,30 @@
           ]
         }
       ],
+      "revId": "f9bbf97a47a38c20a1259d6e8159d1f1e1d9af14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcc166c9_ead4a29e",
+        "filename": "NfcNci/nci/jni/RoutingManager.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1153044
+      },
+      "writtenOn": "2025-02-11T02:18:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1e6b66e_8b050469",
+      "range": {
+        "startLine": 137,
+        "startChar": 2,
+        "endLine": 137,
+        "endChar": 6
+      },
       "revId": "f9bbf97a47a38c20a1259d6e8159d1f1e1d9af14",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
