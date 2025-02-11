@@ -66,6 +66,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7543928b_7bf94664",
+        "filename": "NfcNci/nci/jni/RoutingManager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 898,
+      "author": {
+        "id": 1328430
+      },
+      "writtenOn": "2025-02-11T04:29:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4ce5af4_35e63c02",
+      "range": {
+        "startLine": 898,
+        "startChar": 0,
+        "endLine": 898,
+        "endChar": 32
+      },
+      "revId": "403881f9e26bc3664032ed11987691348d33dba6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6fcedbc7_0cbba56a",
@@ -121,6 +145,30 @@
       "side": 1,
       "message": "see above change",
       "parentUuid": "6fcedbc7_0cbba56a",
+      "range": {
+        "startLine": 903,
+        "startChar": 11,
+        "endLine": 903,
+        "endChar": 34
+      },
+      "revId": "403881f9e26bc3664032ed11987691348d33dba6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1b25c89_dde8c244",
+        "filename": "NfcNci/nci/jni/RoutingManager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 903,
+      "author": {
+        "id": 1328430
+      },
+      "writtenOn": "2025-02-11T04:29:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2da53372_8f3bdf6d",
       "range": {
         "startLine": 903,
         "startChar": 11,
