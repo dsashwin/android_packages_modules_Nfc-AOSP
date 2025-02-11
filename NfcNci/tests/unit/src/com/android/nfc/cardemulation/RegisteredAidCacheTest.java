@@ -137,7 +137,9 @@ public class RegisteredAidCacheTest {
 
     @After
     public void tearDown() {
-        mStaticMockSession.finishMocking();
+        if (mStaticMockSession != null) {
+            mStaticMockSession.finishMocking();
+        }
     }
 
     @Test
