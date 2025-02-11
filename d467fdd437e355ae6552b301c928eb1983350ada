@@ -117,6 +117,30 @@
       },
       "revId": "d467fdd437e355ae6552b301c928eb1983350ada",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e96817dd_d29681fe",
+        "filename": "tests/cts/tests/src/android/nfc/cts/NfcAdapterTest.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 1266,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-02-11T17:12:54Z",
+      "side": 0,
+      "message": "That should only be necessary for multi device python based tests. For regular CTS tests, the coverage tool should be able to detect APIs being used.",
+      "parentUuid": "2fad6c9e_43499c74",
+      "range": {
+        "startLine": 1266,
+        "startChar": 16,
+        "endLine": 1266,
+        "endChar": 38
+      },
+      "revId": "d467fdd437e355ae6552b301c928eb1983350ada",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
