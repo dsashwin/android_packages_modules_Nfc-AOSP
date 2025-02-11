@@ -54,12 +54,12 @@ class ScreenStateHelper {
 
     int checkScreenStateProvisionMode() {
         if (!mPowerManager.isInteractive()) {
-            if (NfcInjector.getInstance().isDeviceLocked()) {
+            if (mKeyguardManager.isDeviceLocked()) {
                 return SCREEN_STATE_OFF_LOCKED;
             } else {
                 return SCREEN_STATE_OFF_UNLOCKED;
             }
-        } else if (NfcInjector.getInstance().isDeviceLocked()) {
+        } else if (mKeyguardManager.isDeviceLocked()) {
             return SCREEN_STATE_ON_LOCKED;
         } else {
             return SCREEN_STATE_ON_UNLOCKED;
