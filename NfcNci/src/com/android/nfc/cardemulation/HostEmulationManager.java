@@ -587,6 +587,8 @@ public class HostEmulationManager {
                             }
                         }
                         if (serviceInfo.getShouldAutoTransact(dataStr)) {
+                            mStatsdUtils.setNextObserveModeTriggerSource(
+                                StatsdUtils.TRIGGER_SOURCE_AUTO_TRANSACT);
                             allowOneTransaction();
                             pollingFrame.setTriggeredAutoTransact(true);
                         }
