@@ -75,6 +75,15 @@ public class StatsdUtils {
             .NFC_CARDEMULATION_OCCURRED__CATEGORY__FAILED_HCE_OTHER_DISCONNECTED_BEFORE_RESPONSE;
     /** Wrappers for Category values */
 
+    public static final int TRIGGER_SOURCE_UNKNOWN =
+            NfcStatsLog.NFC_OBSERVE_MODE_STATE_CHANGED__TRIGGER_SOURCE__TRIGGER_SOURCE_UNKNOWN;
+    public static final int TRIGGER_SOURCE_WALLET_ROLE_HOLDER =
+            NfcStatsLog.NFC_OBSERVE_MODE_STATE_CHANGED__TRIGGER_SOURCE__WALLET_ROLE_HOLDER;
+    public static final int TRIGGER_SOURCE_FOREGROUND_APP =
+            NfcStatsLog.NFC_OBSERVE_MODE_STATE_CHANGED__TRIGGER_SOURCE__FOREGROUND_APP;
+    public static final int TRIGGER_SOURCE_AUTO_TRANSACT =
+            NfcStatsLog.NFC_OBSERVE_MODE_STATE_CHANGED__TRIGGER_SOURCE__AUTO_TRANSACT;
+
     /** Name of SE terminal to log in statsd */
     private String mSeName = "";
     /** Timestamp in millis when app binding starts */
@@ -85,6 +94,9 @@ public class StatsdUtils {
     private String mTransactionCategory = CardEmulation.EXTRA_CATEGORY;
     /** Current transaction's uid to log in statsd */
     private int mTransactionUid = -1;
+    /** The trigger source of the next observe mode state change, if known */
+    private Integer mObserveModeTriggerSource = null;
+
 
     private static final byte FRAME_HEADER_ECP = 0x6A;
     private static final byte FRAME_ECP_V1 = 0x01;
@@ -277,11 +289,31 @@ public class StatsdUtils {
         }
     }
 
-    public void logObserveModeStateChanged(boolean enabled, int triggerSource, int latency) {
+    /**
+     * Set the trigger source of the next observe mode state change. Use this when the source of the
+     * change is not known at the time of the change. This value will be cleared after the
+     * next call to logObserveModeStateChanged().
+     */
+    public void setNextObserveModeTriggerSource(int triggerSource) {
+        mObserveModeTriggerSource = triggerSource;
+    }
+
+    /**
+     * Log when observe mode is enabled or disabled.
+     *
+     * @param enabled true if observe mode is enabled, false if it is disabled
+     * @param triggerSource the source of the change, if known. This value will be ignored if
+     *                      setNextObserveModeTriggerSource() has been called.
+     * @param latencyMs the amount of time that it took to enable or disable observe mode in
+     * milliseconds.
+     */
+    public void logObserveModeStateChanged(boolean enabled, int triggerSource, int latencyMs) {
         NfcStatsLog.write(NfcStatsLog.NFC_OBSERVE_MODE_STATE_CHANGED,
                 enabled ? NfcStatsLog.NFC_OBSERVE_MODE_STATE_CHANGED__STATE__OBSERVE_MODE_ENABLED
                         : NfcStatsLog.NFC_OBSERVE_MODE_STATE_CHANGED__STATE__OBSERVE_MODE_DISABLED,
-                triggerSource, latency);
+                mObserveModetriggerSource != null ? mObserveModeTriggerSource : triggerSource,
+            latencyMs);
+      mObserveModeTriggerSource = null;
     }
 
     private final HashMap<String, PollingFrameLog> pollingFrameMap = new HashMap<>();
