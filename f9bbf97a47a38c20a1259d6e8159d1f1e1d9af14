@@ -132,6 +132,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7bfc2ce0_ec043fde",
+        "filename": "NfcNci/nci/jni/RoutingManager.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1153044
+      },
+      "writtenOn": "2025-02-11T07:27:29Z",
+      "side": 1,
+      "message": "I reworked this patch to simplify it. Now It just uses a flag to indicate if default AID was programmed by java. If not, it then checks if the configured default AID route is different from ISO-DEP route or is DH (same as in java code) and remove previous default AID route before adding it back.",
+      "parentUuid": "cd1c97e2_71fe1620",
+      "range": {
+        "startLine": 309,
+        "startChar": 4,
+        "endLine": 309,
+        "endChar": 21
+      },
+      "revId": "f9bbf97a47a38c20a1259d6e8159d1f1e1d9af14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b1e6b66e_8b050469",
         "filename": "NfcNci/nci/jni/RoutingManager.h",
         "patchSetId": 3
