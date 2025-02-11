@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aa3b547d_d8511648",
+        "filename": "libnfc-nci/src/nfc_vendor_extn/NfcVendorExtn.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1381061
+      },
+      "writtenOn": "2025-02-11T15:32:28Z",
+      "side": 1,
+      "message": "Could this be moved to the .h file so an extension library can get the definition ?",
+      "revId": "ed89f11718e17e377ecae9e523a65ce353e0ede8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d383ebca_6a2a001c",
         "filename": "libnfc-nci/src/nfc_vendor_extn/NfcVendorExtn.cc",
         "patchSetId": 1
