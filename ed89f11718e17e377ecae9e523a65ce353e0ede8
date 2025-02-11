@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d383ebca_6a2a001c",
+        "filename": "libnfc-nci/src/nfc_vendor_extn/NfcVendorExtn.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1306902
+      },
+      "writtenOn": "2025-02-11T14:49:22Z",
+      "side": 1,
+      "message": "Could the fp_extn_init_t function return a bool instead of void ? (true: initialization successful, false: init fail, cannot use the library) ?",
+      "range": {
+        "startLine": 69,
+        "startChar": 4,
+        "endLine": 69,
+        "endChar": 16
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "71033447_e75349ca",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "libnfc-nci/src/nfc_vendor_extn/NfcVendorExtn.cc",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "typedef bool (*fp_extn_init_t)(VendorExtnCb*);\n"
+            },
+            {
+              "path": "libnfc-nci/src/nfc_vendor_extn/NfcVendorExtn.cc",
+              "range": {
+                "startLine": 68,
+                "startChar": 0,
+                "endLine": 70,
+                "endChar": 0
+              },
+              "replacement": "  if (fp_extn_init !\u003d NULL \u0026\u0026\n      fp_extn_init(NfcVendorExtn::getInstance()-\u003egetVendorExtnCb())) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ed89f11718e17e377ecae9e523a65ce353e0ede8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6dd8a83_49951766",
+        "filename": "libnfc-nci/src/nfc_vendor_extn/include/NfcVendorExtn.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1306902
+      },
+      "writtenOn": "2025-02-11T14:49:22Z",
+      "side": 1,
+      "message": "Why NciData_t::data_len is a pointer ? We cannot update the value in the library anyway as processCmd does not receive it as a pointer.",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 21
+      },
+      "revId": "ed89f11718e17e377ecae9e523a65ce353e0ede8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
