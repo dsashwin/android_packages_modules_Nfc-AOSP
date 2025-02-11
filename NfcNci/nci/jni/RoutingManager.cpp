@@ -210,7 +210,8 @@ bool RoutingManager::initialize(nfc_jni_native_data* native) {
 
   // Trigger RT update
   mEeInfoChanged = true;
-
+  mAidRoutingConfigured = false;
+  mResolvedAidRoute = NFC_DH_ID;
   return true;
 }
 
@@ -274,9 +275,14 @@ bool RoutingManager::addAidRouting(const uint8_t* aid, uint8_t aidLen,
   static const char fn[] = "RoutingManager::addAidRouting";
   uint8_t powerState = 0x01;
 
-  LOG(DEBUG) << StringPrintf(
-      "%s; enter, aidLen=%d, route=%02x, aidInfo=%02x, power=%02x", fn, aidLen,
-      route, aidInfo, power);
+  if (aidLen == 0) {
+    LOG(DEBUG) << StringPrintf(
+        "%s; default AID on route=%02x, aidInfo=%02x, power=%02x", fn, route,
+        aidInfo, power);
+  } else {
+    LOG(DEBUG) << StringPrintf("%s; aidLen =%02X, route=%02x, aidInfo=%02x, power=%02x", fn,
+                               aidLen, route, aidInfo, power);
+  }
 
   if (route != NFC_DH_ID &&
       !isTypeATypeBTechSupportedInEe(route | NFA_HANDLE_GROUP_EE)) {
@@ -300,6 +306,7 @@ bool RoutingManager::addAidRouting(const uint8_t* aid, uint8_t aidLen,
     mAidAddRemoveEvent.wait();
   }
   if (mAidRoutingConfigured) {
+    mResolvedAidRoute = route;
     return true;
   } else {
     LOG(ERROR) << fn << ": failed to route AID";
@@ -897,18 +904,24 @@ void RoutingManager::updateDefaultRoute() {
                              defaultAidRoute);
 
   // Register zero lengthy Aid for default Aid Routing
-  if ((mDefaultEe != NFC_DH_ID) &&
-      (!isTypeATypeBTechSupportedInEe(mDefaultEe | NFA_HANDLE_GROUP_EE))) {
-    defaultAidRoute = NFC_DH_ID;
+  if (!mAidRoutingConfigured || (mResolvedAidRoute != mDefaultEe)) {
+    if ((mDefaultEe != NFC_DH_ID) &&
+        (!isTypeATypeBTechSupportedInEe(mDefaultEe | NFA_HANDLE_GROUP_EE))) {
+      defaultAidRoute = NFC_DH_ID;
+    }
+    if (mResolvedAidRoute != mDefaultEe) {
+      removeAidRouting(nullptr, 0);
+    }
+    uint8_t powerState = 0x01;
+    if (!mSecureNfcEnabled)
+      powerState =
+          (defaultAidRoute != 0x00) ? mOffHostAidRoutingPowerState : 0x11;
+    nfaStat = NFA_EeAddAidRouting(defaultAidRoute, 0, NULL, powerState,
+                                  AID_ROUTE_QUAL_PREFIX);
+    mResolvedAidRoute = defaultAidRoute;
+    if (nfaStat != NFA_STATUS_OK)
+      LOG(ERROR) << fn << ": failed to register zero length AID";
   }
-  uint8_t powerState = 0x01;
-  if (!mSecureNfcEnabled)
-    powerState =
-        (defaultAidRoute != 0x00) ? mOffHostAidRoutingPowerState : 0x11;
-  nfaStat = NFA_EeAddAidRouting(defaultAidRoute, 0, NULL, powerState,
-                                AID_ROUTE_QUAL_PREFIX);
-  if (nfaStat != NFA_STATUS_OK)
-    LOG(ERROR) << fn << ": failed to register zero length AID";
 }
 
 /*******************************************************************************
@@ -1475,9 +1488,7 @@ void RoutingManager::eeSetPwrAndLinkCtrl(uint8_t config) {
 **
 ** Function:        clearRoutingEntry
 **
-** Description:     Receive execution environment-related events from stack.
-**                  event: Event code.
-**                  eventData: Event data.
+** Description:     Clears the routing table of the requested entry types
 **
 ** Returns:         None
 **
@@ -1493,6 +1504,7 @@ void RoutingManager::clearRoutingEntry(int clearFlags) {
     LOG(DEBUG) << StringPrintf("%s; clear all of aid based routing", fn);
     RoutingManager::getInstance().removeAidRouting((uint8_t*)NFA_REMOVE_ALL_AID,
                                                    NFA_REMOVE_ALL_AID_LEN);
+    mAidRoutingConfigured = false;
   }
 
   if (clearFlags & CLEAR_PROTOCOL_ENTRIES) {
