@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c91ab809_d49012c6",
+        "filename": "NfcNci/src/com/android/nfc/NfcService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1306902
+      },
+      "writtenOn": "2025-02-12T05:50:02Z",
+      "side": 1,
+      "message": "For first boot, HAL perform FW update at checkFirmware.\n3 seconds is not enough to complete FW update.\nIt takes at least 8 seconds to complete.",
+      "range": {
+        "startLine": 339,
+        "startChar": 57,
+        "endLine": 339,
+        "endChar": 61
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b9d24425_23480380",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "NfcNci/src/com/android/nfc/NfcService.java",
+              "range": {
+                "startLine": 339,
+                "startChar": 0,
+                "endLine": 340,
+                "endChar": 0
+              },
+              "replacement": "    private static final int CHECK_FIRMWARE_TIMEOUT_MS \u003d 10000;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "89e767c53ec1aac736ae1869a7a86cc2749cd77b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
