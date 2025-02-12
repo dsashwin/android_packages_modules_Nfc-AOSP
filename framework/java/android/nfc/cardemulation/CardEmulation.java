@@ -76,9 +76,11 @@ import java.util.regex.Pattern;
  * on the device.
  */
 public final class CardEmulation {
+    // TODO(b/395959119) Get this from ApduServiceInfo so we don't have to maintain it in two code
+    // locations.
     private static final Pattern AID_PATTERN = Pattern.compile("[0-9A-Fa-f]{10,32}\\*?\\#?");
-    private static final Pattern PLPF_PATTERN = Pattern.compile("[0-9A-Fa-f,\\?,\\*\\.]*");
-
+    private static final Pattern PLPF_PATTERN =
+            Pattern.compile("[0-9A-Fa-f]{2,}[0-9A-Fa-f,\\?,\\*\\.]*");
     static final String TAG = "CardEmulation";
 
     /**
