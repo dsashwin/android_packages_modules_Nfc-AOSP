@@ -1,5 +1,40 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75c118c1_edeafb1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2025-02-12T19:55:54Z",
+      "side": 1,
+      "message": "Hi (again),\n\nThis is similar to my drive-by comment on https://android-review.googlesource.com/c/platform/packages/modules/Nfc/+/3439132/7 , although this time with a new field we added.\n\nThanks!",
+      "revId": "a872ac48eb8242880a71a360c8b38634122515f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bce2eac_262f3e60",
+        "filename": "NfcNci/nci/jni/RoutingManager.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2025-02-12T19:55:54Z",
+      "side": 1,
+      "message": "I\u0027d recommend we initialize `mDefaultAidRouteAdded` here in the constructor, to avoid accidentally using uninitialized memory for its value.",
+      "revId": "a872ac48eb8242880a71a360c8b38634122515f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
