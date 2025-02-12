@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0a17029_e60dcc1e",
+        "filename": "NfcNci/nci/jni/RoutingManager.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2025-02-12T19:51:52Z",
+      "side": 0,
+      "message": "Why did we remove this field initialization from the constructor?\n\nI see that `initialize()` will (if it succeeds) give this field a value.  But if someone has a bug calling other methods before `initialize()`, or after a failure of `initialize()`, it seems best for debugging to have this field with a consistent value.  Otherwise, this would use uninitialized memory and could be different from run to run, making it much harder to debug and reproduce.",
+      "revId": "b39e83fc6b8dfa26ef683162447745ed2ccfbef5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
