@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63810ea1_322cce6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1978537
+      },
+      "writtenOn": "2025-02-12T13:55:18Z",
+      "side": 1,
+      "message": "this is the same stack trace as b/396060565 so these CLs didn\u0027t cause it.",
+      "revId": "9defcbca177341f607186f7f82e77c524afe9953",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
