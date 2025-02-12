@@ -952,3 +952,38 @@ void gki_adjust_timer_count(int32_t ticks) {
 
   return;
 }
+
+void GkiUtils::remove_from_timer_list(TIMER_LIST_Q* p_timer_listq,
+                                      TIMER_LIST_ENT* p_tle) {
+  GKI_remove_from_timer_list(p_timer_listq, p_tle);
+}
+
+void GkiUtils::stop_timer(uint8_t tnum) { GKI_stop_timer(tnum); }
+
+bool GkiUtils::timer_list_empty(TIMER_LIST_Q* p_list) {
+  return GKI_timer_list_empty(p_list);
+}
+
+void GkiUtils::start_timer(uint8_t timer_id, uint32_t ticks, bool periodic) {
+  GKI_start_timer(timer_id, ticks, periodic);
+}
+
+uint8_t GkiUtils::get_taskid() { return GKI_get_taskid(); }
+
+void* GkiUtils::getbuf(uint16_t size) { return GKI_getbuf(size); }
+
+void GkiUtils::send_msg(uint8_t task_id, uint8_t mailbox_id, void* p_msg) {
+  GKI_send_msg(task_id, mailbox_id, p_msg);
+}
+
+void GkiUtils::add_to_timer_list(TIMER_LIST_Q* p_list, TIMER_LIST_ENT* p_tle) {
+  GKI_add_to_timer_list(p_list, p_tle);
+}
+
+uint16_t GkiUtils::update_timer_list(TIMER_LIST_Q* p_timer_listq,
+                                     int32_t num_units_since_last_update) {
+  return GKI_update_timer_list(p_timer_listq, num_units_since_last_update);
+};
+TIMER_LIST_ENT* GkiUtils::timer_list_first(TIMER_LIST_Q* p_timer_listq) {
+  return GKI_timer_list_first(p_timer_listq);
+};
