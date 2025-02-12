@@ -46,6 +46,30 @@
       },
       "revId": "281582a16c194f3d7e766ccd0c6faff0969b0808",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd8f93db_037eaf6f",
+        "filename": "NfcNci/src/com/android/nfc/cardemulation/RoutingOptionManager.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 3031218
+      },
+      "writtenOn": "2025-02-12T10:27:40Z",
+      "side": 1,
+      "message": "NativeNfcManager.getInstance().isNdefNfceeEmulationSupported() will not work in this case since it get set during NFC init but createLookUpTable will be called much before. We are cehcking the right place to add the check for not to add t4t aid if the feature is disabled.",
+      "parentUuid": "e306ddba_b9a141d7",
+      "range": {
+        "startLine": 337,
+        "startChar": 0,
+        "endLine": 340,
+        "endChar": 0
+      },
+      "revId": "281582a16c194f3d7e766ccd0c6faff0969b0808",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
