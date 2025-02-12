@@ -46,9 +46,9 @@ public class HandoverDataParser {
     private static final boolean DBG =
             NfcProperties.debug_enabled().orElse(true);
 
-    private static final byte[] TYPE_BT_OOB = "application/vnd.bluetooth.ep.oob"
+    private static final byte[] TYPE_BT_OOB = NdefRecord.TYPE_BT_OOB
             .getBytes(StandardCharsets.US_ASCII);
-    private static final byte[] TYPE_BLE_OOB = "application/vnd.bluetooth.le.oob"
+    private static final byte[] TYPE_BLE_OOB = NdefRecord.TYPE_BLE_OOB
             .getBytes(StandardCharsets.US_ASCII);
 
     private static final byte[] TYPE_NOKIA = "nokia.com:bt".getBytes(StandardCharsets.US_ASCII);

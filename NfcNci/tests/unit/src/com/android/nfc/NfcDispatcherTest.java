@@ -212,7 +212,7 @@ public final class NfcDispatcherTest {
         Tag tag = Tag.createMockTag(null, new int[]{1}, new Bundle[]{bundle}, 0L);
         NdefMessage ndefMessage = mock(NdefMessage.class);
         NdefRecord ndefRecord = mock(NdefRecord.class);
-        when(ndefRecord.getType()).thenReturn("application/vnd.bluetooth.ep.oob"
+        when(ndefRecord.getType()).thenReturn(NdefRecord.TYPE_BT_OOB
                 .getBytes(StandardCharsets.US_ASCII));
         when(ndefRecord.getTnf()).thenReturn(NdefRecord.TNF_MIME_MEDIA);
         when(ndefRecord.getPayload()).thenReturn(btOobPayload.getBytes(StandardCharsets.US_ASCII));

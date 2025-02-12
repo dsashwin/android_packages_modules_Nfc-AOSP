@@ -313,7 +313,7 @@ public class HandoverDataParserTest {
     @Test
     public void testParseBluetoothWithBtOobRecord() {
         when(mNdefRecord.getTnf()).thenReturn(NdefRecord.TNF_MIME_MEDIA);
-        when(mNdefRecord.getType()).thenReturn("application/vnd.bluetooth.ep.oob"
+        when(mNdefRecord.getType()).thenReturn(NdefRecord.TYPE_BT_OOB
                 .getBytes(StandardCharsets.US_ASCII));
         when(mNdefRecord.getPayload()).thenReturn(btPayload().array());
         when(mNdefRecord.getId()).thenReturn(new byte[]{0x10});
@@ -325,7 +325,7 @@ public class HandoverDataParserTest {
     public void testParseBluetoothWithBleOobRecord() {
         when(mBluetoothAdapter.getRemoteDevice(any(byte[].class))).thenReturn(mBluetoothDevice);
         when(mNdefRecord.getTnf()).thenReturn(NdefRecord.TNF_MIME_MEDIA);
-        when(mNdefRecord.getType()).thenReturn("application/vnd.bluetooth.le.oob"
+        when(mNdefRecord.getType()).thenReturn(NdefRecord.TYPE_BLE_OOB
                 .getBytes(StandardCharsets.US_ASCII));
         when(mNdefRecord.getPayload()).thenReturn(blePayload().array());
         BluetoothHandoverData result = mHandoverDataParser.parseBluetooth(mNdefMessage);
@@ -373,7 +373,7 @@ public class HandoverDataParserTest {
     @Test
     public void testParseBluetoothHandoverSelectWithBtOobRecordAndCarrierActivating() {
         when(mNdefRecord.getTnf()).thenReturn(NdefRecord.TNF_MIME_MEDIA);
-        when(mNdefRecord.getType()).thenReturn("application/vnd.bluetooth.ep.oob"
+        when(mNdefRecord.getType()).thenReturn(NdefRecord.TYPE_BT_OOB
                 .getBytes(StandardCharsets.US_ASCII));
         when(mNdefRecord.getPayload()).thenReturn(btPayload().array());
         when(mNdefRecord.getId()).thenReturn(new byte[]{0x10});
@@ -387,7 +387,7 @@ public class HandoverDataParserTest {
     public void testParseBluetoothHandoverSelectWithBleOobRecord() {
         when(mBluetoothAdapter.getRemoteDevice(any(byte[].class))).thenReturn(mBluetoothDevice);
         when(mNdefRecord.getTnf()).thenReturn(NdefRecord.TNF_MIME_MEDIA);
-        when(mNdefRecord.getType()).thenReturn("application/vnd.bluetooth.le.oob"
+        when(mNdefRecord.getType()).thenReturn(NdefRecord.TYPE_BLE_OOB
                 .getBytes(StandardCharsets.US_ASCII));
         when(mNdefRecord.getPayload()).thenReturn(blePayload().array());
         BluetoothHandoverData result = mHandoverDataParser.parseBluetoothHandoverSelect(
@@ -413,7 +413,7 @@ public class HandoverDataParserTest {
     public void testGetOutgoingHandoverData() {
         when(mBluetoothAdapter.getRemoteDevice(any(byte[].class))).thenReturn(mBluetoothDevice);
         when(mNdefRecord.getTnf()).thenReturn(NdefRecord.TNF_MIME_MEDIA);
-        when(mNdefRecord.getType()).thenReturn("application/vnd.bluetooth.le.oob"
+        when(mNdefRecord.getType()).thenReturn(NdefRecord.TYPE_BLE_OOB
                 .getBytes(StandardCharsets.US_ASCII));
         when(mNdefRecord.getPayload()).thenReturn(blePayload().array());
         BluetoothHandoverData result = mHandoverDataParser.getOutgoingHandoverData(

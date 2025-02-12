@@ -214,6 +214,12 @@ public final class NdefRecord implements Parcelable {
     public static final byte[] RTD_HANDOVER_SELECT = {0x48, 0x73}; // "Hs"
 
     /**
+     * A valid MIME type for create BT_HANDOVER NdefRecord
+     */
+    public static final String TYPE_BT_OOB = "application/vnd.bluetooth.ep.oob";
+    public static final String TYPE_BLE_OOB = "application/vnd.bluetooth.le.oob";
+
+    /**
      * RTD Android app type. For use with {@literal TNF_EXTERNAL}.
      * <p>
      * The payload of a record with type RTD_ANDROID_APP
