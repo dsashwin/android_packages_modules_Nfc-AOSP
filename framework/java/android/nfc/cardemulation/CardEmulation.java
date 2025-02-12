@@ -1481,10 +1481,7 @@ public final class CardEmulation {
             mDeathRecipient = new IBinder.DeathRecipient() {
                 @Override
                 public void binderDied() {
-                    synchronized (mNfcEventCallbacks) {
-                        mDeathRecipient = null;
-                        sService = null;
-                    }
+                    sService = null;
                     Handler handler = new Handler(Looper.getMainLooper());
                     handler.postDelayed(new Runnable() {
                         public void run() {
