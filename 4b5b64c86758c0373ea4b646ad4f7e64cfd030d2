@@ -34,6 +34,24 @@
       ],
       "revId": "4b5b64c86758c0373ea4b646ad4f7e64cfd030d2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8754cb2_1635059d",
+        "filename": "NfcNci/nci/jni/RoutingManager.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 928,
+      "author": {
+        "id": 1328430
+      },
+      "writtenOn": "2025-02-12T03:07:33Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "46933b06_708059b8",
+      "revId": "4b5b64c86758c0373ea4b646ad4f7e64cfd030d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
