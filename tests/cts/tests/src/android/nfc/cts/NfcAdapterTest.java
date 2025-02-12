@@ -87,6 +87,7 @@ import java.util.function.Consumer;
 public class NfcAdapterTest {
 
     private static final long MAX_POLLING_PAUSE_TIMEOUT = 40000;
+    static final int MOCK_NATIVE_HANDLE = 0;
     @Mock private DevicePolicyManager mDevicePolicyManager;
     private Context mContext;
     @Rule
@@ -225,8 +226,7 @@ public class NfcAdapterTest {
         CtsOnTagRemovedListener listener = new CtsOnTagRemovedListener();
         IsoDep isoDep = createIsoDepTag();
 
-        // This is a fake tag, so ignore() will always return false.
-        Assert.assertFalse(adapter.ignore(isoDep.getTag(), 0, listener, null));
+        Assert.assertTrue(adapter.ignore(isoDep.getTag(), 0, listener, null));
     }
 
     @Test
@@ -1179,7 +1179,7 @@ public class NfcAdapterTest {
         extras.putByteArray(IsoDep.EXTRA_HI_LAYER_RESP, new byte[]{0x00});
         extras.putByteArray(IsoDep.EXTRA_HIST_BYTES, new byte[]{0x00});
         Tag tag = new Tag(new byte[]{0x00}, new int[]{TagTechnology.ISO_DEP},
-            new Bundle[]{extras}, 0, 0L, null);
+                new Bundle[]{extras}, MOCK_NATIVE_HANDLE, 0L, null);
         return IsoDep.get(tag);
     }
 
