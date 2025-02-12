@@ -70,6 +70,30 @@
       },
       "revId": "281582a16c194f3d7e766ccd0c6faff0969b0808",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b69bb4b_2e090eb6",
+        "filename": "NfcNci/src/com/android/nfc/cardemulation/RoutingOptionManager.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 3031218
+      },
+      "writtenOn": "2025-02-12T10:31:24Z",
+      "side": 1,
+      "message": "We see it is already handled so removing the check from here it should be fine.\nbasically going back to patchset 5. Sorry for the confusion",
+      "parentUuid": "fd8f93db_037eaf6f",
+      "range": {
+        "startLine": 337,
+        "startChar": 0,
+        "endLine": 340,
+        "endChar": 0
+      },
+      "revId": "281582a16c194f3d7e766ccd0c6faff0969b0808",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
