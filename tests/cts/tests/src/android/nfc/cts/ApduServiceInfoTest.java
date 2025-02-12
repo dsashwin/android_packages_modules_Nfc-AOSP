@@ -23,6 +23,7 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assume.assumeTrue;
 
@@ -59,7 +60,6 @@ import java.io.ByteArrayOutputStream;
 import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 import java.util.regex.Pattern;
 
 @RequiresFlagsEnabled(Flags.FLAG_ENABLE_NFC_MAINLINE)
@@ -297,8 +297,8 @@ public class ApduServiceInfoTest {
         ApduServiceInfo apduServiceInfo = new ApduServiceInfo(mResolveInfo, false,
                 "", new ArrayList<>(), mDynamicAidGroups, false,
                 0, 0, "", "", "");
-        String plFilter1 = "plFilter1".toUpperCase(Locale.ROOT);
-        String plFilter2 = "plFilter2".toUpperCase(Locale.ROOT);
+        String plFilter1 = "11";
+        String plFilter2 = "22";
 
         apduServiceInfo.addPollingLoopFilter(plFilter1, true);
         apduServiceInfo.addPollingLoopFilter(plFilter2, false);
@@ -313,8 +313,8 @@ public class ApduServiceInfoTest {
         ApduServiceInfo apduServiceInfo = new ApduServiceInfo(mResolveInfo, true,
                 "", new ArrayList<>(), mDynamicAidGroups, false,
                 0, 0, "", "", "");
-        String plFilter1 = "plFilter1".toUpperCase(Locale.ROOT);
-        String plFilter2 = "plFilter2".toUpperCase(Locale.ROOT);
+        String plFilter1 = "11";
+        String plFilter2 = "22";
 
         apduServiceInfo.addPollingLoopFilter(plFilter1, true);
         apduServiceInfo.addPollingLoopFilter(plFilter2, false);
@@ -330,8 +330,8 @@ public class ApduServiceInfoTest {
         ApduServiceInfo apduServiceInfo = new ApduServiceInfo(mResolveInfo, false,
                 "", new ArrayList<>(), mDynamicAidGroups, false,
                 0, 0, "", "", "");
-        String plFilter1 = "plFilter1".toUpperCase(Locale.ROOT);
-        String plFilter2 = "plFilter2".toUpperCase(Locale.ROOT);
+        String plFilter1 = "11";
+        String plFilter2 = "22";
 
         apduServiceInfo.addPollingLoopFilter(plFilter1, true);
         apduServiceInfo.addPollingLoopFilter(plFilter1, true);
@@ -343,12 +343,26 @@ public class ApduServiceInfoTest {
     }
 
     @Test
+    public void test_onHostService_addPollingLoopFilter_invalidFilters() {
+        ApduServiceInfo apduServiceInfo = new ApduServiceInfo(mResolveInfo, true,
+                "", new ArrayList<>(), mDynamicAidGroups, false,
+                0, 0, "", "", "");
+
+        assertThrows(IllegalArgumentException.class,
+                () -> apduServiceInfo.addPollingLoopFilter("", true));
+        assertThrows(IllegalArgumentException.class,
+                () -> apduServiceInfo.addPollingLoopFilter("notHex", true));
+        assertThrows(IllegalArgumentException.class,
+                () -> apduServiceInfo.addPollingLoopFilter("001", true));
+    }
+
+    @Test
     public void test_offHostService_addPollingLoopPatternFilter() {
         ApduServiceInfo apduServiceInfo = new ApduServiceInfo(mResolveInfo, false,
                 "", new ArrayList<>(), mDynamicAidGroups, false,
                 0, 0, "", "", "");
-        String plFilter1 = "plFilter1".toUpperCase(Locale.ROOT);
-        String plFilter2 = "plFilter2".toUpperCase(Locale.ROOT);
+        String plFilter1 = "11";
+        String plFilter2 = "22";
 
         apduServiceInfo.addPollingLoopPatternFilter(plFilter1, true);
         apduServiceInfo.addPollingLoopPatternFilter(plFilter2, false);
@@ -364,8 +378,8 @@ public class ApduServiceInfoTest {
         ApduServiceInfo apduServiceInfo = new ApduServiceInfo(mResolveInfo, true,
                 "", new ArrayList<>(), mDynamicAidGroups, false,
                 0, 0, "", "", "");
-        String plFilter1 = "plFilter1".toUpperCase(Locale.ROOT);
-        String plFilter2 = "plFilter2".toUpperCase(Locale.ROOT);
+        String plFilter1 = "11";
+        String plFilter2 = "22";
 
         apduServiceInfo.addPollingLoopPatternFilter(plFilter1, true);
         apduServiceInfo.addPollingLoopPatternFilter(plFilter2, false);
@@ -382,8 +396,8 @@ public class ApduServiceInfoTest {
         ApduServiceInfo apduServiceInfo = new ApduServiceInfo(mResolveInfo, false,
                 "", new ArrayList<>(), mDynamicAidGroups, false,
                 0, 0, "", "", "");
-        String plFilter1 = "plFilter1".toUpperCase(Locale.ROOT);
-        String plFilter2 = "plFilter2".toUpperCase(Locale.ROOT);
+        String plFilter1 = "11";
+        String plFilter2 = "22";
 
         apduServiceInfo.addPollingLoopPatternFilter(plFilter1, true);
         apduServiceInfo.addPollingLoopPatternFilter(plFilter1, true);
@@ -401,8 +415,8 @@ public class ApduServiceInfoTest {
         ApduServiceInfo apduServiceInfo = new ApduServiceInfo(mResolveInfo, true,
                 "", new ArrayList<>(), mDynamicAidGroups, false,
                 0, 0, "", "", "");
-        String plFilter1 = "plFilter1".toUpperCase(Locale.ROOT);
-        String plFilter2 = "plFilter2".toUpperCase(Locale.ROOT);
+        String plFilter1 = "11".toUpperCase(Locale.ROOT);
+        String plFilter2 = "22".toUpperCase(Locale.ROOT);
 
         apduServiceInfo.addPollingLoopPatternFilter(plFilter1, true);
         apduServiceInfo.addPollingLoopPatternFilter(plFilter2, false);
@@ -421,8 +435,8 @@ public class ApduServiceInfoTest {
         ApduServiceInfo apduServiceInfo = new ApduServiceInfo(mResolveInfo, true,
                 "", new ArrayList<>(), mDynamicAidGroups, false,
                 0, 0, "", "", "");
-        String plFilter1 = "plFilter1".toUpperCase(Locale.ROOT);
-        String plFilter2 = "plFilter2".toUpperCase(Locale.ROOT);
+        String plFilter1 = "11".toUpperCase(Locale.ROOT);
+        String plFilter2 = "22".toUpperCase(Locale.ROOT);
 
         apduServiceInfo.addPollingLoopPatternFilter(plFilter1, true);
         apduServiceInfo.addPollingLoopPatternFilter(plFilter2, false);
@@ -442,8 +456,8 @@ public class ApduServiceInfoTest {
         ApduServiceInfo apduServiceInfo = new ApduServiceInfo(mResolveInfo, true,
                 "", new ArrayList<>(), mDynamicAidGroups, false,
                 0, 0, "", "", "");
-        String plFilter1 = "plFilter1".toUpperCase(Locale.ROOT);
-        String plFilter2 = "plFilter2".toUpperCase(Locale.ROOT);
+        String plFilter1 = "11".toUpperCase(Locale.ROOT);
+        String plFilter2 = "22".toUpperCase(Locale.ROOT);
 
         apduServiceInfo.addPollingLoopFilter(plFilter1, true);
         apduServiceInfo.addPollingLoopFilter(plFilter2, false);
@@ -466,8 +480,8 @@ public class ApduServiceInfoTest {
         ApduServiceInfo apduServiceInfo = new ApduServiceInfo(mResolveInfo, true,
                 "", new ArrayList<>(), mDynamicAidGroups, false,
                 0, 0, "", "", "");
-        String plFilter1 = "plFilter1".toUpperCase(Locale.ROOT);
-        String plFilter2 = "plFilter2".toUpperCase(Locale.ROOT);
+        String plFilter1 = "11".toUpperCase(Locale.ROOT);
+        String plFilter2 = "22".toUpperCase(Locale.ROOT);
 
         apduServiceInfo.addPollingLoopPatternFilter(plFilter1, true);
         apduServiceInfo.addPollingLoopPatternFilter(plFilter2, false);
@@ -484,6 +498,26 @@ public class ApduServiceInfoTest {
         assertFalse(addedFilters.contains(plFilter1));
         assertTrue(addedFilters.contains(plFilter2));
         assertEquals(1, addedFilters.size());
+    }
+
+    @Test
+    public void test_onHostService_addPollingLoopPatternFilter_invalidFilters() {
+        ApduServiceInfo apduServiceInfo = new ApduServiceInfo(mResolveInfo, true,
+                "", new ArrayList<>(), mDynamicAidGroups, false,
+                0, 0, "", "", "");
+
+        assertThrows(IllegalArgumentException.class,
+                () -> apduServiceInfo.addPollingLoopPatternFilter("", true));
+        assertThrows(IllegalArgumentException.class,
+                () -> apduServiceInfo.addPollingLoopPatternFilter("*", true));
+        assertThrows(IllegalArgumentException.class,
+                () -> apduServiceInfo.addPollingLoopPatternFilter(".*", true));
+        assertThrows(IllegalArgumentException.class,
+                () -> apduServiceInfo.addPollingLoopPatternFilter("..AA", true));
+        assertThrows(IllegalArgumentException.class,
+                () -> apduServiceInfo.addPollingLoopPatternFilter("A?", true));
+        assertThrows(IllegalArgumentException.class,
+                () -> apduServiceInfo.addPollingLoopPatternFilter("notHex", true));
     }
 
     @Test
