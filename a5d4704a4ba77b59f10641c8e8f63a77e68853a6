@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdb0f77e_51340bb4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1949311
+      },
+      "writtenOn": "2025-02-12T00:20:59Z",
+      "side": 1,
+      "message": "Not culprit",
+      "revId": "a5d4704a4ba77b59f10641c8e8f63a77e68853a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
