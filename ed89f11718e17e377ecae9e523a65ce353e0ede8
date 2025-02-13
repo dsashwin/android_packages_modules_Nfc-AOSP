@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a83d41de_538b6766",
+        "filename": "libnfc-nci/src/nfc_vendor_extn/NfcVendorExtn.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 3031218
+      },
+      "writtenOn": "2025-02-13T12:54:05Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "aa3b547d_d8511648",
+      "revId": "ed89f11718e17e377ecae9e523a65ce353e0ede8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d383ebca_6a2a001c",
@@ -69,6 +87,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fd2c5d3_78e202c1",
+        "filename": "libnfc-nci/src/nfc_vendor_extn/NfcVendorExtn.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 3031218
+      },
+      "writtenOn": "2025-02-13T12:54:05Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d383ebca_6a2a001c",
+      "range": {
+        "startLine": 69,
+        "startChar": 4,
+        "endLine": 69,
+        "endChar": 16
+      },
+      "revId": "ed89f11718e17e377ecae9e523a65ce353e0ede8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6dd8a83_49951766",
@@ -82,6 +124,30 @@
       "writtenOn": "2025-02-11T14:49:22Z",
       "side": 1,
       "message": "Why NciData_t::data_len is a pointer ? We cannot update the value in the library anyway as processCmd does not receive it as a pointer.",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 21
+      },
+      "revId": "ed89f11718e17e377ecae9e523a65ce353e0ede8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f82cf3f8_4faf856a",
+        "filename": "libnfc-nci/src/nfc_vendor_extn/include/NfcVendorExtn.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 3031218
+      },
+      "writtenOn": "2025-02-13T12:54:05Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b6dd8a83_49951766",
       "range": {
         "startLine": 55,
         "startChar": 0,
