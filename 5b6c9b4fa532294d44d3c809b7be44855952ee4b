@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7cf3842_8992273d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-02-13T17:48:28Z",
+      "side": 1,
+      "message": "`",
+      "revId": "5b6c9b4fa532294d44d3c809b7be44855952ee4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca7f1b3c_71fa32c7",
@@ -56,6 +73,30 @@
       "side": 1,
       "message": "`gki_utils` is defined as a global variable in nfc_task.cc. And change it into a mock in this test.",
       "parentUuid": "ca7f1b3c_71fa32c7",
+      "range": {
+        "startLine": 41,
+        "startChar": 31,
+        "endLine": 41,
+        "endChar": 40
+      },
+      "revId": "5b6c9b4fa532294d44d3c809b7be44855952ee4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7c47ccf_23dd4f2e",
+        "filename": "libnfc-nci/tests/src/nfc_task_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-02-13T17:48:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3ae0e256_43f95e44",
       "range": {
         "startLine": 41,
         "startChar": 31,
