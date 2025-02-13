@@ -739,16 +739,30 @@ public class NfcService implements DeviceHostListener, ForegroundUtils.Callback 
         }
     }
 
+    List<PollingFrame> mPollingFramesToBeSent = new ArrayList<>();
+    Runnable mPollingLoopsDetectedRunnable = new Runnable() {
+        public void run() {
+            synchronized (mPollingLoopsDetectedRunnable) {
+                List<PollingFrame> frames = mPollingFramesToBeSent;
+                mPollingFramesToBeSent = new ArrayList<>();
+                if (mCardEmulationManager != null) {
+                    mCardEmulationManager.onPollingLoopDetected(new ArrayList<>(frames));
+                }
+            }
+        }
+    };
+
     @Override
     public void onPollingLoopDetected(List<PollingFrame> frames) {
         if (mCardEmulationManager != null
                 && android.nfc.Flags.nfcReadPollingLoop()) {
             if (Flags.postCallbacks()) {
-                mHandler.post(() -> {
-                    if (mCardEmulationManager != null) {
-                        mCardEmulationManager.onPollingLoopDetected(frames);
+                synchronized (mPollingLoopsDetectedRunnable) {
+                    mPollingFramesToBeSent.addAll(frames);
+                    if (!mHandler.hasCallbacks(mPollingLoopsDetectedRunnable)) {
+                        mHandler.post(mPollingLoopsDetectedRunnable);
                     }
-                });
+                }
             } else {
                 mCardEmulationManager.onPollingLoopDetected((frames));
             }
