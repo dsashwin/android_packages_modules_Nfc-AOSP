@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c31af408_5ff63d28",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-02-13T16:51:45Z",
+      "side": 1,
+      "message": "These are existing errors, not new ones in this CL.",
+      "parentUuid": "963cfe66_8b333ca9",
+      "revId": "e8b36d8e3c3c83b0a44e2b6f1dc3bd645321043a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f052fc4_50ab1220",
@@ -31,6 +49,54 @@
       "writtenOn": "2025-02-13T07:55:26Z",
       "side": 1,
       "message": "Somehow this DBG flag setting is not the same as other files?\n\n\n\n```suggestion\n    static final boolean DBG \u003d NfcProperties.debug_enabled().orElse(true);\n```",
+      "range": {
+        "startLine": 39,
+        "startChar": 31,
+        "endLine": 39,
+        "endChar": 95
+      },
+      "revId": "e8b36d8e3c3c83b0a44e2b6f1dc3bd645321043a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1208c1cd_09c1f76d",
+        "filename": "NfcNci/src/com/android/nfc/cardemulation/RoutingOptionManager.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-02-13T16:51:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f052fc4_50ab1220",
+      "range": {
+        "startLine": 39,
+        "startChar": 31,
+        "endLine": 39,
+        "endChar": 95
+      },
+      "revId": "e8b36d8e3c3c83b0a44e2b6f1dc3bd645321043a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ae0da3b_4116af4c",
+        "filename": "NfcNci/src/com/android/nfc/cardemulation/RoutingOptionManager.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-02-13T16:51:45Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "9f052fc4_50ab1220",
       "range": {
         "startLine": 39,
         "startChar": 31,
