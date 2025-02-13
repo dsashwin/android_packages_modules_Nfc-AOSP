@@ -16,6 +16,23 @@
       "message": "Could you please help me review?",
       "revId": "c01b67af4f3feadc95a28fe6aa69bbc06dd3714c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1ffd07c_0aa21cf1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1306902
+      },
+      "writtenOn": "2025-02-13T03:41:32Z",
+      "side": 1,
+      "message": "verified with NFC ON/OFF and kill HAL process.",
+      "revId": "c01b67af4f3feadc95a28fe6aa69bbc06dd3714c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
