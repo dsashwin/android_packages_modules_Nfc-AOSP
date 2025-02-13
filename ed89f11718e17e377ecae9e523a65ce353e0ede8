@@ -111,6 +111,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26abbf38_f8a9a26e",
+        "filename": "libnfc-nci/src/nfc_vendor_extn/NfcVendorExtn.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1381061
+      },
+      "writtenOn": "2025-02-13T13:08:50Z",
+      "side": 1,
+      "message": "Thank you ! I had in mind this return value could propagate as NfcExtn_LibInit() return value as well (i.e. NfcExtn_LibInit could return a bool) so NfcExtn_LibSetup() would return false in case fp_extn_init returns false; this way no further calls to the library will be made if the init failed. But the error can be also managed in the library itself if you prefer, it is ok.",
+      "parentUuid": "5fd2c5d3_78e202c1",
+      "range": {
+        "startLine": 69,
+        "startChar": 4,
+        "endLine": 69,
+        "endChar": 16
+      },
+      "revId": "ed89f11718e17e377ecae9e523a65ce353e0ede8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6dd8a83_49951766",
