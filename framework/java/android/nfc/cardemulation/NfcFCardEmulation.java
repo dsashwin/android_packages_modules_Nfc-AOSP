@@ -266,6 +266,7 @@ public final class NfcFCardEmulation {
         if (service == null || nfcid2 == null) {
             throw new NullPointerException("service or nfcid2 is null");
         }
+
         try {
             return sService.setNfcid2ForService(mContext.getUser().getIdentifier(),
                     service, nfcid2);
