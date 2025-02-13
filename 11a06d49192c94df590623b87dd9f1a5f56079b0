@@ -16,6 +16,24 @@
       "message": "Checkstyle ends with 22 errors.\n    Running Checkstyle on fd62412b9bf33d8f255303fc7dd96b0ebaf45c2c commit\n    ERRORS:\n      [platform/packages/modules/Nfc] NfcNci/src/com/android/nfc/handover/HandoverDataParser.java:281:63: \u0027+\u0027 should be on a new line.\n      [platform/packages/modules/Nfc] NfcNci/src/com/android/nfc/handover/HandoverDataParser.java:282:21: \u0027toAnonymizedAddress\u0027 has incorrect indentation level 20, expected level should be 24.\n      [platform/packages/modules/Nfc] NfcNci/src/com/android/nfc/handover/HandoverDataParser.java:282:76: \u0027+\u0027 should be on a new line.\n      [platform/packages/modules/Nfc] NfcNci/src/com/android/nfc/handover/HandoverDataParser.java:283:21: \u0027\"]-\u003e[\"\u0027 has incorrect indentation level 20, expected level should be 24.",
       "revId": "11a06d49192c94df590623b87dd9f1a5f56079b0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c195c9e_6bfd6b81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3601933
+      },
+      "writtenOn": "2025-02-13T08:58:54Z",
+      "side": 1,
+      "message": "Dear,\ndone, 🙏.",
+      "parentUuid": "d1e678ce_66af2bdc",
+      "revId": "11a06d49192c94df590623b87dd9f1a5f56079b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
