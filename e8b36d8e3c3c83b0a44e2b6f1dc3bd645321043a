@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "963cfe66_8b333ca9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1306902
+      },
+      "writtenOn": "2025-02-13T07:06:53Z",
+      "side": 1,
+      "message": "[FAILED] checkstyle_hook hook\n    Checkstyle ends with 79 errors.\n    Running Checkstyle on 74679f4f1155982a551229ccd5849d10a319479a commit\n    ERRORS:\n      [platform/packages/modules/Nfc] NfcNci/src/com/android/nfc/cardemulation/RegisteredServicesCache.java:25:8: Unused import: android.annotation.TargetApi. Use Ctrl+Shift+O (Eclipse) or Ctrl+Alt+O (Intellij) to sort imports\n      [platform/packages/modules/Nfc] NfcNci/src/com/android/nfc/cardemulation/RegisteredServicesCache.java:26:1: Wrong order for android.annotation.FlaggedApi import. Use Ctrl+Shift+O (Eclipse) or Ctrl+Alt+O (Intellij) to sort imports. https://source.android.com/setup/code-style#order-import-statements\n      [platform/packages/modules/Nfc] NfcNci/src/com/android/nfc/cardemulation/RegisteredServicesCache.java:61:1: Wrong order for com.android.nfc.NfcInjector import. Use Ctrl+Shift+O (Eclipse) or Ctrl+Alt+O (Intellij) to sort imports. https://source.android.com/setup/code-style#order-import-statements\n      [platform/packages/modules/Nfc] NfcNci/src/com/android/nfc/cardemulation/RegisteredServicesCache.java:79:8: Unused import: java.util.Comparator. Use Ctrl+Shift+O (Eclipse) or Ctrl+Alt+O (Intellij) to sort imports\n      [platform/packages/modules/Nfc] NfcNci/src/com/android/nfc/cardemulation/RegisteredServicesCache.java:81:8: Unused import: java.util.HashSet. Use Ctrl+Shift+O (Eclipse) or Ctrl+Alt+O (Intellij) to sort imports\n      [platform/packages/modules/Nfc] NfcNci/src/com/android/nfc/cardemulation/RegisteredServicesCache.java:85:8: Unused import: java.util.Set. Use Ctrl+Shift+O (Eclipse) or Ctrl+Alt+O (Intellij) to sort imports\n      [platform/packages/modules/Nfc] NfcNci/src/com/android/nfc/cardemulation/RegisteredServicesCache.java:86:8: Unused import: java.util.TreeSet. Use Ctrl+Shift+O (Eclipse) or Ctrl+Alt+O (Intellij) to sort imports\n      [platform/packages/modules/Nfc] NfcNci/src/com/android/nfc/cardemulation/RegisteredServicesCache.java:88:8: Unused import: java.util.regex.Pattern. Use Ctrl+Shift+O (Eclipse) or Ctrl+Alt+O (Intellij) to sort imports\n    WARNINGS:\n      [platform/packages/modules/Nfc] NfcNci/nci/src/com/android/nfc/dhimpl/NativeNfcManager.java:86:5: Missing a Javadoc comment.\n      [platform/packages/modules/Nfc] NfcNci/src/com/android/nfc/cardemulation/RoutingOptionManager.java:148:5: Missing a Javadoc comment.",
+      "revId": "e8b36d8e3c3c83b0a44e2b6f1dc3bd645321043a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
