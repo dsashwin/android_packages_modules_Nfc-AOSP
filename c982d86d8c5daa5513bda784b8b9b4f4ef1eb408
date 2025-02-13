@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88a3a4e2_8fa1e819",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-02-13T21:22:53Z",
+      "side": 1,
+      "message": "error: packages/modules/Nfc/tests/cts/hostsidetests/multidevices/Android.bp:38:1: \"CtsNfcHceMultiDeviceTestCases\" depends on undefined module \"NfcReaderTestApp\".",
+      "revId": "c982d86d8c5daa5513bda784b8b9b4f4ef1eb408",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
