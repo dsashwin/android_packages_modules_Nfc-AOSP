@@ -16,6 +16,29 @@
       "message": "Dear George \u0026 Roshan,\n\nPlease help review in your spare time, thanks and best wishes,♪(･ω･)ﾉ.",
       "revId": "7c7074c3c16e6193f035f6e548a6d071a4142d30",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edb909d8_1b5903e2",
+        "filename": "NfcNci/src/com/android/nfc/cardemulation/WalletRoleObserver.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1306902
+      },
+      "writtenOn": "2025-02-14T07:21:43Z",
+      "side": 1,
+      "message": "ERRORS:\n      [platform/packages/modules/Nfc] NfcNci/src/com/android/nfc/cardemulation/WalletRoleObserver.java:31:1: Wrong order for android.sysprop.NfcProperties import. Use Ctrl+Shift+O (Eclipse) or Ctrl+Alt+O (Intellij) to sort imports. https://source.android.com/setup/code-style#order-import-statements\n\n```suggestion\nimport android.sysprop.NfcProperties;\nimport android.util.Log;\n```",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 37
+      },
+      "revId": "7c7074c3c16e6193f035f6e548a6d071a4142d30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
