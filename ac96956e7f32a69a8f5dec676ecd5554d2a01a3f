@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "354933dc_6eb92003",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-02-14T16:21:42Z",
+      "side": 1,
+      "message": "a",
+      "revId": "ac96956e7f32a69a8f5dec676ecd5554d2a01a3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2444f31b_138d65e6",
+        "filename": "NfcNci/src/com/android/nfc/NfcInjector.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-02-14T16:21:42Z",
+      "side": 1,
+      "message": "Let\u0027s add this logic outside. I think we already check isInProvisionMode() in other places where we use isDeviceLocked. Are we missing the check in some path?",
+      "range": {
+        "startLine": 341,
+        "startChar": 16,
+        "endLine": 341,
+        "endChar": 35
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bb1e1d01_e93ccd1b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "NfcNci/src/com/android/nfc/NfcInjector.java",
+              "range": {
+                "startLine": 341,
+                "startChar": 0,
+                "endLine": 343,
+                "endChar": 0
+              },
+              "replacement": "        return (android.app.Flags.deviceUnlockListener() \u0026\u0026 Flags.useDeviceLockListener())\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ac96956e7f32a69a8f5dec676ecd5554d2a01a3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
