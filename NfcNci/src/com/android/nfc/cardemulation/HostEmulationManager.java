@@ -69,6 +69,7 @@ import com.android.nfc.NfcStatsLog;
 import com.android.nfc.PerfettoTrigger;
 import com.android.nfc.cardemulation.RegisteredAidCache.AidResolveInfo;
 import com.android.nfc.cardemulation.util.StatsdUtils;
+import com.android.nfc.cardemulation.util.StatsdUtilsContext;
 import com.android.nfc.flags.Flags;
 import com.android.nfc.proto.NfcEventProto;
 
@@ -299,7 +300,8 @@ public class HostEmulationManager {
 
     public HostEmulationManager(Context context, Looper looper, RegisteredAidCache aidCache,
             NfcInjector nfcInjector) {
-        this(context, looper, aidCache, new StatsdUtils(StatsdUtils.SE_NAME_HCE), nfcInjector);
+        this(context, looper, aidCache, new StatsdUtils(StatsdUtils.SE_NAME_HCE,
+            nfcInjector.getStatsdUtilsContext()), nfcInjector);
     }
 
     @VisibleForTesting
@@ -587,6 +589,8 @@ public class HostEmulationManager {
                             }
                         }
                         if (serviceInfo.getShouldAutoTransact(dataStr)) {
+                            mStatsdUtils.setNextObserveModeTriggerSource(
+                                StatsdUtils.TRIGGER_SOURCE_AUTO_TRANSACT);
                             allowOneTransaction();
                             pollingFrame.setTriggeredAutoTransact(true);
                         }
