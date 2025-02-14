@@ -39,6 +39,30 @@
       },
       "revId": "7c7074c3c16e6193f035f6e548a6d071a4142d30",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf223c3f_737f574f",
+        "filename": "NfcNci/src/com/android/nfc/cardemulation/WalletRoleObserver.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 3601933
+      },
+      "writtenOn": "2025-02-14T07:27:04Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "edb909d8_1b5903e2",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 37
+      },
+      "revId": "7c7074c3c16e6193f035f6e548a6d071a4142d30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
