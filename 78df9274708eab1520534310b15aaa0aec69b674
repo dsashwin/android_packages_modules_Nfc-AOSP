@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "380f04dc_89086b3c",
+        "filename": "tests/cts/hostsidetests/multidevices/cts_nfc_hce_multi_device_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1978537
+      },
+      "writtenOn": "2025-02-14T17:00:49Z",
+      "side": 1,
+      "message": "nit: remove these parenthecies",
+      "fixSuggestions": [
+        {
+          "fixId": "36825451_9559c772",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tests/cts/hostsidetests/multidevices/cts_nfc_hce_multi_device_test.py",
+              "range": {
+                "startLine": 252,
+                "startChar": 0,
+                "endLine": 255,
+                "endChar": 0
+              },
+              "replacement": "            if not self.emulator.nfc_emulator.isNfcHceSupported():\n"
+            }
+          ]
+        }
+      ],
+      "revId": "78df9274708eab1520534310b15aaa0aec69b674",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
