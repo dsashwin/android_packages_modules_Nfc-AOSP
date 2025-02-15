@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5e30955_44d8a8ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3671816
+      },
+      "writtenOn": "2025-02-15T18:19:37Z",
+      "side": 1,
+      "message": "This one needs to be updated by adding a `HostNfcFService`, as devices without a FeliCa secure element won\u0027t feature a selectable-by-default NFC-F app, which would cause this test to fail (as there would be nothing to select, thus checking that bypass works).",
+      "revId": "72bccc468baf8c012f62ba1252d43943860f8285",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
