@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50d263f8_8aec0bab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3671816
+      },
+      "writtenOn": "2025-02-15T17:56:52Z",
+      "side": 1,
+      "message": "This CL allows vendor_specific_gain test to detect up to 2 power level decreases throughout the test before failure (out of 5 steps up for A,B,F \u003d 15).\n\nWhen testing on my P7, I was unable to replicate the original issue (100+ runs) unless my test device was manually tampered with (brought away from the reader during the test).",
+      "revId": "c95d32bc7b8985db0720611e10a5a2c5fe157543",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
