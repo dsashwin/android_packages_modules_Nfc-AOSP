@@ -466,6 +466,11 @@ public final class NfcFCardEmulation {
 
     void recoverService() {
         NfcAdapter adapter = NfcAdapter.getDefaultAdapter(mContext);
+        if (adapter == null) {
+            Log.e(TAG, "adapter for given specific context is null, set sService to null.");
+            sService = null;
+            return;
+        }
         sService = adapter.getNfcFCardEmulationService();
     }
 
