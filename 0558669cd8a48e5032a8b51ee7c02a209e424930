@@ -1,0 +1,131 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58059ce6_9c1a5c77",
+        "filename": "NfcNci/nci/jni/RoutingManager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1380,
+      "author": {
+        "id": 1328430
+      },
+      "writtenOn": "2025-02-17T08:41:36Z",
+      "side": 1,
+      "message": "do you need to add below two lines to prevent waiting in line#211?\n    routingManager.mReceivedEeInfo \u003d true;\n    routingManager.mEeInfoEvent.notifyOne();",
+      "range": {
+        "startLine": 1370,
+        "startChar": 4,
+        "endLine": 1380,
+        "endChar": 12
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "33b8a9c5_0ba504ac",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "NfcNci/nci/jni/RoutingManager.cpp",
+              "range": {
+                "startLine": 1380,
+                "startChar": 0,
+                "endLine": 1380,
+                "endChar": 0
+              },
+              "replacement": "      routingManager.mReceivedEeInfo \u003d true;\n      routingManager.mEeInfoEvent.notifyOne();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0558669cd8a48e5032a8b51ee7c02a209e424930",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f428cdb_6e346392",
+        "filename": "libnfc-nci/src/include/nfc_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1328430
+      },
+      "writtenOn": "2025-02-17T08:41:36Z",
+      "side": 1,
+      "message": "could you move these two configs to line#48 since they are configs in libnfc-nci.conf?",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 78
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7effe833_a7fc6c95",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "libnfc-nci/src/include/nfc_config.h",
+              "range": {
+                "startLine": 49,
+                "startChar": 0,
+                "endLine": 49,
+                "endChar": 0
+              },
+              "replacement": "#define NAME_EUICC_MEP_MODE \"EUICC_MEP_MODE\"\n#define NAME_NFCEE_EVENT_RF_DISCOVERY_OPTION \"NFCEE_EVENT_RF_DISCOVERY_OPTION\"\n"
+            },
+            {
+              "path": "libnfc-nci/src/include/nfc_config.h",
+              "range": {
+                "startLine": 73,
+                "startChar": 0,
+                "endLine": 75,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "0558669cd8a48e5032a8b51ee7c02a209e424930",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dad022b1_30960c24",
+        "filename": "libnfc-nci/src/nfa/include/nfa_ee_api.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1328430
+      },
+      "writtenOn": "2025-02-17T08:41:36Z",
+      "side": 1,
+      "message": "could you align the naming with other events maybe NFA_EE_ENABLED_EVT?",
+      "fixSuggestions": [
+        {
+          "fixId": "2d99888a_6509d3de",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "libnfc-nci/src/nfa/include/nfa_ee_api.h",
+              "range": {
+                "startLine": 72,
+                "startChar": 0,
+                "endLine": 73,
+                "endChar": 0
+              },
+              "replacement": "  NFA_EE_ENABLED_EVT,        /* NFCEE EEs after active EE */\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0558669cd8a48e5032a8b51ee7c02a209e424930",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
