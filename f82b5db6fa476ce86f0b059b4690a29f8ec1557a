@@ -103,6 +103,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a9ad3f77_e5c0346a",
+        "filename": "NfcNci/nci/jni/RoutingManager.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1328430
+      },
+      "writtenOn": "2025-02-17T08:58:40Z",
+      "side": 1,
+      "message": "could below part NFA_EeGetMepInfo be skipped when mEuiccMepMode is 0?",
+      "parentUuid": "675acc02_00dfdd7c",
+      "range": {
+        "startLine": 259,
+        "startChar": 21,
+        "endLine": 259,
+        "endChar": 31
+      },
+      "revId": "f82b5db6fa476ce86f0b059b4690a29f8ec1557a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4762a715_059007b3",
         "filename": "libnfc-nci/src/include/nci_defs.h",
         "patchSetId": 5
