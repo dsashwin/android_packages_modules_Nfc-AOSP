@@ -61,8 +61,11 @@ void nfa_t4tnfcee_init(void) {
       nfa_t4tnfcee_cb.t4tnfcee_state = NFA_T4TNFCEE_STATE_DISABLED;
       /* register message handler on NFA SYS */
       nfa_sys_register(NFA_ID_T4TNFCEE, &nfa_t4tnfcee_sys_reg);
+      nfa_t4tnfcee_cb.ndefEmulationConfig = true;
+      return;
     }
   }
+  nfa_t4tnfcee_cb.ndefEmulationConfig = false;
 }
 
 /*******************************************************************************
@@ -135,6 +138,11 @@ void nfa_t4tnfcee_info_cback(tNFA_EE_EVT event, tNFA_EE_CBACK_DATA* p_data) {
   LOG(DEBUG) << StringPrintf("%s event: %x", __func__, event);
   int defaultNdefNfcee =
       NfcConfig::getUnsigned(NAME_DEFAULT_NDEF_NFCEE_ROUTE, 0x10);
+  if (!nfa_t4tnfcee_is_config()) {
+    LOG(DEBUG) << StringPrintf("%s: T4 NFCEE is not configured, but enabled",
+                               __func__);
+    return;
+  }
   switch (event) {
     case NFA_EE_DISCOVER_EVT:
       if (nfa_t4tnfcee_cb.t4tnfcee_state == NFA_T4TNFCEE_STATE_DISABLED) {
@@ -348,3 +356,14 @@ bool NFA_T4tNfcEeIsProcessing(void) {
 bool NFA_T4tNfcEeIsEmulationSupported(void) {
   return nfa_t4tnfcee_cb.ndefEmulationSupport;
 }
+
+/*******************************************************************************
+**
+** Function         nfa_t4tnfcee_is_config
+**
+** Description      Indicates if T4t NDEF Nfcee emulation is configured or not
+**
+** Returns          true if supported else false
+**
+*******************************************************************************/
+bool nfa_t4tnfcee_is_config() { return nfa_t4tnfcee_cb.ndefEmulationConfig; }
