@@ -33,6 +33,7 @@
 #include "nfa_ee_int.h"
 #include "nfa_hci_int.h"
 #include "nfa_nfcee_int.h"
+#include "nfa_sys_int.h"
 #include "nfc_int.h"
 #include "nfc_config.h"
 
@@ -2154,6 +2155,17 @@ void nfa_ee_nci_disc_ntf(tNFA_EE_MSG* p_data) {
       p_info->ee_handle = (tNFA_HANDLE)p_cb->nfcee_id;
       p_info->ee_status = p_cb->ee_status;
       nfa_ee_report_event(p_cb->p_ee_cback, NFA_EE_DISCOVER_EVT, &evt_data);
+    }
+
+    // If all have been received, NDEF-NFCEE configured but no
+    // NFCEE_DISCOVer_NTF received
+    if (nfa_ee_cb.num_ee_expecting == 0) {
+      if (nfa_t4tnfcee_is_config() && !nfa_t4tnfcee_is_enabled()) {
+        LOG(WARNING) << StringPrintf(
+            "%s: NDEF-NFCEE config but not enabled in FW, resetting flag",
+            __func__);
+        nfa_sys_cb.enable_cplt_mask &= ~(0x0001 << NFA_ID_T4TNFCEE);
+      }
     }
 
     if ((nfa_ee_cb.p_ee_disc_cback == nullptr) && (notify_new_ee == true)) {
