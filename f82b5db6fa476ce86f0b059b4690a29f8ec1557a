@@ -1,0 +1,167 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97b37bdb_829d76e7",
+        "filename": "NfcNci/nci/jni/HciEventManager.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1328430
+      },
+      "writtenOn": "2025-02-17T07:41:16Z",
+      "side": 1,
+      "message": "there is the same checking in line#183.",
+      "fixSuggestions": [
+        {
+          "fixId": "abc87cda_10a9e6c7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "NfcNci/nci/jni/HciEventManager.cpp",
+              "range": {
+                "startLine": 151,
+                "startChar": 0,
+                "endLine": 154,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "f82b5db6fa476ce86f0b059b4690a29f8ec1557a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76b35740_0ed0932a",
+        "filename": "NfcNci/nci/jni/RoutingManager.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1328430
+      },
+      "writtenOn": "2025-02-17T07:41:16Z",
+      "side": 1,
+      "message": "actualNbEe",
+      "range": {
+        "startLine": 259,
+        "startChar": 21,
+        "endLine": 259,
+        "endChar": 31
+      },
+      "revId": "f82b5db6fa476ce86f0b059b4690a29f8ec1557a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4762a715_059007b3",
+        "filename": "libnfc-nci/src/include/nci_defs.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1328430
+      },
+      "writtenOn": "2025-02-17T07:41:16Z",
+      "side": 1,
+      "message": "is this ST propietary status code?",
+      "range": {
+        "startLine": 346,
+        "startChar": 0,
+        "endLine": 346,
+        "endChar": 39
+      },
+      "revId": "f82b5db6fa476ce86f0b059b4690a29f8ec1557a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f107e3e5_e1295dd3",
+        "filename": "libnfc-nci/src/nfa/ee/nfa_ee_api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1328430
+      },
+      "writtenOn": "2025-02-17T07:41:16Z",
+      "side": 1,
+      "message": "does NFA_EE_STATUS_REMOVED need to be included in the checking?",
+      "range": {
+        "startLine": 192,
+        "startChar": 8,
+        "endLine": 192,
+        "endChar": 53
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c1ff2981_86bb36d1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "libnfc-nci/src/nfa/ee/nfa_ee_api.cc",
+              "range": {
+                "startLine": 192,
+                "startChar": 0,
+                "endLine": 193,
+                "endChar": 0
+              },
+              "replacement": "    if ((p_cb-\u003eee_status \u0026 NFA_EE_STATUS_INT_MASK)\n        || (p_cb-\u003eee_status \u003d\u003d NFA_EE_STATUS_REMOVED)) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f82b5db6fa476ce86f0b059b4690a29f8ec1557a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07c6d689_2f09a084",
+        "filename": "libnfc-nci/src/nfa/hci/nfa_hci_act.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1760,
+      "author": {
+        "id": 1328430
+      },
+      "writtenOn": "2025-02-17T07:41:16Z",
+      "side": 1,
+      "message": "if local_gate id is not NFA_HCI_CONNECTIVITY_GATE, is it still ok to use nfa_hci_handle_connectivity_gate_pkt just because pipe_id is included in NAME_OFF_HOST_SIM_PIPE_IDS.",
+      "range": {
+        "startLine": 1759,
+        "startChar": 4,
+        "endLine": 1760,
+        "endChar": 67
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "28f9aa97_d1d1e24d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "libnfc-nci/src/nfa/hci/nfa_hci_act.cc",
+              "range": {
+                "startLine": 1750,
+                "startChar": 0,
+                "endLine": 1752,
+                "endChar": 0
+              },
+              "replacement": "  if (nfa_hciu_check_sim_pipe_ids(pipe_id)) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f82b5db6fa476ce86f0b059b4690a29f8ec1557a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
