@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3bc1334c_4f22cce4",
+        "filename": "NfcNci/nci/jni/HciEventManager.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1153044
+      },
+      "writtenOn": "2025-02-17T08:20:51Z",
+      "side": 1,
+      "message": "I made a change, but the idea is not to have warnings logged for no reason: all HCI events will be returned to this callback as this class called NFA_HciRegister(). We will get an \"invalid event message\" a lot of times",
+      "parentUuid": "97b37bdb_829d76e7",
+      "revId": "f82b5db6fa476ce86f0b059b4690a29f8ec1557a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "76b35740_0ed0932a",
         "filename": "NfcNci/nci/jni/RoutingManager.cpp",
         "patchSetId": 5
@@ -49,6 +67,30 @@
       "writtenOn": "2025-02-17T07:41:16Z",
       "side": 1,
       "message": "actualNbEe",
+      "range": {
+        "startLine": 259,
+        "startChar": 21,
+        "endLine": 259,
+        "endChar": 31
+      },
+      "revId": "f82b5db6fa476ce86f0b059b4690a29f8ec1557a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "675acc02_00dfdd7c",
+        "filename": "NfcNci/nci/jni/RoutingManager.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1153044
+      },
+      "writtenOn": "2025-02-17T08:20:51Z",
+      "side": 1,
+      "message": "I think MAX_NUM_EE should be used here to reset the whole structure, as it is done before calling NFA_EeGetInfo()",
+      "parentUuid": "76b35740_0ed0932a",
       "range": {
         "startLine": 259,
         "startChar": 21,
@@ -160,6 +202,30 @@
           ]
         }
       ],
+      "revId": "f82b5db6fa476ce86f0b059b4690a29f8ec1557a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db8b4939_c04473c5",
+        "filename": "libnfc-nci/src/nfa/hci/nfa_hci_act.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1760,
+      "author": {
+        "id": 1153044
+      },
+      "writtenOn": "2025-02-17T08:20:51Z",
+      "side": 1,
+      "message": "My understanding is that NAME_OFF_HOST_SIMS_PIPE_IDS will only contain the ids of connectivity pipes for the SIMs present.",
+      "parentUuid": "07c6d689_2f09a084",
+      "range": {
+        "startLine": 1759,
+        "startChar": 4,
+        "endLine": 1760,
+        "endChar": 67
+      },
       "revId": "f82b5db6fa476ce86f0b059b4690a29f8ec1557a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
