@@ -1202,9 +1202,7 @@ public class HostEmulationManager {
             mState = STATE_POLLING_LOOP;
         }
         if (nfcHceLatencyEvents()) {
-            int cookie = generateApduAckCookie();
-            msg.arg1 = cookie;
-            Trace.beginAsyncSection(EVENT_POLLING_FRAMES, cookie);
+            Trace.beginAsyncSection(EVENT_POLLING_FRAMES, generateApduAckCookie());
         }
         try {
             mActiveService.send(msg);
