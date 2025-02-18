@@ -16,7 +16,6 @@
 
 package com.android.nfc.handover;
 
-
 import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
@@ -60,10 +59,9 @@ public class HandoverDataParserTest {
     @Before
     public void setUp() {
         MockitoAnnotations.initMocks(this);
-        when(mNdefMessage.getRecords()).thenReturn(new NdefRecord[]{mNdefRecord});
-        byte[] macAddress =
-                new byte[]{(byte) 0x01, (byte) 0x23, (byte) 0x45, (byte) 0x67, (byte) 0x89,
-                        (byte) 0xAB};
+        when(mNdefMessage.getRecords()).thenReturn(new NdefRecord[] { mNdefRecord });
+        byte[] macAddress = new byte[] { (byte) 0x01, (byte) 0x23, (byte) 0x45, (byte) 0x67, (byte) 0x89,
+                (byte) 0xAB };
         when(mBluetoothAdapter.getRemoteDevice(macAddress)).thenReturn(mBluetoothDevice);
         mHandoverDataParser = new HandoverDataParser(mBluetoothAdapter) {
             @Override
@@ -110,8 +108,7 @@ public class HandoverDataParserTest {
 
     @Test
     public void testCreateHandoverSelectRecord() {
-        NdefRecord alternateCarrier = mHandoverDataParser.createBluetoothAlternateCarrierRecord
-                (true);
+        NdefRecord alternateCarrier = mHandoverDataParser.createBluetoothAlternateCarrierRecord(true);
         NdefRecord result = mHandoverDataParser.createHandoverSelectRecord(alternateCarrier);
         byte[] payload = result.getPayload();
         assertNotNull(result);
@@ -120,9 +117,8 @@ public class HandoverDataParserTest {
 
     @Test
     public void testParseNokiaValidPayload() {
-        byte[] macAddress =
-                new byte[]{(byte) 0x01, (byte) 0x23, (byte) 0x45, (byte) 0x67, (byte) 0x89,
-                        (byte) 0xAB};
+        byte[] macAddress = new byte[] { (byte) 0x01, (byte) 0x23, (byte) 0x45, (byte) 0x67, (byte) 0x89,
+                (byte) 0xAB };
         String deviceName = "NokiaDevice";
         ByteBuffer payload = ByteBuffer.allocate(30);
         payload.put((byte) 0);
@@ -139,7 +135,7 @@ public class HandoverDataParserTest {
 
     @Test
     public void testParseNokiaWithInvalidBluetoothAddress() {
-        byte[] invalidMacAddress = new byte[]{(byte) 0xFF};
+        byte[] invalidMacAddress = new byte[] { (byte) 0xFF };
         ByteBuffer payload = ByteBuffer.allocate(24);
         payload.put((byte) 0x00);
         payload.put(invalidMacAddress);
@@ -163,9 +159,8 @@ public class HandoverDataParserTest {
 
     @Test
     public void testParseBtOobValidShortName() {
-        byte[] macAddress =
-                new byte[]{(byte) 0x01, (byte) 0x23, (byte) 0x45, (byte) 0x67, (byte) 0x89,
-                        (byte) 0xAB};
+        byte[] macAddress = new byte[] { (byte) 0x01, (byte) 0x23, (byte) 0x45, (byte) 0x67, (byte) 0x89,
+                (byte) 0xAB };
         String deviceName = "TestDevice";
         ByteBuffer payload = ByteBuffer.allocate(20);
         payload.put((byte) 0x00);
@@ -206,9 +201,8 @@ public class HandoverDataParserTest {
 
     @Test
     public void testParseBtOobWithLongLocalName() {
-        byte[] macAddress =
-                new byte[]{(byte) 0x01, (byte) 0x23, (byte) 0x45, (byte) 0x67, (byte) 0x89,
-                        (byte) 0xAB};
+        byte[] macAddress = new byte[] { (byte) 0x01, (byte) 0x23, (byte) 0x45, (byte) 0x67, (byte) 0x89,
+                (byte) 0xAB };
         String deviceName = "TestLongDeviceName";
         ByteBuffer payload = ByteBuffer.allocate(30);
         payload.put((byte) 0x00);
@@ -226,9 +220,8 @@ public class HandoverDataParserTest {
 
     @Test
     public void testParseBtOobWith16BitUuidsPartial() {
-        byte[] macAddress =
-                new byte[]{(byte) 0x01, (byte) 0x23, (byte) 0x45, (byte) 0x67, (byte) 0x89,
-                        (byte) 0xAB};
+        byte[] macAddress = new byte[] { (byte) 0x01, (byte) 0x23, (byte) 0x45, (byte) 0x67, (byte) 0x89,
+                (byte) 0xAB };
         ByteBuffer payload = ByteBuffer.allocate(20);
         payload.put((byte) 0x00);
         payload.put((byte) 0x00);
@@ -247,9 +240,8 @@ public class HandoverDataParserTest {
 
     @Test
     public void testParseBtOobWithClassOfDevice() {
-        byte[] macAddress =
-                new byte[]{(byte) 0x01, (byte) 0x23, (byte) 0x45, (byte) 0x67, (byte) 0x89,
-                        (byte) 0xAB};
+        byte[] macAddress = new byte[] { (byte) 0x01, (byte) 0x23, (byte) 0x45, (byte) 0x67, (byte) 0x89,
+                (byte) 0xAB };
         ByteBuffer payload = ByteBuffer.allocate(20);
         payload.put((byte) 0x00);
         payload.put((byte) 0x00);
@@ -268,9 +260,8 @@ public class HandoverDataParserTest {
 
     @Test
     public void testParseBtOobWithUnknownType() {
-        byte[] macAddress =
-                new byte[]{(byte) 0x01, (byte) 0x23, (byte) 0x45, (byte) 0x67, (byte) 0x89,
-                        (byte) 0xAB};
+        byte[] macAddress = new byte[] { (byte) 0x01, (byte) 0x23, (byte) 0x45, (byte) 0x67, (byte) 0x89,
+                (byte) 0xAB };
         ByteBuffer payload = ByteBuffer.allocate(20);
         payload.put((byte) 0x00);
         payload.put((byte) 0x00);
@@ -316,7 +307,7 @@ public class HandoverDataParserTest {
         when(mNdefRecord.getType()).thenReturn("application/vnd.bluetooth.ep.oob"
                 .getBytes(StandardCharsets.US_ASCII));
         when(mNdefRecord.getPayload()).thenReturn(btPayload().array());
-        when(mNdefRecord.getId()).thenReturn(new byte[]{0x10});
+        when(mNdefRecord.getId()).thenReturn(new byte[] { 0x10 });
         BluetoothHandoverData result = mHandoverDataParser.parseBluetooth(mNdefMessage);
         assertNotNull(result);
     }
@@ -334,9 +325,8 @@ public class HandoverDataParserTest {
 
     @Test
     public void testParseBluetoothWithNokiaRecord() {
-        byte[] macAddress =
-                new byte[]{(byte) 0x01, (byte) 0x23, (byte) 0x45, (byte) 0x67, (byte) 0x89,
-                        (byte) 0xAB};
+        byte[] macAddress = new byte[] { (byte) 0x01, (byte) 0x23, (byte) 0x45, (byte) 0x67, (byte) 0x89,
+                (byte) 0xAB };
         String deviceName = "NokiaDevice";
         ByteBuffer payload = ByteBuffer.allocate(30);
         payload.put((byte) 0);
@@ -360,7 +350,7 @@ public class HandoverDataParserTest {
     @Test
     public void testParseBluetoothWithUnknownType() {
         when(mNdefRecord.getTnf()).thenReturn(NdefRecord.TNF_MIME_MEDIA);
-        when(mNdefRecord.getType()).thenReturn(new byte[]{0x03, 0x04});
+        when(mNdefRecord.getType()).thenReturn(new byte[] { 0x03, 0x04 });
         BluetoothHandoverData result = mockHandoverDataParser.parseBluetooth(mNdefMessage);
         verify(mockHandoverDataParser, never()).parseBtOob(any(ByteBuffer.class));
         verify(mockHandoverDataParser, never()).parseBleOob(any(ByteBuffer.class));
@@ -376,7 +366,7 @@ public class HandoverDataParserTest {
         when(mNdefRecord.getType()).thenReturn("application/vnd.bluetooth.ep.oob"
                 .getBytes(StandardCharsets.US_ASCII));
         when(mNdefRecord.getPayload()).thenReturn(btPayload().array());
-        when(mNdefRecord.getId()).thenReturn(new byte[]{0x10});
+        when(mNdefRecord.getId()).thenReturn(new byte[] { 0x10 });
         BluetoothHandoverData result = mHandoverDataParser.parseBluetoothHandoverSelect(
                 mNdefMessage);
         assertNotNull(result);
@@ -399,7 +389,7 @@ public class HandoverDataParserTest {
     @Test
     public void testParseBluetoothHandoverSelectWithNoMatchingRecord() {
         when(mNdefRecord.getTnf()).thenReturn(NdefRecord.TNF_MIME_MEDIA);
-        when(mNdefRecord.getType()).thenReturn(new byte[]{0x03, 0x04});
+        when(mNdefRecord.getType()).thenReturn(new byte[] { 0x03, 0x04 });
         BluetoothHandoverData result = mockHandoverDataParser.parseBluetoothHandoverSelect(
                 mNdefMessage);
         verify(mockHandoverDataParser, never()).parseBtOob(any(ByteBuffer.class));
@@ -429,8 +419,9 @@ public class HandoverDataParserTest {
         assertNotNull(result);
         assertEquals(6, result.length);
         assertArrayEquals(
-                new byte[]{(byte) 0xAB, (byte) 0x89, (byte) 0x67, (byte) 0x45, (byte) 0x23,
-                        (byte) 0x01}, result);
+                new byte[] { (byte) 0xAB, (byte) 0x89, (byte) 0x67, (byte) 0x45, (byte) 0x23,
+                        (byte) 0x01 },
+                result);
     }
 
     @Test
@@ -457,6 +448,27 @@ public class HandoverDataParserTest {
         }
     }
 
+    @Test
+    public void testToAnonymizedAddressWithNullInput() {
+        assertEquals("", HandoverDataParser.toAnonymizedAddress(null));
+    }
+
+    @Test
+    public void testToAnonymizedAddressWithShortInput() {
+        assertEquals("", HandoverDataParser.toAnonymizedAddress("11:22:33:44:55"));
+    }
+
+    @Test
+    public void testToAnonymizedAddressWithLongInput() {
+        assertEquals("", HandoverDataParser.toAnonymizedAddress("11:22:33:44:55:66:77"));
+    }
+
+    @Test
+    public void testToAnonymizedAddressWithValidInput() {
+        assertEquals("XX:XX:XX:XX:55:66",
+                HandoverDataParser.toAnonymizedAddress("11:22:33:44:55:66"));
+    }
+
     private ByteBuffer blePayload() {
         ByteBuffer payload = ByteBuffer.allocate(20);
         payload.put((byte) 0x07); // Length
@@ -469,16 +481,15 @@ public class HandoverDataParserTest {
         payload.put((byte) 0x06); // MAC Address Byte 6
         payload.put((byte) 8);
         payload.put((byte) 0x04);
-        byte[] leScC = new byte[]{0x11, 0x22, 0x33, 0x44, 0x55, 0x66};
+        byte[] leScC = new byte[] { 0x11, 0x22, 0x33, 0x44, 0x55, 0x66 };
         payload.put(leScC);
         payload.flip(); // Reset position to read from the beginning
         return payload;
     }
 
     private ByteBuffer btPayload() {
-        byte[] macAddress =
-                new byte[]{(byte) 0x01, (byte) 0x23, (byte) 0x45, (byte) 0x67, (byte) 0x89,
-                        (byte) 0xAB};
+        byte[] macAddress = new byte[] { (byte) 0x01, (byte) 0x23, (byte) 0x45, (byte) 0x67, (byte) 0x89,
+                (byte) 0xAB };
         String deviceName = "TestLongDeviceName";
         ByteBuffer payload = ByteBuffer.allocate(30);
         payload.put((byte) 0x00);
