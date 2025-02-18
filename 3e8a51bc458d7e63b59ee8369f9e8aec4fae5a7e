@@ -33,6 +33,23 @@
       "message": "wait, toAnonymizedAddress method hava some issue.",
       "revId": "3e8a51bc458d7e63b59ee8369f9e8aec4fae5a7e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5b8ab83_cea70e41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3601933
+      },
+      "writtenOn": "2025-02-18T06:24:42Z",
+      "side": 1,
+      "message": "In Java, the string concatenation operation automatically converts null to the string \"null\"\n\nHowever, This can cause problems if you directly give null in the second parameter of the Log method!!!",
+      "revId": "3e8a51bc458d7e63b59ee8369f9e8aec4fae5a7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
