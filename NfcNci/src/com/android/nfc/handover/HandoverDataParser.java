@@ -600,7 +600,7 @@ public class HandoverDataParser {
      */
     public static String toAnonymizedAddress(String address) {
         if (address == null || address.length() != 17) {
-            return null;
+            return "";
         }
         return "XX:XX:XX:XX" + address.substring(11);
     }
