@@ -42,6 +42,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a434f7e5_8ce27fbb",
+        "filename": "NfcNci/nci/jni/RoutingManager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1380,
+      "author": {
+        "id": 3031218
+      },
+      "writtenOn": "2025-02-18T12:29:32Z",
+      "side": 1,
+      "message": "Not required as this event only comes after ee recovery completion.",
+      "parentUuid": "58059ce6_9c1a5c77",
+      "range": {
+        "startLine": 1370,
+        "startChar": 4,
+        "endLine": 1380,
+        "endChar": 12
+      },
+      "revId": "0558669cd8a48e5032a8b51ee7c02a209e424930",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f428cdb_6e346392",
@@ -93,6 +117,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c6085c8_0b3a0063",
+        "filename": "libnfc-nci/src/include/nfc_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 3031218
+      },
+      "writtenOn": "2025-02-18T12:29:32Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6f428cdb_6e346392",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 78
+      },
+      "revId": "0558669cd8a48e5032a8b51ee7c02a209e424930",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dad022b1_30960c24",
@@ -124,6 +172,24 @@
           ]
         }
       ],
+      "revId": "0558669cd8a48e5032a8b51ee7c02a209e424930",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d83fc1c0_4db00cda",
+        "filename": "libnfc-nci/src/nfa/include/nfa_ee_api.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 3031218
+      },
+      "writtenOn": "2025-02-18T12:29:32Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "dad022b1_30960c24",
       "revId": "0558669cd8a48e5032a8b51ee7c02a209e424930",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
