@@ -43,6 +43,7 @@ import android.util.Log;
 
 import com.android.nfc.cardemulation.CardEmulationManager;
 import com.android.nfc.cardemulation.util.StatsdUtils;
+import com.android.nfc.cardemulation.util.StatsdUtilsContext;
 import com.android.nfc.dhimpl.NativeNfcManager;
 import com.android.nfc.flags.FeatureFlags;
 import com.android.nfc.flags.Flags;
@@ -76,6 +77,7 @@ public class NfcInjector {
     private final BackupManager mBackupManager;
     private final FeatureFlags mFeatureFlags;
     private final StatsdUtils mStatsdUtils;
+    private final StatsdUtilsContext mStatsdUtilsContext;
     private final ForegroundUtils mForegroundUtils;
     private final NfcDiagnostics mNfcDiagnostics;
     private final NfcServiceManager.ServiceRegisterer mNfcManagerRegisterer;
@@ -109,7 +111,9 @@ public class NfcInjector {
         mVibrationEffect = VibrationEffect.createOneShot(200, VibrationEffect.DEFAULT_AMPLITUDE);
         mBackupManager = new BackupManager(mContext);
         mFeatureFlags = new com.android.nfc.flags.FeatureFlagsImpl();
-        mStatsdUtils = mFeatureFlags.statsdCeEventsFlag() ? new StatsdUtils() : null;
+        mStatsdUtilsContext = mFeatureFlags.statsdCeEventsFlag() ? new StatsdUtilsContext() : null;
+        mStatsdUtils = mFeatureFlags.statsdCeEventsFlag() ?
+            new StatsdUtils(mStatsdUtilsContext) : null;
         mForegroundUtils =
                 ForegroundUtils.getInstance(mContext.getSystemService(ActivityManager.class));
         mNfcDiagnostics = new NfcDiagnostics(mContext);
@@ -192,6 +196,10 @@ public class NfcInjector {
 
     public StatsdUtils getStatsdUtils() {
         return mStatsdUtils;
+    }
+
+    public StatsdUtilsContext getStatsdUtilsContext() {
+        return mStatsdUtilsContext;
     }
 
     public ForegroundUtils getForegroundUtils() {
