@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5673f497_5266a2e0",
+        "filename": "libnfc-nci/src/adaptation/NfcAdaptation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 963,
+      "author": {
+        "id": 1306902
+      },
+      "writtenOn": "2025-02-19T02:30:59Z",
+      "side": 1,
+      "message": "Why you keep it here, but not in HalOpenInternal?",
+      "range": {
+        "startLine": 961,
+        "startChar": 0,
+        "endLine": 963,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3054ddb7_855d93bd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "libnfc-nci/src/adaptation/NfcAdaptation.cc",
+              "range": {
+                "startLine": 189,
+                "startChar": 0,
+                "endLine": 190,
+                "endChar": 0
+              },
+              "replacement": "  LOG(ERROR) \u003c\u003c StringPrintf(\"%s: INfc aidl hal died, exiting procces to restart\",\n                             __func__);\n"
+            },
+            {
+              "path": "libnfc-nci/src/adaptation/NfcAdaptation.cc",
+              "range": {
+                "startLine": 1062,
+                "startChar": 0,
+                "endLine": 1063,
+                "endChar": 0
+              },
+              "replacement": "      LOG(VERBOSE) \u003c\u003c StringPrintf(\"%s wait for NFC_PRE_DISCOVER_CPLT_EVT\",\n                                   func);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "887488d8a379c8e77cee3ca59340ad019f2a0e8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
