@@ -33,6 +33,47 @@
       "message": "Dear Roshan,\n\nHelp to Review-Enforcement if you are free, well, https://android-review.googlesource.com/c/platform/packages/modules/Nfc/+/3496492\nalso need your review, thanks~",
       "revId": "78de40f2aefc9381028e1031c15ed13b9e975f03",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f385505_7cf1663c",
+        "filename": "framework/java/android/nfc/cardemulation/NfcFCardEmulation.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-02-19T03:27:44Z",
+      "side": 1,
+      "message": "Maybe we should use the same helper method we use in other clases like this one: https://cs.android.com/android/platform/superproject/main/+/main:packages/modules/Nfc/framework/java/android/nfc/cardemulation/CardEmulation.java;drc\u003d88d4f26cfbc339b5ebc7568e9a2173582a8319c8;l\u003d1239",
+      "range": {
+        "startLine": 469,
+        "startChar": 0,
+        "endLine": 473,
+        "endChar": 9
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e84bb3ec_95c65429",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "framework/java/android/nfc/cardemulation/NfcFCardEmulation.java",
+              "range": {
+                "startLine": 468,
+                "startChar": 0,
+                "endLine": 475,
+                "endChar": 0
+              },
+              "replacement": "        sService \u003d getInstance(NfcAdapter.getDefaultAdapter(mContext)).sService;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "78de40f2aefc9381028e1031c15ed13b9e975f03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
