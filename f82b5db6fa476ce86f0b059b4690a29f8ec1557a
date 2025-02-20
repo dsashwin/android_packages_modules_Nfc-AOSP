@@ -54,6 +54,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bcfcc37_b13bed2f",
+        "filename": "NfcNci/nci/jni/HciEventManager.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1328430
+      },
+      "writtenOn": "2025-02-20T04:05:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bc1334c_4f22cce4",
+      "revId": "f82b5db6fa476ce86f0b059b4690a29f8ec1557a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76b35740_0ed0932a",
@@ -213,6 +231,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dcca37f_9c04fea7",
+        "filename": "libnfc-nci/src/nfa/ee/nfa_ee_api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1328430
+      },
+      "writtenOn": "2025-02-20T04:05:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f107e3e5_e1295dd3",
+      "range": {
+        "startLine": 192,
+        "startChar": 8,
+        "endLine": 192,
+        "endChar": 53
+      },
+      "revId": "f82b5db6fa476ce86f0b059b4690a29f8ec1557a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07c6d689_2f09a084",
@@ -268,6 +310,30 @@
       "side": 1,
       "message": "My understanding is that NAME_OFF_HOST_SIMS_PIPE_IDS will only contain the ids of connectivity pipes for the SIMs present.",
       "parentUuid": "07c6d689_2f09a084",
+      "range": {
+        "startLine": 1759,
+        "startChar": 4,
+        "endLine": 1760,
+        "endChar": 67
+      },
+      "revId": "f82b5db6fa476ce86f0b059b4690a29f8ec1557a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf59e604_4ae2dd71",
+        "filename": "libnfc-nci/src/nfa/hci/nfa_hci_act.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1760,
+      "author": {
+        "id": 1328430
+      },
+      "writtenOn": "2025-02-20T04:05:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db8b4939_c04473c5",
       "range": {
         "startLine": 1759,
         "startChar": 4,
