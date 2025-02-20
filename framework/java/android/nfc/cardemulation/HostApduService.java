@@ -35,7 +35,6 @@ import android.os.RemoteException;
 import android.os.Trace;
 import android.util.Log;
 
-import com.android.internal.annotations.VisibleForTesting;
 import com.android.nfc.module.flags.Flags;
 
 import java.nio.ByteBuffer;
@@ -287,9 +286,22 @@ public abstract class HostApduService extends Service {
     /**
      * @hide
      */
-    @VisibleForTesting
-    public MsgHandler getMsgHandler() {
-        return new MsgHandler();
+    public Messenger getNfcService() {
+        return mNfcService;
+    }
+
+    /**
+     * @hide
+     */
+    public void setNfcService(Messenger nfcService) {
+        mNfcService = nfcService;
+    }
+
+    /**
+     * @hide
+     */
+    public Messenger getMessenger() {
+        return mMessenger;
     }
 
     final class MsgHandler extends Handler {
@@ -442,7 +454,10 @@ public abstract class HostApduService extends Service {
         }
     }
 
-    private int generateApduAckCookie() {
+    /**
+     * @hide
+     */
+    public int generateApduAckCookie() {
         byte[] token = new byte[Integer.BYTES];
         mCookieRandom.nextBytes(token);
         return ByteBuffer.wrap(token).getInt();
