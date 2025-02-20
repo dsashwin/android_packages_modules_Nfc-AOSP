@@ -803,10 +803,12 @@ public class HostEmulationManager {
                         } else {
                             mUnroutableAidBugReportRunnable =
                                     new UnroutableAidBugReportRunnable(selectAid);
-                            /* Wait 1s to see if there is an alternate AID we can route before
-                             * taking a bug report */
-                            mHandler.postDelayed(mUnroutableAidBugReportRunnable, 1000);
                         }
+                        /**
+                         * Wait 1s to see if there is an alternate AID we can route before
+                         * taking a bug report.
+                         */
+                        mHandler.postDelayed(mUnroutableAidBugReportRunnable, 1000);
                     }
                     NfcInjector.getInstance().getNfcEventLog().logEvent(
                             NfcEventProto.EventType.newBuilder()
