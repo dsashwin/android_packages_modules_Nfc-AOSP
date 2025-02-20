@@ -67,7 +67,7 @@ the Pixel 6 Pro (Raven). Non-Raven devices should substitute "raven" for the
 appropriate value.
 
 ```
-mma emulatorapp
+mma NfcEmulatorApduApp
 adb install -r -g ~/aosp-main-with-phones/out/target/product/raven/system/app/emulatorapp/emulatorapp.apk
 
 ```
