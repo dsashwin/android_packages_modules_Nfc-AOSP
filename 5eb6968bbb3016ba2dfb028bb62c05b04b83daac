@@ -1,5 +1,40 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f70316d1_67cd7fd6",
+        "filename": "libnfc-nci/tests/src/nfa_rw_api_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2025-02-20T13:42:15Z",
+      "side": 1,
+      "message": "Here we set `p_msg` to `nullptr`...",
+      "revId": "5eb6968bbb3016ba2dfb028bb62c05b04b83daac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de08396a_3ef778c8",
+        "filename": "libnfc-nci/tests/src/nfa_rw_api_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2025-02-20T13:42:15Z",
+      "side": 1,
+      "message": "...and in the immediate next line, we dereference `p_msg`.  It seems like this code should be crashing.  Did we run this test?  Did we intend to initialize `p_msg` to something else?",
+      "revId": "5eb6968bbb3016ba2dfb028bb62c05b04b83daac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
