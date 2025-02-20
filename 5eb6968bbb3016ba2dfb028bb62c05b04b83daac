@@ -33,6 +33,24 @@
       "message": "...and in the immediate next line, we dereference `p_msg`.  It seems like this code should be crashing.  Did we run this test?  Did we intend to initialize `p_msg` to something else?",
       "revId": "5eb6968bbb3016ba2dfb028bb62c05b04b83daac",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fae911c8_02b7cb8d",
+        "filename": "libnfc-nci/tests/src/nfa_rw_api_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 3716647
+      },
+      "writtenOn": "2025-02-20T18:19:33Z",
+      "side": 1,
+      "message": "Sorry, It is my mistake. I shouldn\u0027t initialize the pointer to the nullptr.",
+      "parentUuid": "de08396a_3ef778c8",
+      "revId": "5eb6968bbb3016ba2dfb028bb62c05b04b83daac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
