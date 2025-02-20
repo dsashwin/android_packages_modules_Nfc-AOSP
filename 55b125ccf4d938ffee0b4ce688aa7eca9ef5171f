@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c6e75a8_08556600",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-02-20T16:44:20Z",
+      "side": 1,
+      "message": "Sorry, I may have misunderstood this CL.  Can we go back to version 1? That seems to be better than this one. I think this will break on current 25Q2 builds since that API is not available rigt now.",
+      "revId": "55b125ccf4d938ffee0b4ce688aa7eca9ef5171f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
