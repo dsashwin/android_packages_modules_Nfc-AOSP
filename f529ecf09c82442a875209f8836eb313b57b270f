@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95d907f2_4cfc8692",
+        "filename": "libnfc-nci/src/nfa/ee/nfa_ee_act.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2134,
+      "author": {
+        "id": 1306902
+      },
+      "writtenOn": "2025-02-20T04:31:38Z",
+      "side": 1,
+      "message": "```suggestion\n      NfcConfig::getUnsigned(NAME_DEFAULT_NDEF_NFCEE_ROUTE, 0x10);\n```",
+      "range": {
+        "startLine": 2134,
+        "startChar": 5,
+        "endLine": 2134,
+        "endChar": 65
+      },
+      "revId": "f529ecf09c82442a875209f8836eb313b57b270f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
