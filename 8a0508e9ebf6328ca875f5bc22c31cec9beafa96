@@ -16,6 +16,24 @@
       "message": "I\u0027ll file a followup to get this fixed and re-enabled",
       "revId": "8a0508e9ebf6328ca875f5bc22c31cec9beafa96",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6cc1aa4_9cb54696",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-02-21T21:17:48Z",
+      "side": 1,
+      "message": "File a bug and assign it to NFC team, we will take a look. I had started debugging this when I saw the failure on cuttlefish and then ended up just ignoring it. This needs some changes in the native stack to abort if there is no download needed.",
+      "parentUuid": "a3530b76_e0ee0c32",
+      "revId": "8a0508e9ebf6328ca875f5bc22c31cec9beafa96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
