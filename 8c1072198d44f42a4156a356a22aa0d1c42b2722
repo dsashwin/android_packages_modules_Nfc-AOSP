@@ -1,0 +1,125 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bd7b969_15a09b63",
+        "filename": "framework/java/android/nfc/cardemulation/HostApduService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-02-21T07:32:57Z",
+      "side": 1,
+      "message": "I don\u0027t see this being used anywhere.",
+      "range": {
+        "startLine": 295,
+        "startChar": 0,
+        "endLine": 308,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bffb3d68_f22f673a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "framework/java/android/nfc/cardemulation/HostApduService.java",
+              "range": {
+                "startLine": 294,
+                "startChar": 0,
+                "endLine": 308,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "framework/java/android/nfc/cardemulation/HostApduService.java",
+              "range": {
+                "startLine": 332,
+                "startChar": 0,
+                "endLine": 333,
+                "endChar": 0
+              },
+              "replacement": "                    if (mNfcService \u003d\u003d null) mNfcService \u003d msg.replyTo;\n"
+            },
+            {
+              "path": "framework/java/android/nfc/cardemulation/HostApduService.java",
+              "range": {
+                "startLine": 350,
+                "startChar": 0,
+                "endLine": 351,
+                "endChar": 0
+              },
+              "replacement": "                            if (mNfcService \u003d\u003d null) {\n"
+            },
+            {
+              "path": "framework/java/android/nfc/cardemulation/HostApduService.java",
+              "range": {
+                "startLine": 369,
+                "startChar": 0,
+                "endLine": 370,
+                "endChar": 0
+              },
+              "replacement": "                                mNfcService.send(responseMsg);\n"
+            },
+            {
+              "path": "framework/java/android/nfc/cardemulation/HostApduService.java",
+              "range": {
+                "startLine": 383,
+                "startChar": 0,
+                "endLine": 384,
+                "endChar": 0
+              },
+              "replacement": "                    if (mNfcService \u003d\u003d null) {\n"
+            },
+            {
+              "path": "framework/java/android/nfc/cardemulation/HostApduService.java",
+              "range": {
+                "startLine": 390,
+                "startChar": 0,
+                "endLine": 391,
+                "endChar": 0
+              },
+              "replacement": "                        mNfcService.send(msg);\n"
+            },
+            {
+              "path": "framework/java/android/nfc/cardemulation/HostApduService.java",
+              "range": {
+                "startLine": 401,
+                "startChar": 0,
+                "endLine": 402,
+                "endChar": 0
+              },
+              "replacement": "                    mNfcService \u003d null;\n"
+            },
+            {
+              "path": "framework/java/android/nfc/cardemulation/HostApduService.java",
+              "range": {
+                "startLine": 405,
+                "startChar": 0,
+                "endLine": 406,
+                "endChar": 0
+              },
+              "replacement": "                    if (mNfcService \u003d\u003d null) {\n"
+            },
+            {
+              "path": "framework/java/android/nfc/cardemulation/HostApduService.java",
+              "range": {
+                "startLine": 411,
+                "startChar": 0,
+                "endLine": 412,
+                "endChar": 0
+              },
+              "replacement": "                        mNfcService.send(msg);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8c1072198d44f42a4156a356a22aa0d1c42b2722",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
