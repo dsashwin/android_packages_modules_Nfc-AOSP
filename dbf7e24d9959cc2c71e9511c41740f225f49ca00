@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3f185a5_b15d60ca",
+        "filename": "NfcNci/src/com/android/nfc/cardemulation/HostEmulationManager.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-02-21T15:29:52Z",
+      "side": 0,
+      "message": "We don\u0027t want to keep adding messages to collect bugreport for each AID. We want one message to be sent for all AIDs seen in the tap.",
+      "range": {
+        "startLine": 806,
+        "startChar": 0,
+        "endLine": 808,
+        "endChar": 88
+      },
+      "revId": "dbf7e24d9959cc2c71e9511c41740f225f49ca00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
