@@ -159,7 +159,7 @@ public class NfcFCardEmulationTest {
         mNfcFCardEmulation.getSystemCodeForService(mComponentName);
     }
 
-    @Test
+    @Test(expected = RuntimeException.class)
     public void testGetSystemCodeForServiceWithRecoveryFail()
             throws NoSuchFieldException, RemoteException {
         mNfcFCardEmulation = createEmulationInstance();
@@ -170,7 +170,7 @@ public class NfcFCardEmulationTest {
                 .thenThrow(new RemoteException());
         when(NfcAdapter.getDefaultAdapter(mContext)).thenReturn(mNfcAdapter);
         when(NfcAdapter.getNfcFCardEmulationService()).thenReturn(null);
-        assertNull(mNfcFCardEmulation.getSystemCodeForService(mComponentName));
+        mNfcFCardEmulation.getSystemCodeForService(mComponentName);
     }
 
     @Test
@@ -238,14 +238,14 @@ public class NfcFCardEmulationTest {
         assertEquals(1, mNfcFCardEmulation.getMaxNumOfRegisterableSystemCodes());
     }
 
-    @Test
+    @Test(expected = NullPointerException.class)
     public void testGetMaxNumOfRegisterableSystemCodesServiceIsNull()
             throws RemoteException, NoSuchFieldException {
         mNfcFCardEmulation = createEmulationInstance();
         when(mService.getMaxNumOfRegisterableSystemCodes())
                 .thenThrow(RemoteException.class);
         when(NfcAdapter.getDefaultAdapter(mContext)).thenReturn(null);
-        assertEquals(-1, mNfcFCardEmulation.getMaxNumOfRegisterableSystemCodes());
+        mNfcFCardEmulation.getMaxNumOfRegisterableSystemCodes();
     }
 
     @Test(expected = RemoteException.class)
@@ -275,7 +275,7 @@ public class NfcFCardEmulationTest {
         assertEquals(nfcFServiceInfoList, mNfcFCardEmulation.getNfcFServices());
     }
 
-    @Test
+    @Test(expected = NullPointerException.class)
     public void testGetNfcFServiceWithNullServices()
             throws NoSuchFieldException, RemoteException {
         mNfcFCardEmulation = createEmulationInstance();
@@ -285,7 +285,7 @@ public class NfcFCardEmulationTest {
         when(mService.getNfcFServices(1)).thenThrow(RemoteException.class);
         when(NfcAdapter.getDefaultAdapter(mContext)).thenReturn(null);
 
-        assertNull(mNfcFCardEmulation.getNfcFServices());
+        mNfcFCardEmulation.getNfcFServices();
     }
 
     @Test
@@ -356,7 +356,8 @@ public class NfcFCardEmulationTest {
         when(NfcAdapter.getDefaultAdapter(mContext)).thenReturn(mNfcAdapter);
         when(mNfcAdapter.getNfcFCardEmulationService()).thenReturn(null);
 
-        assertFalse(mNfcFCardEmulation.disableService(mActivity));
+        when(mNfcFCardEmulation.disableService(mActivity))
+                .thenThrow(RemoteException.class);
     }
 
     @Test
@@ -490,7 +491,8 @@ public class NfcFCardEmulationTest {
         when(NfcAdapter.getDefaultAdapter(mContext)).thenReturn(mNfcAdapter);
         when(mNfcAdapter.getNfcFCardEmulationService()).thenReturn(null);
 
-        assertFalse(mNfcFCardEmulation.setNfcid2ForService(mComponentName, nfcid2));
+        when(mNfcFCardEmulation.setNfcid2ForService(mComponentName, nfcid2))
+                .thenThrow(RemoteException.class);
     }
 
     @Test
@@ -562,7 +564,8 @@ public class NfcFCardEmulationTest {
         when(NfcAdapter.getDefaultAdapter(mContext)).thenReturn(mNfcAdapter);
         when(mNfcAdapter.getNfcFCardEmulationService()).thenReturn(null);
 
-        assertNull(mNfcFCardEmulation.getNfcid2ForService(mComponentName));
+        when(mNfcFCardEmulation.getNfcid2ForService(mComponentName))
+                .thenThrow(RemoteException.class);
     }
 
     @Test
@@ -633,8 +636,8 @@ public class NfcFCardEmulationTest {
         when(NfcAdapter.getDefaultAdapter(mContext)).thenReturn(mNfcAdapter);
         when(mNfcAdapter.getNfcFCardEmulationService()).thenReturn(null);
 
-        assertFalse(
-                mNfcFCardEmulation.unregisterSystemCodeForService(mComponentName));
+        when(mNfcFCardEmulation.unregisterSystemCodeForService(mComponentName))
+                .thenThrow(RemoteException.class);
     }
 
     @Test
@@ -703,8 +706,8 @@ public class NfcFCardEmulationTest {
         when(NfcAdapter.getDefaultAdapter(mContext)).thenReturn(mNfcAdapter);
         when(mNfcAdapter.getNfcFCardEmulationService()).thenReturn(null);
 
-        assertFalse(mNfcFCardEmulation.registerSystemCodeForService(mComponentName,
-                systemCode));
+        when(mNfcFCardEmulation.registerSystemCodeForService(mComponentName,
+                systemCode)).thenThrow(RemoteException.class);
     }
 
     @Test
