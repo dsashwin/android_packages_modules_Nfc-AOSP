@@ -14,9 +14,12 @@
 // limitations under the License.
 //
 
-#include <gtest/gtest.h>
-#include <gmock/gmock.h>
 #include "nfa_dm_act.cc"
+
+#include <gmock/gmock.h>
+#include <gtest/gtest.h>
+
+#include "mock_gki_utils.h"
 
 class NfaDmActDataCbackTest : public ::testing::Test {
 protected:
@@ -374,11 +377,10 @@ TEST_F(NfaDmActSendRawFrameTest, SendRawFrameWhenInactive) {
 
 class NfaDmActSendVscTest : public ::testing::Test {
 protected:
-    void SetUp() override {
-    }
-    void TearDown() override {
-    }
-    MOCK_METHOD(void, NFC_SendVsCommand, (uint8_t oid, NFC_HDR* p_cmd, tNFA_DM_CBACK* p_cback), ());
+ void SetUp() override { gki_utils = new MockGkiUtils(); }
+ void TearDown() override { gki_utils = nullptr; }
+ MOCK_METHOD(void, NFC_SendVsCommand,
+             (uint8_t oid, NFC_HDR* p_cmd, tNFA_DM_CBACK* p_cback), ());
 };
 
 TEST_F(NfaDmActSendVscTest, ValidCommandParams) {
