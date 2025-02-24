@@ -124,7 +124,6 @@ public final class NfcFCardEmulation {
             } catch (RemoteException ee) {
                 Log.e(TAG, "Failed to reach CardEmulationService.");
                 ee.rethrowAsRuntimeException();
-                return null;
             }
         }
     }
@@ -172,7 +171,6 @@ public final class NfcFCardEmulation {
             } catch (RemoteException ee) {
                 Log.e(TAG, "Failed to reach CardEmulationService.");
                 ee.rethrowAsRuntimeException();
-                return false;
             }
         }
     }
@@ -202,7 +200,6 @@ public final class NfcFCardEmulation {
             } catch (RemoteException ee) {
                 Log.e(TAG, "Failed to reach CardEmulationService.");
                 ee.rethrowAsRuntimeException();
-                return false;
             }
         }
     }
@@ -237,7 +234,6 @@ public final class NfcFCardEmulation {
             } catch (RemoteException ee) {
                 Log.e(TAG, "Failed to reach CardEmulationService.");
                 ee.rethrowAsRuntimeException();
-                return null;
             }
         }
     }
@@ -282,7 +278,6 @@ public final class NfcFCardEmulation {
             } catch (RemoteException ee) {
                 Log.e(TAG, "Failed to reach CardEmulationService.");
                 ee.rethrowAsRuntimeException();
-                return false;
             }
         }
     }
@@ -329,7 +324,6 @@ public final class NfcFCardEmulation {
             } catch (RemoteException ee) {
                 Log.e(TAG, "Failed to reach CardEmulationService.");
                 ee.rethrowAsRuntimeException();
-                return false;
             }
         }
     }
@@ -365,7 +359,6 @@ public final class NfcFCardEmulation {
             } catch (RemoteException ee) {
                 Log.e(TAG, "Failed to reach CardEmulationService.");
                 ee.rethrowAsRuntimeException();
-                return false;
             }
         }
     }
