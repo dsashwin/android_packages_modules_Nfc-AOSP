@@ -1,0 +1,199 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bc04155_eba1b583",
+        "filename": "NfcNci/testutils/src/com/android/nfc/emulator/ObserveModeAndHceFEmulatorActivity.java",
+        "patchSetId": 15
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1966795
+      },
+      "writtenOn": "2025-02-24T16:07:38Z",
+      "side": 1,
+      "message": "nit: max tag length for logcat is 23 characters. Can we shorten this?",
+      "fixSuggestions": [
+        {
+          "fixId": "3a1351de_fea6cd68",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "NfcNci/testutils/src/com/android/nfc/emulator/ObserveModeAndHceFEmulatorActivity.java",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "    private static final String TAG \u003d \"ObserveModeAndHceFEmulator\";\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9afe2d81025f096261c284825efdafa6447defa7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a14ad5e7_f4adc1fa",
+        "filename": "NfcNci/testutils/src/com/android/nfc/service/HceFService.java",
+        "patchSetId": 15
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1966795
+      },
+      "writtenOn": "2025-02-24T16:07:38Z",
+      "side": 1,
+      "message": "Is this intent used at all to verify the test result? Not seeing where it\u0027s received in the CL.",
+      "fixSuggestions": [
+        {
+          "fixId": "17cbe1a1_afac46a4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "NfcNci/testutils/src/com/android/nfc/service/HceFService.java",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 40,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "NfcNci/testutils/src/com/android/nfc/service/HceFService.java",
+              "range": {
+                "startLine": 50,
+                "startChar": 0,
+                "endLine": 51,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "NfcNci/testutils/src/com/android/nfc/service/HceFService.java",
+              "range": {
+                "startLine": 77,
+                "startChar": 0,
+                "endLine": 78,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "NfcNci/testutils/src/com/android/nfc/service/HceFService.java",
+              "range": {
+                "startLine": 96,
+                "startChar": 0,
+                "endLine": 97,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "9afe2d81025f096261c284825efdafa6447defa7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12495552_dcdc0ee1",
+        "filename": "tests/cts/hostsidetests/multidevices/cts_nfc_hce_multi_device_test.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 1310,
+      "author": {
+        "id": 1966795
+      },
+      "writtenOn": "2025-02-24T16:07:38Z",
+      "side": 1,
+      "message": "Nit: can we can delete this and just use `self.pn532` to maintain consistency with the other tests?",
+      "fixSuggestions": [
+        {
+          "fixId": "ce0e486a_ac4be2e3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tests/cts/hostsidetests/multidevices/cts_nfc_hce_multi_device_test.py",
+              "range": {
+                "startLine": 1310,
+                "startChar": 0,
+                "endLine": 1311,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "tests/cts/hostsidetests/multidevices/cts_nfc_hce_multi_device_test.py",
+              "range": {
+                "startLine": 1313,
+                "startChar": 0,
+                "endLine": 1314,
+                "endChar": 0
+              },
+              "replacement": "        self.pn532.mute()\n"
+            },
+            {
+              "path": "tests/cts/hostsidetests/multidevices/cts_nfc_hce_multi_device_test.py",
+              "range": {
+                "startLine": 1325,
+                "startChar": 0,
+                "endLine": 1326,
+                "endChar": 0
+              },
+              "replacement": "            self.pn532.unmute()\n"
+            },
+            {
+              "path": "tests/cts/hostsidetests/multidevices/cts_nfc_hce_multi_device_test.py",
+              "range": {
+                "startLine": 1327,
+                "startChar": 0,
+                "endLine": 1328,
+                "endChar": 0
+              },
+              "replacement": "                self.pn532.poll_a(),\n"
+            },
+            {
+              "path": "tests/cts/hostsidetests/multidevices/cts_nfc_hce_multi_device_test.py",
+              "range": {
+                "startLine": 1331,
+                "startChar": 0,
+                "endLine": 1332,
+                "endChar": 0
+              },
+              "replacement": "                self.pn532.poll_b(),\n"
+            },
+            {
+              "path": "tests/cts/hostsidetests/multidevices/cts_nfc_hce_multi_device_test.py",
+              "range": {
+                "startLine": 1335,
+                "startChar": 0,
+                "endLine": 1336,
+                "endChar": 0
+              },
+              "replacement": "                self.pn532.poll_f(sc\u003dbytes.fromhex(\"4000\")),\n"
+            },
+            {
+              "path": "tests/cts/hostsidetests/multidevices/cts_nfc_hce_multi_device_test.py",
+              "range": {
+                "startLine": 1340,
+                "startChar": 0,
+                "endLine": 1341,
+                "endChar": 0
+              },
+              "replacement": "            self.pn532.mute()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9afe2d81025f096261c284825efdafa6447defa7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
