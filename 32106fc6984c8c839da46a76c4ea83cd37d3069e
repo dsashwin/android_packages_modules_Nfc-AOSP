@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cd4561f_aaa34977",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3601933
+      },
+      "writtenOn": "2025-02-24T03:49:47Z",
+      "side": 1,
+      "message": "frameworks/base/nfc/java/android/nfc/cardemulation/NfcFCardEmulation.java:129: error: missing return statement\n    }\nFAILED: out/soong/.intermediates/frameworks/base/nfc/framework-nfc.impl/android_common_apex10000/javac/framework-nfc.jar out/soong/.intermediates/frameworks/base/nfc/framework-nfc.impl/android_common_apex10000/javac/anno.srcjar",
+      "revId": "32106fc6984c8c839da46a76c4ea83cd37d3069e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
