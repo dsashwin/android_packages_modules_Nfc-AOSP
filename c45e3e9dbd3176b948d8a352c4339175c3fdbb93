@@ -34,6 +34,24 @@
       ],
       "revId": "c45e3e9dbd3176b948d8a352c4339175c3fdbb93",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "682bb90f_5cc56798",
+        "filename": "tests/cts/tests/src/android/nfc/cts/CardEmulationTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1986287
+      },
+      "writtenOn": "2025-02-25T20:03:00Z",
+      "side": 1,
+      "message": "Discussed via chat.",
+      "parentUuid": "9dc782b8_235f2bf2",
+      "revId": "c45e3e9dbd3176b948d8a352c4339175c3fdbb93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
