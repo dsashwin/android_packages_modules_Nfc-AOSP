@@ -16,6 +16,29 @@
       "message": "Dear,\n\nTreeHugger finished with: 17 build passed\nStatus: pass\n\nThe \"Auto-Submit\" label can be used to automatically submit the change(s) after being approved(all Submit Requirements) and passing presubmit checks.\n\nHelp review it if you are free, thanks.",
       "revId": "07036d92eb523b7521c6f2bad167dfe200037606",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ee6be4e_bba762dc",
+        "filename": "NfcNci/src/com/android/nfc/NfcService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 5813,
+      "author": {
+        "id": 1306902
+      },
+      "writtenOn": "2025-02-25T12:57:24Z",
+      "side": 1,
+      "message": "[platform/packages/modules/Nfc] NfcNci/src/com/android/nfc/NfcService.java:5812:9: if, for, while, and do require curly braces unless they are single-line statements.",
+      "range": {
+        "startLine": 5812,
+        "startChar": 0,
+        "endLine": 5813,
+        "endChar": 70
+      },
+      "revId": "07036d92eb523b7521c6f2bad167dfe200037606",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
