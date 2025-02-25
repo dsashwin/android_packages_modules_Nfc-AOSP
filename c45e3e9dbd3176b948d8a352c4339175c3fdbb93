@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dc782b8_235f2bf2",
+        "filename": "tests/cts/tests/src/android/nfc/cts/CardEmulationTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1986287
+      },
+      "writtenOn": "2025-02-25T17:49:06Z",
+      "side": 1,
+      "message": "@rpius@google.com I just want to call out that I\u0027m switching from `assumeTrue` to `assertTrue` here. I think we want the tests to fail if the adapter can\u0027t be enabled, but LMK if you think `assumeTrue` is better here.",
+      "fixSuggestions": [
+        {
+          "fixId": "bc74e98f_9f34dc79",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tests/cts/tests/src/android/nfc/cts/CardEmulationTest.java",
+              "range": {
+                "startLine": 108,
+                "startChar": 0,
+                "endLine": 110,
+                "endChar": 0
+              },
+              "replacement": "        assumeTrue(\"NFC Adapter could not be enabled\", NfcUtils.enableNfc(mAdapter, mContext));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c45e3e9dbd3176b948d8a352c4339175c3fdbb93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
