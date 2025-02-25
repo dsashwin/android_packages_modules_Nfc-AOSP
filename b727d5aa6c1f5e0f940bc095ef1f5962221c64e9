@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d17d780f_1e037dc8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1306902
+      },
+      "writtenOn": "2025-02-25T07:15:48Z",
+      "side": 1,
+      "message": "Verified by push a libnfc-nci-update.conf to /data/vendor/nfc/ with different settings.",
+      "revId": "b727d5aa6c1f5e0f940bc095ef1f5962221c64e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
