@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2210abc_c3e9ec5c",
+        "filename": "libnfc-nci/tools/casimir/src/controller.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 1457,
+      "author": {
+        "id": 1974730
+      },
+      "writtenOn": "2025-02-25T17:59:42Z",
+      "side": 1,
+      "message": "Define this mask as a constant",
+      "revId": "4afe072cdad9e0b3090335e5a50b831373269c13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d874406e_dd8298c8",
+        "filename": "libnfc-nci/tools/casimir/src/controller.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 1458,
+      "author": {
+        "id": 1974730
+      },
+      "writtenOn": "2025-02-25T17:59:42Z",
+      "side": 1,
+      "message": "Same here",
+      "revId": "4afe072cdad9e0b3090335e5a50b831373269c13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
