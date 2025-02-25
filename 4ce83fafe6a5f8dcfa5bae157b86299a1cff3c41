@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e1afb96_65f9ce7d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 2038847
+      },
+      "writtenOn": "2025-02-25T06:14:38Z",
+      "side": 1,
+      "message": "can we make it more specific mention the api and how setting it prevent OOB crash in api.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 146
+      },
+      "revId": "4ce83fafe6a5f8dcfa5bae157b86299a1cff3c41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
