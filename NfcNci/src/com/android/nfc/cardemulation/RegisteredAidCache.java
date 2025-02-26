@@ -138,7 +138,6 @@ public class RegisteredAidCache {
         List<ApduServiceInfo> services = new ArrayList<ApduServiceInfo>();
         ApduServiceInfo defaultService = null;
         String category = null;
-        boolean mustRoute = true; // Whether this AID should be routed at all
         ResolvedPrefixConflictAid prefixInfo = null;
         List<String> unCheckedOffHostSecureElement = new ArrayList<>();
         @Override
@@ -146,8 +145,7 @@ public class RegisteredAidCache {
             return "AidResolveInfo{" +
                     "services=" + services +
                     ", defaultService=" + defaultService +
-                    ", category='" + category + '\'' +
-                    ", mustRoute=" + mustRoute +
+                    ", category='" + category +
                     '}';
         }
 
@@ -980,7 +978,6 @@ public class RegisteredAidCache {
                             // host, so we can ask the user which service is preferred.
                             // Since these are all "children" of the prefix, they don't need
                             // to be routed, since the prefix will already get routed to the host
-                            resolveInfo.mustRoute = false;
                             ArrayList<ApduServiceInfo> list = new ArrayList<>();
                             for (int i = 0; i < entry.getValue().size(); i++) {
                                 list.add(entry.getValue().get(i).service);
@@ -1073,7 +1070,6 @@ public class RegisteredAidCache {
                             // host, so we can ask the user which service is preferred.
                             // Since these are all "children" of the subset, they don't need
                             // to be routed, since the subset will already get routed to the host
-                            resolveInfo.mustRoute = false;
                             ArrayList<ApduServiceInfo> list = new ArrayList<>();
                             for (int i = 0; i < entry.getValue().size(); i++) {
                                 list.add(entry.getValue().get(i).service);
@@ -1170,10 +1166,6 @@ public class RegisteredAidCache {
                 mAidCache.entrySet()) {
             String aid = aidEntry.getKey();
             AidResolveInfo resolveInfo = aidEntry.getValue();
-            if (!resolveInfo.mustRoute) {
-                if (DBG) Log.d(TAG, "Not routing AID " + aid + " on request.");
-                continue;
-            }
             AidRoutingManager.AidEntry aidType = mRoutingManager.new AidEntry();
             if (aid.endsWith("#")) {
                 aidType.aidInfo |= AID_ROUTE_QUAL_SUBSET;
