@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1ede5dd_06be9d3d",
+        "filename": "NfcNci/src/com/android/nfc/cardemulation/RegisteredAidCache.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-02-26T17:47:51Z",
+      "side": 0,
+      "message": "Do we know why this was added before? Will we break some other flow?",
+      "range": {
+        "startLine": 141,
+        "startChar": 16,
+        "endLine": 141,
+        "endChar": 25
+      },
+      "revId": "13f00f76da5e81e1761b3c9637945603554642ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
