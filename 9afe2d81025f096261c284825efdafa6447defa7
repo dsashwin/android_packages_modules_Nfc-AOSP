@@ -139,6 +139,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3e2e9804_3b4d3909",
+        "filename": "NfcNci/testutils/src/com/android/nfc/service/HceFService.java",
+        "patchSetId": 15
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1966795
+      },
+      "writtenOn": "2025-02-27T21:54:51Z",
+      "side": 1,
+      "message": "Got it, can you remove the the unused code then?",
+      "parentUuid": "c9b577dc_122000bd",
+      "revId": "9afe2d81025f096261c284825efdafa6447defa7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "12495552_dcdc0ee1",
         "filename": "tests/cts/hostsidetests/multidevices/cts_nfc_hce_multi_device_test.py",
         "patchSetId": 15
