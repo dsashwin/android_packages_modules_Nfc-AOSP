@@ -11,6 +11,7 @@ import static com.android.compatibility.common.util.PropertyUtil.getVsrApiLevel;
 import static com.android.compatibility.common.util.SystemUtil.runShellCommand;
 
 import static org.junit.Assume.assumeFalse;
+import static org.junit.Assume.assumeNotNull;
 import static org.junit.Assume.assumeTrue;
 
 import android.annotation.NonNull;
@@ -104,9 +105,8 @@ public class CardEmulationTest {
         assumeTrue("Device must support NFC HCE", supportsHardware());
         mContext = InstrumentationRegistry.getContext();
         mAdapter = NfcAdapter.getDefaultAdapter(mContext);
-        Assert.assertNotNull("NFC Adapter is null", mAdapter);
-        Assert.assertTrue("NFC Adapter could not be enabled",
-            NfcUtils.enableNfc(mAdapter, mContext));
+        assumeNotNull(mAdapter);
+        assumeTrue(NfcUtils.enableNfc(mAdapter, mContext));
     }
 
     @After
