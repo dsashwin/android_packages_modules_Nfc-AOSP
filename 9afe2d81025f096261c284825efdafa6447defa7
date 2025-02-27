@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f7b4840_d5b23a76",
+        "filename": "NfcNci/testutils/src/com/android/nfc/emulator/ObserveModeAndHceFEmulatorActivity.java",
+        "patchSetId": 15
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 3671816
+      },
+      "writtenOn": "2025-02-27T21:28:35Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "0bc04155_eba1b583",
+      "revId": "9afe2d81025f096261c284825efdafa6447defa7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a14ad5e7_f4adc1fa",
@@ -97,6 +115,24 @@
           ]
         }
       ],
+      "revId": "9afe2d81025f096261c284825efdafa6447defa7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9b577dc_122000bd",
+        "filename": "NfcNci/testutils/src/com/android/nfc/service/HceFService.java",
+        "patchSetId": 15
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 3671816
+      },
+      "writtenOn": "2025-02-27T21:28:35Z",
+      "side": 1,
+      "message": "You\u0027re correct, almost none of the internal logic of that class is used in this CL.\n\nWhen adding it, I\u0027ve full-on copied it from \"HCEService\", which contained a bunch of utils for validating proper APDU sequences, in case someone would need to create tests with HCE.\n\nIf needed, I can drop all of the unused code from this class (so that if someone actually needs it, they add it later themselves).",
+      "parentUuid": "a14ad5e7_f4adc1fa",
       "revId": "9afe2d81025f096261c284825efdafa6447defa7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -192,6 +228,24 @@
           ]
         }
       ],
+      "revId": "9afe2d81025f096261c284825efdafa6447defa7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4851d33_af39f1bf",
+        "filename": "tests/cts/hostsidetests/multidevices/cts_nfc_hce_multi_device_test.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 1310,
+      "author": {
+        "id": 3671816
+      },
+      "writtenOn": "2025-02-27T21:28:35Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "12495552_dcdc0ee1",
       "revId": "9afe2d81025f096261c284825efdafa6447defa7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
