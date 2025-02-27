@@ -22,6 +22,30 @@
       },
       "revId": "13f00f76da5e81e1761b3c9637945603554642ef",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "516a4970_3c0b832a",
+        "filename": "NfcNci/src/com/android/nfc/cardemulation/RegisteredAidCache.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1153044
+      },
+      "writtenOn": "2025-02-27T08:32:14Z",
+      "side": 0,
+      "message": "It is used only for this case it seems, but now that default AID route can be something else than DH, all AIDs shall be routed.",
+      "parentUuid": "f1ede5dd_06be9d3d",
+      "range": {
+        "startLine": 141,
+        "startChar": 16,
+        "endLine": 141,
+        "endChar": 25
+      },
+      "revId": "13f00f76da5e81e1761b3c9637945603554642ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
