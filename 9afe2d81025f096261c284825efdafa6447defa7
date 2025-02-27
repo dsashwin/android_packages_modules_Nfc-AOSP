@@ -157,6 +157,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "14875a93_0a688f5a",
+        "filename": "NfcNci/testutils/src/com/android/nfc/service/HceFService.java",
+        "patchSetId": 15
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 3671816
+      },
+      "writtenOn": "2025-02-27T23:41:10Z",
+      "side": 1,
+      "message": "Reformatted \u0026 removed all of redundant code from `HceFService`\u0026 `ObserveModeAndHceFEmulatorActivity`.",
+      "parentUuid": "3e2e9804_3b4d3909",
+      "revId": "9afe2d81025f096261c284825efdafa6447defa7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "12495552_dcdc0ee1",
         "filename": "tests/cts/hostsidetests/multidevices/cts_nfc_hce_multi_device_test.py",
         "patchSetId": 15
