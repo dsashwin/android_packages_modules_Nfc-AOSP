@@ -26,7 +26,7 @@
 #include <statslog_nfc.h>
 #include <string.h>
 
-#include "include/debug_lmrt.h"
+#include "debug_lmrt.h"
 #include "metrics.h"
 #include "nfa_api.h"
 #include "nfa_dm_int.h"
