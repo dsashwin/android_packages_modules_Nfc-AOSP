@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "773a7064_5e1460d8",
+        "filename": "NfcNci/nci/jni/NativeNfcManager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1169,
+      "author": {
+        "id": 1949311
+      },
+      "writtenOn": "2025-02-28T18:56:39Z",
+      "side": 1,
+      "message": "Do we want a different case for this since the log message is for observe mode?",
+      "range": {
+        "startLine": 1169,
+        "startChar": 0,
+        "endLine": 1169,
+        "endChar": 62
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5ce66ff4_9abc1bc5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "NfcNci/nci/jni/NativeNfcManager.cpp",
+              "range": {
+                "startLine": 1168,
+                "startChar": 0,
+                "endLine": 1170,
+                "endChar": 0
+              },
+              "replacement": "        case NCI_ANDROID_PASSIVE_OBSERVE: {\n"
+            },
+            {
+              "path": "NfcNci/nci/jni/NativeNfcManager.cpp",
+              "range": {
+                "startLine": 1235,
+                "startChar": 0,
+                "endLine": 1235,
+                "endChar": 0
+              },
+              "replacement": "        case NCI_ANDROID_SET_TECH_A_POLLING_LOOP_ANNOTATION: {\n          gVSCmdStatus \u003d p_param[4];\n          LOG(INFO) \u003c\u003c StringPrintf(\"Set polling loop annotation RSP: status: %x\",\n                                    gVSCmdStatus);\n          SyncEventGuard guard(gNfaVsCommand);\n          gNfaVsCommand.notifyOne();\n        } break;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5246cffc1aa6a52b9f5f504f4decf96d1243d156",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
