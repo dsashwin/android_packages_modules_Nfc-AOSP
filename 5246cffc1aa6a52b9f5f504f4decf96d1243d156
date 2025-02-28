@@ -50,6 +50,30 @@
       ],
       "revId": "5246cffc1aa6a52b9f5f504f4decf96d1243d156",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4aaa8218_bf3de499",
+        "filename": "NfcNci/nci/jni/NativeNfcManager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1169,
+      "author": {
+        "id": 1978537
+      },
+      "writtenOn": "2025-02-28T22:21:05Z",
+      "side": 1,
+      "message": "more include to make it generic, no need for the repated code just for a differnet log messae.",
+      "parentUuid": "773a7064_5e1460d8",
+      "range": {
+        "startLine": 1169,
+        "startChar": 0,
+        "endLine": 1169,
+        "endChar": 62
+      },
+      "revId": "5246cffc1aa6a52b9f5f504f4decf96d1243d156",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
