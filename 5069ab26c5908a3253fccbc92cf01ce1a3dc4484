@@ -1,0 +1,316 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df7d595b_ea0cef08",
+        "filename": "NfcNci/nci/jni/NativeNfcManager.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1747,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-02-28T22:45:00Z",
+      "side": 1,
+      "message": "All of these new observe mode stuff is violating the layering principles within libnfc-nci, look at how [NFA_EnablePolling](https://source.corp.google.com/h/android/platform/superproject/main/+/main:packages/modules/Nfc/libnfc-nci/src/nfa/dm/nfa_dm_api.cc;drc\u003dc9f403dba7ad2dcf84cb141a5346e68bdf41379a;l\u003d485) is implemented using a message que, that is why we are running into a lot of deadlocks.",
+      "range": {
+        "startLine": 1715,
+        "startChar": 0,
+        "endLine": 1747,
+        "endChar": 1
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3d5b8c74_ae3a4dde",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "NfcNci/nci/jni/NativeNfcManager.cpp",
+              "range": {
+                "startLine": 1717,
+                "startChar": 0,
+                "endLine": 1725,
+                "endChar": 0
+              },
+              "replacement": "  if (tech_a_polling_loop_annotation \u003d\u003d NULL) {\n    LOG(ERROR) \u003c\u003c \"annotation is null, returning early\";\n    return STATUS_SUCCESS;\n  }\n  std::vector\u003cuint8_t\u003e command;\n  command.push_back(NCI_ANDROID_SET_TECH_A_POLLING_LOOP_ANNOTATION);\n  command.push_back(0x01);\n  command.push_back(0x00);\n"
+            },
+            {
+              "path": "NfcNci/nci/jni/NativeNfcManager.cpp",
+              "range": {
+                "startLine": 1726,
+                "startChar": 0,
+                "endLine": 1745,
+                "endChar": 0
+              },
+              "replacement": "  ScopedByteArrayRO annotationBytes(env, tech_a_polling_loop_annotation);\n  command.push_back(annotationBytes.size() + 3);\n  command.push_back(0x0a);\n  if (annotationBytes.size() \u003e 0) {\n    command.insert(command.end(), \u0026annotationBytes[0],\n                  \u0026annotationBytes[annotationBytes.size()]);\n  }\n  command.push_back(0x00);\n  command.push_back(0x00);\n  SyncEventGuard guard(gNfaVsCommand);\n  tNFA_STATUS status \u003d\n      NFA_SendVsCommand(NCI_MSG_PROP_ANDROID, command.size(), command.data(), nfaVSCallback);\n  if (status \u003d\u003d NFA_STATUS_OK) {\n    if (!gNfaVsCommand.wait(1000)) {\n      LOG(ERROR) \u003c\u003c StringPrintf(\n          \"%s: Timed out waiting for a response to setting a polling loop annotation \",\n          __FUNCTION__);\n      gVSCmdStatus \u003d NFA_STATUS_FAILED;\n"
+            },
+            {
+              "path": "NfcNci/nci/jni/NativeNfcManager.cpp",
+              "range": {
+                "startLine": 1746,
+                "startChar": 0,
+                "endLine": 1747,
+                "endChar": 0
+              },
+              "replacement": "  }\n  return gVSCmdStatus;\n"
+            },
+            {
+              "path": "NfcNci/nci/jni/NativeNfcManager.cpp",
+              "range": {
+                "startLine": 2995,
+                "startChar": 0,
+                "endLine": 2998,
+                "endChar": 0
+              },
+              "replacement": "  LOG(ERROR) \u003c\u003c \"Setting firmware exit frame table\";\n  std::vector\u003cuint8_t\u003e command;\n  command.push_back(NCI_ANDROID_SET_PASSIVE_OBSERVER_EXIT_FRAME);\n"
+            },
+            {
+              "path": "NfcNci/nci/jni/NativeNfcManager.cpp",
+              "range": {
+                "startLine": 2999,
+                "startChar": 0,
+                "endLine": 3001,
+                "endChar": 0
+              },
+              "replacement": "  uint8_t timeout_len \u003d env-\u003eGetArrayLength(timeout);\n  auto* timeout_arr \u003d (uint8_t *) env-\u003eGetByteArrayElements(timeout, nullptr);\n"
+            },
+            {
+              "path": "NfcNci/nci/jni/NativeNfcManager.cpp",
+              "range": {
+                "startLine": 3002,
+                "startChar": 0,
+                "endLine": 3006,
+                "endChar": 0
+              },
+              "replacement": "  for (int i \u003d 0; i \u003c timeout_len; ++i) {\n    command.push_back(timeout_arr[i]);\n  }\n  env-\u003eReleaseByteArrayElements(timeout, (jbyte *) timeout_arr, JNI_ABORT);\n"
+            },
+            {
+              "path": "NfcNci/nci/jni/NativeNfcManager.cpp",
+              "range": {
+                "startLine": 3007,
+                "startChar": 0,
+                "endLine": 3009,
+                "endChar": 0
+              },
+              "replacement": "  uint8_t num_exit_frames \u003d env-\u003eGetArrayLength(exit_frames);\n  command.push_back(num_exit_frames);\n"
+            },
+            {
+              "path": "NfcNci/nci/jni/NativeNfcManager.cpp",
+              "range": {
+                "startLine": 3010,
+                "startChar": 0,
+                "endLine": 3018,
+                "endChar": 0
+              },
+              "replacement": "  if (num_exit_frames \u003e 0) {\n    jobject exit_frame \u003d env-\u003eGetObjectArrayElement(exit_frames, 0);\n    jclass clazz \u003d env-\u003eGetObjectClass(exit_frame);\n    jmethodID is_prefix_allowed \u003d env-\u003eGetMethodID(clazz, \"isPrefixMatchingAllowed\", \"()Z\");\n    jmethodID get_data \u003d env-\u003eGetMethodID(clazz, \"getData\", \"()[B\");\n    jmethodID get_data_mask \u003d env-\u003eGetMethodID(clazz, \"getDataMask\", \"()[B\");\n    jmethodID get_tech \u003d env-\u003eGetMethodID(clazz, \"getNfcTech\", \"()I\");\n    jmethodID get_power_state \u003d env-\u003eGetMethodID(clazz, \"getPowerState\", \"()I\");\n"
+            },
+            {
+              "path": "NfcNci/nci/jni/NativeNfcManager.cpp",
+              "range": {
+                "startLine": 3019,
+                "startChar": 0,
+                "endLine": 3021,
+                "endChar": 0
+              },
+              "replacement": "    for (int i \u003d 0; i \u003c num_exit_frames; ++i) {\n      jobject frame \u003d env-\u003eGetObjectArrayElement(exit_frames, i);\n"
+            },
+            {
+              "path": "NfcNci/nci/jni/NativeNfcManager.cpp",
+              "range": {
+                "startLine": 3022,
+                "startChar": 0,
+                "endLine": 3028,
+                "endChar": 0
+              },
+              "replacement": "      uint8_t qualifier_type \u003d 0x00;\n      if (env-\u003eCallBooleanMethod(frame, is_prefix_allowed)) {\n        qualifier_type |\u003d 0b00010000;\n      }\n      qualifier_type |\u003d env-\u003eCallIntMethod(frame, get_tech);\n      command.push_back(qualifier_type);\n"
+            },
+            {
+              "path": "NfcNci/nci/jni/NativeNfcManager.cpp",
+              "range": {
+                "startLine": 3029,
+                "startChar": 0,
+                "endLine": 3030,
+                "endChar": 0
+              },
+              "replacement": "      uint8_t power_state \u003d env-\u003eCallIntMethod(frame, get_power_state);\n"
+            },
+            {
+              "path": "NfcNci/nci/jni/NativeNfcManager.cpp",
+              "range": {
+                "startLine": 3031,
+                "startChar": 0,
+                "endLine": 3034,
+                "endChar": 0
+              },
+              "replacement": "      jbyteArray data \u003d (jbyteArray) env-\u003eCallObjectMethod(frame, get_data);\n      uint8_t data_len \u003d env-\u003eGetArrayLength(data);\n      auto* data_arr \u003d (uint8_t*) env-\u003eGetByteArrayElements(data, nullptr);\n"
+            },
+            {
+              "path": "NfcNci/nci/jni/NativeNfcManager.cpp",
+              "range": {
+                "startLine": 3035,
+                "startChar": 0,
+                "endLine": 3038,
+                "endChar": 0
+              },
+              "replacement": "      jbyteArray data_mask \u003d (jbyteArray) env-\u003eCallObjectMethod(frame, get_data_mask);\n      uint8_t data_mask_len \u003d env-\u003eGetArrayLength(data_mask);\n      auto* data_mask_arr \u003d (uint8_t*) env-\u003eGetByteArrayElements(data_mask, nullptr);\n"
+            },
+            {
+              "path": "NfcNci/nci/jni/NativeNfcManager.cpp",
+              "range": {
+                "startLine": 3039,
+                "startChar": 0,
+                "endLine": 3040,
+                "endChar": 0
+              },
+              "replacement": "      uint8_t value_len \u003d 1 + data_len + data_mask_len;\n"
+            },
+            {
+              "path": "NfcNci/nci/jni/NativeNfcManager.cpp",
+              "range": {
+                "startLine": 3041,
+                "startChar": 0,
+                "endLine": 3043,
+                "endChar": 0
+              },
+              "replacement": "      command.push_back(value_len);\n      command.push_back(power_state);\n"
+            },
+            {
+              "path": "NfcNci/nci/jni/NativeNfcManager.cpp",
+              "range": {
+                "startLine": 3044,
+                "startChar": 0,
+                "endLine": 3053,
+                "endChar": 0
+              },
+              "replacement": "      for (int j \u003d 0; j \u003c data_len; ++j) {\n        command.push_back(data_arr[j]);\n      }\n      for (int j \u003d 0; j \u003c data_mask_len; ++j) {\n        command.push_back(data_mask_arr[j]);\n      }\n      env-\u003eReleaseByteArrayElements(data, (jbyte *) data_arr, JNI_ABORT);\n      env-\u003eReleaseByteArrayElements(data_mask, (jbyte *) data_mask_arr, JNI_ABORT);\n"
+            },
+            {
+              "path": "NfcNci/nci/jni/NativeNfcManager.cpp",
+              "range": {
+                "startLine": 3054,
+                "startChar": 0,
+                "endLine": 3054,
+                "endChar": 0
+              },
+              "replacement": "  }\n"
+            },
+            {
+              "path": "NfcNci/nci/jni/NativeNfcManager.cpp",
+              "range": {
+                "startLine": 3055,
+                "startChar": 0,
+                "endLine": 3060,
+                "endChar": 0
+              },
+              "replacement": "  bool reenableDiscovery \u003d false;\n  if (sRfEnabled) {\n    startRfDiscovery(false);\n    reenableDiscovery \u003d true;\n  }\n"
+            },
+            {
+              "path": "NfcNci/nci/jni/NativeNfcManager.cpp",
+              "range": {
+                "startLine": 3061,
+                "startChar": 0,
+                "endLine": 3066,
+                "endChar": 0
+              },
+              "replacement": "  // TODO make helper to send single command and wait on response\n  {\n    SyncEventGuard guard(gNfaVsCommand);\n    tNFA_STATUS status \u003d NFA_SendVsCommand(NCI_MSG_PROP_ANDROID, command.size(),\n                                           command.data(), nfaVSCallback);\n"
+            },
+            {
+              "path": "NfcNci/nci/jni/NativeNfcManager.cpp",
+              "range": {
+                "startLine": 3067,
+                "startChar": 0,
+                "endLine": 3079,
+                "endChar": 0
+              },
+              "replacement": "    if (status \u003d\u003d NFA_STATUS_OK) {\n      if (!gNfaVsCommand.wait(1000)) {\n        LOG(ERROR) \u003c\u003c StringPrintf(\n                \"%s: Timed out waiting for a response to set exit frame table \",\n                __FUNCTION__);\n        gVSCmdStatus \u003d NFA_STATUS_FAILED;\n      }\n    } else {\n      LOG(DEBUG) \u003c\u003c StringPrintf(\"%s: Failed to set exit frame table\",\n                                 __FUNCTION__);\n      gVSCmdStatus \u003d NFA_STATUS_FAILED;\n"
+            },
+            {
+              "path": "NfcNci/nci/jni/NativeNfcManager.cpp",
+              "range": {
+                "startLine": 3080,
+                "startChar": 0,
+                "endLine": 3080,
+                "endChar": 0
+              },
+              "replacement": "  }\n"
+            },
+            {
+              "path": "NfcNci/nci/jni/NativeNfcManager.cpp",
+              "range": {
+                "startLine": 3081,
+                "startChar": 0,
+                "endLine": 3084,
+                "endChar": 0
+              },
+              "replacement": "  if (reenableDiscovery) {\n    startRfDiscovery(true);\n  }\n"
+            },
+            {
+              "path": "NfcNci/nci/jni/NativeNfcManager.cpp",
+              "range": {
+                "startLine": 3085,
+                "startChar": 0,
+                "endLine": 3086,
+                "endChar": 0
+              },
+              "replacement": "  return gVSCmdStatus \u003d\u003d NFA_STATUS_OK;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5069ab26c5908a3253fccbc92cf01ce1a3dc4484",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3bee08f_e417cc05",
+        "filename": "framework/java/android/nfc/NfcAdapter.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-02-28T22:45:00Z",
+      "side": 1,
+      "message": "Move this closer to the other `FLAG_XXX` constants like `FLAG_READER_SKIP_NDEF_CHECK`. Also, rename to `FLAG_READER_TECH_A_POLLING_LOOP_ANNOTATION`.\n\nDid you intend to make this public? it\u0027s flagged, but @hide now.",
+      "range": {
+        "startLine": 286,
+        "startChar": 31,
+        "endLine": 286,
+        "endChar": 61
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "85ec216d_27c11caa",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "framework/java/android/nfc/NfcAdapter.java",
+              "range": {
+                "startLine": 276,
+                "startChar": 0,
+                "endLine": 287,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "framework/java/android/nfc/NfcAdapter.java",
+              "range": {
+                "startLine": 395,
+                "startChar": 0,
+                "endLine": 395,
+                "endChar": 0
+              },
+              "replacement": "    /**\n     * Key to specify an NFC-A polling loop annotation in the extras Bundle when calling\n     * {@link #enableReaderMode(Activity, ReaderCallback, int, Bundle)}.\n     *\n     * This polling loop annotation will be included as a non-standard polling frame which will be\n     * reported to via {@link android.nfc.cardemulation.HostApduService#processPollingFrames(List)}\n     *\n     * @hide\n     */\n    @FlaggedApi(com.android.nfc.module.flags.Flags.FLAG_READER_MODE_ANNOTATIONS)\n    public static final String FLAG_READER_TECH_A_POLLING_LOOP_ANNOTATION \u003d\n            \"TECH_A_POLLING_LOOP_ANNOTATION\";\n\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5069ab26c5908a3253fccbc92cf01ce1a3dc4484",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
