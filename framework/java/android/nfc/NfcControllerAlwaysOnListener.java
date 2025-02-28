@@ -32,15 +32,42 @@ import java.util.concurrent.Executor;
 public class NfcControllerAlwaysOnListener extends INfcControllerAlwaysOnListener.Stub {
     private static final String TAG = NfcControllerAlwaysOnListener.class.getSimpleName();
 
-    private final INfcAdapter mAdapter;
-
     private final Map<ControllerAlwaysOnListener, Executor> mListenerMap = new HashMap<>();
 
     private boolean mCurrentState = false;
     private boolean mIsRegistered = false;
 
-    public NfcControllerAlwaysOnListener(@NonNull INfcAdapter adapter) {
-        mAdapter = adapter;
+    private void linkToNfcDeath() {
+        try {
+            mDeathRecipient = new IBinder.DeathRecipient() {
+                @Override
+                public void binderDied() {
+                    synchronized (this) {
+                        mDeathRecipient = null;
+                    }
+                    Handler handler = new Handler(Looper.getMainLooper());
+                    handler.postDelayed(new Runnable() {
+                        public void run() {
+                            try {
+                                synchronized (this) {
+                                    if (!mListenerMap.isEmpty()) {
+                                        NfcAdapter.callService(() ->
+                                                NfcAdapter.getService()
+                                                        .registerAlwaysOnListener(
+                                                                NfcControllerAlwaysOnListener.this));
+                                    }
+                                }
+                            } catch (Throwable t) {
+                                handler.postDelayed(this, 50);
+                            }
+                        }
+                    }, 50);
+                }
+            };
+            NfcAdapter.getService().asBinder().linkToDeath(mDeathRecipient, 0);
+        } catch (RemoteException re) {
+            Log.e(TAG, "Couldn't link to death");
+        }
     }
 
     /**
@@ -52,12 +79,8 @@ public class NfcControllerAlwaysOnListener extends INfcControllerAlwaysOnListene
      */
     public void register(@NonNull Executor executor,
             @NonNull ControllerAlwaysOnListener listener) {
-        try {
-            if (!mAdapter.isControllerAlwaysOnSupported()) {
-                return;
-            }
-        } catch (RemoteException e) {
-            Log.w(TAG, "Failed to register");
+        if (!NfcAdapter.callServiceReturn(
+                () -> NfcAdapter.getService().isControllerAlwaysOnSupported(), false)) {
             return;
         }
         synchronized (this) {
@@ -67,12 +90,12 @@ public class NfcControllerAlwaysOnListener extends INfcControllerAlwaysOnListene
 
             mListenerMap.put(listener, executor);
             if (!mIsRegistered) {
-                try {
-                    mAdapter.registerControllerAlwaysOnListener(this);
+                final NfcControllerAlwaysOnListener listener = this;
+                NfcAdapter.callService(() -> {
+                    NfcAdapter.getService().registerControllerAlwaysOnListener(listener);
+                    linkToNfcDeath();
                     mIsRegistered = true;
-                } catch (RemoteException e) {
-                    Log.w(TAG, "Failed to register");
-                }
+                });
             }
         }
     }
@@ -99,12 +122,15 @@ public class NfcControllerAlwaysOnListener extends INfcControllerAlwaysOnListene
             mListenerMap.remove(listener);
 
             if (mListenerMap.isEmpty() && mIsRegistered) {
-                try {
-                    mAdapter.unregisterControllerAlwaysOnListener(this);
-                } catch (RemoteException e) {
-                    Log.w(TAG, "Failed to unregister");
-                }
-                mIsRegistered = false;
+                final NfcControllerAlwaysOnListener listener = this;
+                NfcAdapter.callService(() -> {
+                    NfcAdapter.getService().unregisterControllerAlwaysOnListener(listener);
+                    if (mDeathRecipient != null) {
+                        NfcAdapter.getService().asBinder().unlinkToDeath(mDeathRecipient, 0);
+                        mDeathRecipient = null;
+                    }
+                    mIsRegistered = false;
+                });
             }
         }
     }
