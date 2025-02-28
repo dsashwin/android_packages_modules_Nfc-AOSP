@@ -16,6 +16,8 @@
 
 package android.nfc;
 
+import static com.android.dx.mockito.inline.extended.ExtendedMockito.doCallRealMethod;
+
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyBoolean;
 import static org.mockito.Mockito.doNothing;
@@ -24,6 +26,7 @@ import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
 import android.nfc.NfcAdapter.ControllerAlwaysOnListener;
 import android.os.RemoteException;
@@ -31,8 +34,12 @@ import android.os.RemoteException;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.filters.SmallTest;
 
+import com.android.modules.utils.testing.ExtendedMockitoRule;
+
 import org.junit.Test;
 import org.junit.runner.RunWith;
+import org.mockito.MockitoSession;
+import org.mockito.quality.Strictness;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -46,8 +53,16 @@ import java.util.concurrent.Executor;
 public class NfcControllerAlwaysOnListenerTest {
 
     private INfcAdapter mNfcAdapter = mock(INfcAdapter.class);
+    private MockitoSession mStaticMockSession;
 
     private Throwable mThrowRemoteException = new RemoteException("RemoteException");
+
+    @Rule
+    public final ExtendedMockitoRule mExtendedMockitoRule =
+            new ExtendedMockitoRule.Builder(this)
+                    .mockStatic(NfcAdapter.class)
+                    .setStrictness(Strictness.LENIENT)
+                    .build();
 
     private static Executor getExecutor() {
         return new Executor() {
@@ -62,12 +77,22 @@ public class NfcControllerAlwaysOnListenerTest {
         verify(listener, times(1)).onControllerAlwaysOnChanged(anyBoolean());
     }
 
+    @Before
+    public void setUp() {
+        when(NfcAdapter.getService()).thenReturn(mNfcAdapter);
+        when(mNfcAdapter.asBinder()).thenReturn(mock(IBinder.class));
+        doCallRealMethod()
+                .when(
+                        (MockedVoidMethod)
+                                () -> NfcAdapter.callService(any(NfcAdapter.ServiceCall.class)));
+    }
+
     @Test
     public void testRegister_RegisterUnregisterWhenNotSupported() throws RemoteException {
         // isControllerAlwaysOnSupported() returns false, not supported.
         doReturn(false).when(mNfcAdapter).isControllerAlwaysOnSupported();
         NfcControllerAlwaysOnListener mListener =
-                new NfcControllerAlwaysOnListener(mNfcAdapter);
+                new NfcControllerAlwaysOnListener();
         ControllerAlwaysOnListener mockListener1 = mock(ControllerAlwaysOnListener.class);
         ControllerAlwaysOnListener mockListener2 = mock(ControllerAlwaysOnListener.class);
 
@@ -94,7 +119,7 @@ public class NfcControllerAlwaysOnListenerTest {
     public void testRegister_RegisterUnregister() throws RemoteException {
         doReturn(true).when(mNfcAdapter).isControllerAlwaysOnSupported();
         NfcControllerAlwaysOnListener mListener =
-                new NfcControllerAlwaysOnListener(mNfcAdapter);
+                new NfcControllerAlwaysOnListener();
         ControllerAlwaysOnListener mockListener1 = mock(ControllerAlwaysOnListener.class);
         ControllerAlwaysOnListener mockListener2 = mock(ControllerAlwaysOnListener.class);
 
@@ -121,7 +146,7 @@ public class NfcControllerAlwaysOnListenerTest {
     public void testRegister_FirstRegisterFails() throws RemoteException {
         doReturn(true).when(mNfcAdapter).isControllerAlwaysOnSupported();
         NfcControllerAlwaysOnListener mListener =
-                new NfcControllerAlwaysOnListener(mNfcAdapter);
+                new NfcControllerAlwaysOnListener();
         ControllerAlwaysOnListener mockListener1 = mock(ControllerAlwaysOnListener.class);
         ControllerAlwaysOnListener mockListener2 = mock(ControllerAlwaysOnListener.class);
 
@@ -165,7 +190,7 @@ public class NfcControllerAlwaysOnListenerTest {
     @Test
     public void testNotify_AllListenersNotified() throws RemoteException {
         doReturn(true).when(mNfcAdapter).isControllerAlwaysOnSupported();
-        NfcControllerAlwaysOnListener listener = new NfcControllerAlwaysOnListener(mNfcAdapter);
+        NfcControllerAlwaysOnListener listener = new NfcControllerAlwaysOnListener();
         List<ControllerAlwaysOnListener> mockListeners = new ArrayList<>();
         for (int i = 0; i < 10; i++) {
             ControllerAlwaysOnListener mockListener = mock(ControllerAlwaysOnListener.class);
@@ -189,7 +214,7 @@ public class NfcControllerAlwaysOnListenerTest {
     }
 
     private void runStateChangeValue(boolean isEnabledIn, boolean isEnabledOut) {
-        NfcControllerAlwaysOnListener listener = new NfcControllerAlwaysOnListener(mNfcAdapter);
+        NfcControllerAlwaysOnListener listener = new NfcControllerAlwaysOnListener();
         ControllerAlwaysOnListener mockListener = mock(ControllerAlwaysOnListener.class);
         listener.register(getExecutor(), mockListener);
         listener.onControllerAlwaysOnChanged(isEnabledIn);
