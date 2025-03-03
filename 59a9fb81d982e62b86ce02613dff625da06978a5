@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a668163d_98f04188",
+        "filename": "framework/java/android/nfc/NfcAdapter.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-03-03T22:28:15Z",
+      "side": 1,
+      "message": "Clarify that this should be a byte array, it\u0027s not clear from reading docs now.",
+      "range": {
+        "startLine": 277,
+        "startChar": 6,
+        "endLine": 277,
+        "endChar": 55
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c40df669_57db8f2d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "framework/java/android/nfc/NfcAdapter.java",
+              "range": {
+                "startLine": 277,
+                "startChar": 0,
+                "endLine": 278,
+                "endChar": 0
+              },
+              "replacement": "     * Key to specify an NFC-A polling loop annotation (byte array) in the extras Bundle when calling\n"
+            }
+          ]
+        }
+      ],
+      "revId": "59a9fb81d982e62b86ce02613dff625da06978a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
