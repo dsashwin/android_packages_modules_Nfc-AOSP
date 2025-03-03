@@ -280,9 +280,6 @@ void nativeNfcTag_setActivatedRfMode(tNFC_DISCOVERY_TYPE rfMode) {
 *******************************************************************************/
 static void ndefHandlerCallback(tNFA_NDEF_EVT event,
                                 tNFA_NDEF_EVT_DATA* eventData) {
-  LOG(DEBUG) << StringPrintf("%s: event=%u, eventData=%p", __func__, event,
-                             eventData);
-
   switch (event) {
     case NFA_NDEF_REGISTER_EVT: {
       tNFA_NDEF_REGISTER& ndef_reg = eventData->ndef_reg;
@@ -573,7 +570,7 @@ static jint nativeNfcTag_doConnect(JNIEnv*, jobject, jint targetIdx,
       sCurrentConnectedTargetProtocol != NFC_PROTOCOL_MIFARE &&
       sCurrentConnectedTargetProtocol == sCurrentActivatedProtocl) {
     LOG(DEBUG) << StringPrintf(
-        "%s() Nfc type = 0x%x, do nothing for non ISO_DEP and non Mifare ",
+        "%s: Nfc type = 0x%x, do nothing for non ISO_DEP and non Mifare ",
         __func__, sCurrentConnectedTargetProtocol);
     retCode = NFCSTATUS_SUCCESS;
     goto TheEnd;
@@ -583,7 +580,7 @@ static jint nativeNfcTag_doConnect(JNIEnv*, jobject, jint targetIdx,
       sCurrentConnectedTargetType == TARGET_TYPE_ISO14443_3B) {
     if (sCurrentConnectedTargetProtocol != NFC_PROTOCOL_MIFARE) {
       LOG(DEBUG) << StringPrintf(
-          "%s: switching to tech: %d need to switch rf intf to frame", __func__,
+          "%s: switching to tech: %x need to switch rf intf to frame", __func__,
           sCurrentConnectedTargetType);
       intfType = NFA_INTERFACE_FRAME;
     }
@@ -647,8 +644,7 @@ static int reSelect(tNFA_INTF_TYPE rfInterface, bool fSwitchIfNeeded) {
                                __func__);
     sRfInterfaceMutex.unlock();
     return 0;  // success
-  } else
-    LOG(DEBUG) << StringPrintf("%s: DTA; bypass flag not set", __func__);
+  }
 
   NfcTag& natTag = NfcTag::getInstance();
   natTag.setReselect(TRUE);

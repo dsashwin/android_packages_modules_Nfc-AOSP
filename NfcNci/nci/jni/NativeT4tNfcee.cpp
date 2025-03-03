@@ -114,7 +114,7 @@ void NativeT4tNfcee::onNfccShutdown() {
 **
 *******************************************************************************/
 jboolean NativeT4tNfcee::t4tClearData(JNIEnv* e, jobject o) {
-  LOG(DEBUG) << StringPrintf("%s:Enter: ", __func__);
+  LOG(DEBUG) << StringPrintf("%s: Enter: ", __func__);
 
   /*Local variable Initialization*/
   uint8_t pFileId[] = {0xE1, 0x04};
@@ -132,11 +132,11 @@ jboolean NativeT4tNfcee::t4tClearData(JNIEnv* e, jobject o) {
       clear_status = performT4tClearData(pFileId);
       break;
     default:
-      LOG(ERROR) << StringPrintf("%s:Exit: Returnig status : %d", __func__,
+      LOG(ERROR) << StringPrintf("%s: Exit: Returnig status : %d", __func__,
                                  clear_status);
       break;
   }
-  LOG(DEBUG) << StringPrintf("%s:Exit: ", __func__);
+  LOG(DEBUG) << StringPrintf("%s: Exit: ", __func__);
   return clear_status;
 }
 /*******************************************************************************
@@ -185,12 +185,12 @@ jboolean NativeT4tNfcee::performT4tClearData(uint8_t* fileId) {
 **
 *******************************************************************************/
 jboolean NativeT4tNfcee::getT4tStatus(JNIEnv* e, jobject o) {
-  LOG(DEBUG) << StringPrintf("%s:Enter: ", __func__);
+  LOG(DEBUG) << StringPrintf("%s: Enter: ", __func__);
 
   bool t4tStatus = false;
   t4tStatus = NFA_T4tNfcEeIsProcessing();
 
-  LOG(DEBUG) << StringPrintf("%s:Exit: Returnig status : %d", __func__,
+  LOG(DEBUG) << StringPrintf("%s: Exit: Returnig status : %d", __func__,
                              t4tStatus);
   return t4tStatus;
 }
@@ -208,12 +208,12 @@ jboolean NativeT4tNfcee::getT4tStatus(JNIEnv* e, jobject o) {
 *******************************************************************************/
 jboolean NativeT4tNfcee::isT4tNdefNfceeEmulationSupported(JNIEnv* e,
                                                           jobject o) {
-  LOG(DEBUG) << StringPrintf("%s:Enter: ", __func__);
+  LOG(DEBUG) << StringPrintf("%s: Enter: ", __func__);
 
   bool t4tStatus = false;
   t4tStatus = NFA_T4tNfcEeIsEmulationSupported();
 
-  LOG(DEBUG) << StringPrintf("%s:Exit: ", __func__);
+  LOG(DEBUG) << StringPrintf("%s: Exit: ", __func__);
   return t4tStatus;
 }
 
@@ -237,13 +237,13 @@ jint NativeT4tNfcee::t4tWriteData(JNIEnv* e, jobject object, jbyteArray fileId,
 
   ScopedByteArrayRO bytes(e, fileId);
   if (bytes.size() < FILE_ID_LEN) {
-    LOG(ERROR) << StringPrintf("%s:Wrong File Id", __func__);
+    LOG(ERROR) << StringPrintf("%s: Wrong File Id", __func__);
     return ERROR_INVALID_FILE_ID;
   }
 
   ScopedByteArrayRO bytesData(e, data);
   if (bytesData.size() == 0x00) {
-    LOG(ERROR) << StringPrintf("%s:Empty Data", __func__);
+    LOG(ERROR) << StringPrintf("%s: Empty Data", __func__);
     return ERROR_EMPTY_PAYLOAD;
   }
 
@@ -281,7 +281,7 @@ jint NativeT4tNfcee::t4tWriteData(JNIEnv* e, jobject object, jbyteArray fileId,
 
   /*Close connection and start discovery*/
   cleanup();
-  LOG(ERROR) << StringPrintf("%s:Exit: Returnig status : %d", __func__,
+  LOG(ERROR) << StringPrintf("%s: Exit: Returnig status : %d", __func__,
                              t4tWriteReturn);
   return t4tWriteReturn;
 }
@@ -309,7 +309,7 @@ jbyteArray NativeT4tNfcee::t4tReadData(JNIEnv* e, jobject object,
   ScopedByteArrayRO bytes(e, fileId);
   ScopedLocalRef<jbyteArray> result(e, NULL);
   if (bytes.size() < FILE_ID_LEN) {
-    LOG(ERROR) << StringPrintf("%s:Wrong File Id", __func__);
+    LOG(ERROR) << StringPrintf("%s: Wrong File Id", __func__);
     return NULL;
   }
 
@@ -324,7 +324,7 @@ jbyteArray NativeT4tNfcee::t4tReadData(JNIEnv* e, jobject object,
     status = NFA_T4tNfcEeRead(pFileId);
     if ((status != NFA_STATUS_OK) ||
         (mT4tNfcEeRWCEvent.wait(T4TNFCEE_TIMEOUT) == false)) {
-      LOG(ERROR) << StringPrintf("%s:Read Failed, status = 0x%X", __func__,
+      LOG(ERROR) << StringPrintf("%s: Read Failed, status = 0x%X", __func__,
                                  status);
       cleanup();
       return NULL;
@@ -473,7 +473,7 @@ T4TNFCEE_STATUS_t NativeT4tNfcee::validatePreCondition(T4TNFCEE_OPERATIONS_t op,
   } else if (gActivated) {
     t4tNfceeStatus = ERROR_RF_ACTIVATED;
   } else if (fileId == NULL) {
-    LOG(ERROR) << StringPrintf("%s:Invalid File Id", __func__);
+    LOG(ERROR) << StringPrintf("%s: Invalid File Id", __func__);
     t4tNfceeStatus = ERROR_INVALID_FILE_ID;
   }
 
@@ -482,7 +482,7 @@ T4TNFCEE_STATUS_t NativeT4tNfcee::validatePreCondition(T4TNFCEE_OPERATIONS_t op,
       break;
     case OP_WRITE:
       if (data == NULL) {
-        LOG(ERROR) << StringPrintf("%s:Empty data", __func__);
+        LOG(ERROR) << StringPrintf("%s: Empty data", __func__);
         t4tNfceeStatus = ERROR_EMPTY_PAYLOAD;
       }
       break;
@@ -528,7 +528,7 @@ void NativeT4tNfcee::t4tReadComplete(tNFA_STATUS status, tNFA_RX_DATA data) {
  *******************************************************************************/
 void NativeT4tNfcee::t4tWriteComplete(tNFA_STATUS status, tNFA_RX_DATA data) {
   mReadData.len = 0x00;
-  LOG(DEBUG) << StringPrintf("%s: Enter", __func__);
+  LOG(DEBUG) << StringPrintf("%s", __func__);
   if (status == NFA_STATUS_OK) mReadData.len = data.len;
   mT4tOpStatus = status;
   SyncEventGuard g(mT4tNfcEeRWCEvent);
@@ -544,7 +544,7 @@ void NativeT4tNfcee::t4tWriteComplete(tNFA_STATUS status, tNFA_RX_DATA data) {
  **
  *******************************************************************************/
 void NativeT4tNfcee::t4tClearComplete(tNFA_STATUS status) {
-  LOG(DEBUG) << StringPrintf("%s: Enter", __func__);
+  LOG(DEBUG) << StringPrintf("%s", __func__);
   mT4tOpStatus = status;
   SyncEventGuard g(mT4tNfcEeRWCEvent);
   mT4tNfcEeRWCEvent.notifyOne();
@@ -639,15 +639,11 @@ void NativeT4tNfcee::resetBusy() { mBusy = false; }
 **
 *******************************************************************************/
 vector<uint8_t> NativeT4tNfcee::getT4TNfceeAid() {
-  LOG(DEBUG) << StringPrintf("%s:enter", __func__);
-
   std::vector<uint8_t> t4tNfceeAidBuf;
-
+  LOG(DEBUG) << __func__;
   if (NfcConfig::hasKey(NAME_T4T_NDEF_NFCEE_AID)) {
     t4tNfceeAidBuf = NfcConfig::getBytes(NAME_T4T_NDEF_NFCEE_AID);
   }
-
-  LOG(DEBUG) << StringPrintf("%s:Exit", __func__);
 
   return t4tNfceeAidBuf;
 }

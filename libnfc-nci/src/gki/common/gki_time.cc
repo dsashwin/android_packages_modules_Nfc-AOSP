@@ -731,12 +731,12 @@ uint32_t GKI_get_remaining_ticks(TIMER_LIST_Q* p_timer_listq,
       rem_ticks += p_tle->ticks;
     } else {
       LOG(ERROR) << StringPrintf(
-          "GKI_get_remaining_ticks: No timer entry in the list");
+          "%s: No timer entry in the list", __func__);
       return (0);
     }
   } else {
     LOG(ERROR) << StringPrintf(
-        "GKI_get_remaining_ticks: timer entry is not active");
+        "%s: timer entry is not active", __func__);
   }
 
   return (rem_ticks);

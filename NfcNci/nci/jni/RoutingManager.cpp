@@ -206,7 +206,7 @@ bool RoutingManager::initialize(nfc_jni_native_data* native) {
     // Wait for EE info if needed
     SyncEventGuard guard(mEeInfoEvent);
     if (!mReceivedEeInfo) {
-      LOG(INFO) << fn << "Waiting for EE info";
+      LOG(INFO) << fn << ": Waiting for EE info";
       mEeInfoEvent.wait();
     }
   }
@@ -216,12 +216,13 @@ bool RoutingManager::initialize(nfc_jni_native_data* native) {
       mHostListenTechMask & (NFA_TECHNOLOGY_MASK_A | NFA_TECHNOLOGY_MASK_B));
 
   if (nfaStat != NFA_STATUS_OK)
-    LOG(ERROR) << StringPrintf("Failed to configure CE IsoDep technologies");
+    LOG(ERROR) << StringPrintf("%s: Failed to configure CE IsoDep technologies",
+                               fn);
 
   // Register a wild-card for AIDs routed to the host
   nfaStat = NFA_CeRegisterAidOnDH(NULL, 0, stackCallback);
   if (nfaStat != NFA_STATUS_OK)
-    LOG(ERROR) << fn << "Failed to register wildcard AID for DH";
+    LOG(ERROR) << fn << ": Failed to register wildcard AID for DH";
 
   // Trigger RT update
   mEeInfoChanged = true;
@@ -288,7 +289,7 @@ bool RoutingManager::isTypeATypeBTechSupportedInEe(tNFA_HANDLE eeHandle) {
   }
 
   LOG(WARNING) << StringPrintf(
-      "%s; Route does not support A/B, using DH as default", fn);
+      "%s:  Route does not support A/B, using DH as default", fn);
   return false;
 }
 
@@ -323,12 +324,12 @@ bool RoutingManager::addAidRouting(const uint8_t* aid, uint8_t aidLen,
 
   if (aidLen == 0) {
     LOG(DEBUG) << StringPrintf(
-        "%s; default AID on route=%02x, aidInfo=%02x, power=%02x", fn, route,
+        "%s:  default AID on route=%02x, aidInfo=%02x, power=%02x", fn, route,
         aidInfo, power);
     mDefaultAidRouteAdded = true;
   } else {
     LOG(DEBUG) << StringPrintf(
-        "%s; aidLen =%02X, route=%02x, aidInfo=%02x, power=%02x", fn, aidLen,
+        "%s:  aidLen =%02X, route=%02x, aidInfo=%02x, power=%02x", fn, aidLen,
         route, aidInfo, power);
   }
 
@@ -359,12 +360,11 @@ bool RoutingManager::addAidRouting(const uint8_t* aid, uint8_t aidLen,
 *******************************************************************************/
 bool RoutingManager::removeAidRouting(const uint8_t* aid, uint8_t aidLen) {
   static const char fn[] = "RoutingManager::removeAidRouting";
-  LOG(DEBUG) << fn << ": enter";
 
   if (aidLen != 0) {
-    LOG(DEBUG) << StringPrintf(": len=%d, 0x%x 0x%x 0x%x 0x%x 0x%x", aidLen,
-                               *(aid), *(aid + 1), *(aid + 2), *(aid + 3),
-                               *(aid + 4));
+    LOG(DEBUG) << StringPrintf("%s: len=%d, 0x%x 0x%x 0x%x 0x%x 0x%x", __func__,
+                               aidLen, *(aid), *(aid + 1), *(aid + 2),
+                               *(aid + 3), *(aid + 4));
   } else {
     LOG(DEBUG) << fn << ": Remove Empty aid";
   }
@@ -454,7 +454,7 @@ void RoutingManager::onNfccShutdown() {
                                      NFA_EE_MD_DEACTIVATE)) == NFA_STATUS_OK) {
           mEeSetModeEvent.wait();  // wait for NFA_EE_MODE_SET_EVT
         } else {
-          LOG(ERROR) << fn << "Failed to set EE inactive";
+          LOG(ERROR) << fn << ": Failed to set EE inactive";
         }
       }
     }
@@ -476,7 +476,7 @@ void RoutingManager::notifyActivated(uint8_t technology) {
   JNIEnv* e = NULL;
   ScopedAttach attach(mNativeData->vm, &e);
   if (e == NULL) {
-    LOG(ERROR) << "jni env is null";
+    LOG(ERROR) << __func__<< ": jni env is null";
     return;
   }
 
@@ -485,7 +485,7 @@ void RoutingManager::notifyActivated(uint8_t technology) {
                     (int)technology);
   if (e->ExceptionCheck()) {
     e->ExceptionClear();
-    LOG(ERROR) << "fail notify";
+    LOG(ERROR) << __func__ << ": fail notify";
   }
 }
 
@@ -518,7 +518,7 @@ bool RoutingManager::getNameOfEe(tNFA_HANDLE ee_handle, std::string& eeName) {
     }
   }
 
-  LOG(WARNING) << "Incorrect EE Id";
+  LOG(WARNING) << __func__ << ": Incorrect EE Id";
   return false;
 }
 
@@ -630,7 +630,7 @@ void RoutingManager::notifyDeactivated(uint8_t technology) {
   JNIEnv* e = NULL;
   ScopedAttach attach(mNativeData->vm, &e);
   if (e == NULL) {
-    LOG(ERROR) << "jni env is null";
+    LOG(ERROR) << __func__ << ": jni env is null";
     return;
   }
 
@@ -639,7 +639,8 @@ void RoutingManager::notifyDeactivated(uint8_t technology) {
                     JNI_FALSE);
   if (e->ExceptionCheck()) {
     e->ExceptionClear();
-    LOG(ERROR) << StringPrintf("Fail to notify Ee listen active status.");
+    LOG(ERROR) << StringPrintf("%s: Fail to notify Ee listen active status",
+                               __func__);
   }
 
   e->CallVoidMethod(mNativeData->manager,
@@ -647,7 +648,7 @@ void RoutingManager::notifyDeactivated(uint8_t technology) {
                     (int)technology);
   if (e->ExceptionCheck()) {
     e->ExceptionClear();
-    LOG(ERROR) << StringPrintf("fail notify");
+    LOG(ERROR) << StringPrintf("%s: fail notify", __func__);
   }
 }
 
@@ -675,7 +676,7 @@ void RoutingManager::handleData(uint8_t technology, const uint8_t* data,
     }
     // entire data packet has been received; no more NFA_CE_DATA_EVT
   } else if (status == NFA_STATUS_FAILED) {
-    LOG(ERROR) << "RoutingManager::handleData: read data fail";
+    LOG(ERROR) << __func__ << ": read data fail";
     goto TheEnd;
   }
 
@@ -683,14 +684,14 @@ void RoutingManager::handleData(uint8_t technology, const uint8_t* data,
     JNIEnv* e = NULL;
     ScopedAttach attach(mNativeData->vm, &e);
     if (e == NULL) {
-      LOG(ERROR) << "jni env is null";
+      LOG(ERROR) << __func__ << ": jni env is null";
       goto TheEnd;
     }
 
     ScopedLocalRef<jobject> dataJavaArray(
         e, e->NewByteArray(mRxDataBuffer.size()));
     if (dataJavaArray.get() == NULL) {
-      LOG(ERROR) << "fail allocate array";
+      LOG(ERROR) << __func__ << ": fail allocate array";
       goto TheEnd;
     }
 
@@ -698,7 +699,7 @@ void RoutingManager::handleData(uint8_t technology, const uint8_t* data,
                           mRxDataBuffer.size(), (jbyte*)(&mRxDataBuffer[0]));
     if (e->ExceptionCheck()) {
       e->ExceptionClear();
-      LOG(ERROR) << "fail fill array";
+      LOG(ERROR) << __func__ << ": fail fill array";
       goto TheEnd;
     }
 
@@ -707,7 +708,7 @@ void RoutingManager::handleData(uint8_t technology, const uint8_t* data,
                       (int)technology, dataJavaArray.get());
     if (e->ExceptionCheck()) {
       e->ExceptionClear();
-      LOG(ERROR) << "fail notify";
+      LOG(ERROR) << __func__ << ": fail notify";
     }
   }
 TheEnd:
@@ -727,7 +728,7 @@ void RoutingManager::notifyEeUpdated() {
   JNIEnv* e = NULL;
   ScopedAttach attach(mNativeData->vm, &e);
   if (e == NULL) {
-    LOG(ERROR) << "jni env is null";
+    LOG(ERROR) << __func__ << ": jni env is null";
     return;
   }
 
@@ -735,7 +736,7 @@ void RoutingManager::notifyEeUpdated() {
                     android::gCachedNfcManagerNotifyEeUpdated);
   if (e->ExceptionCheck()) {
     e->ExceptionClear();
-    LOG(ERROR) << "fail notify";
+    LOG(ERROR) << __func__ << ": fail notify";
   }
 }
 
@@ -751,7 +752,6 @@ void RoutingManager::notifyEeUpdated() {
 void RoutingManager::stackCallback(uint8_t event,
                                    tNFA_CONN_EVT_DATA* eventData) {
   static const char fn[] = "RoutingManager::stackCallback";
-  LOG(DEBUG) << StringPrintf("%s: event=0x%X", fn, event);
   RoutingManager& routingManager = RoutingManager::getInstance();
 
   switch (event) {
@@ -769,6 +769,7 @@ void RoutingManager::stackCallback(uint8_t event,
     } break;
 
     case NFA_CE_ACTIVATED_EVT: {
+      LOG(DEBUG) << StringPrintf("%s: NFA_CE_ACTIVATED_EVT;", fn);
       routingManager.notifyActivated(NFA_TECHNOLOGY_MASK_A);
     } break;
 
@@ -806,11 +807,11 @@ void RoutingManager::stackCallback(uint8_t event,
 *******************************************************************************/
 void RoutingManager::updateRoutingTable() {
   static const char fn[] = "RoutingManager::updateRoutingTable";
-  LOG(DEBUG) << fn << "(enter)";
+  LOG(DEBUG) << fn << ":(enter)";
   mSeTechMask = updateEeTechRouteSetting();
   updateDefaultRoute();
   updateDefaultProtocolRoute();
-  LOG(DEBUG) << fn << "(exit)";
+  LOG(DEBUG) << fn << ":(exit)";
 }
 
 /*******************************************************************************
@@ -824,7 +825,7 @@ void RoutingManager::updateRoutingTable() {
 *******************************************************************************/
 void RoutingManager::updateIsoDepProtocolRoute(int route) {
   static const char fn[] = "RoutingManager::updateIsoDepProtocolRoute";
-  LOG(DEBUG) << StringPrintf("%s; New default ISO-DEP route: 0x%x", fn, route);
+  LOG(DEBUG) << StringPrintf("%s:  New default ISO-DEP route: 0x%x", fn, route);
   mEeInfoChanged = true;
   mDefaultIsoDepRoute = route;
 }
@@ -840,7 +841,7 @@ void RoutingManager::updateIsoDepProtocolRoute(int route) {
 *******************************************************************************/
 void RoutingManager::updateSystemCodeRoute(int route) {
   static const char fn[] = "RoutingManager::updateSystemCodeRoute";
-  LOG(DEBUG) << StringPrintf("%s; New default SC route: 0x%x", fn,
+  LOG(DEBUG) << StringPrintf("%s:  New default SC route: 0x%x", fn,
                              route);
   mEeInfoChanged = true;
   mDefaultSysCodeRoute = route;
@@ -859,7 +860,7 @@ void RoutingManager::updateSystemCodeRoute(int route) {
 void RoutingManager::updateDefaultProtocolRoute() {
   static const char fn[] = "RoutingManager::updateDefaultProtocolRoute";
 
-  LOG(DEBUG) << StringPrintf("%s; Default ISO-DEP route: 0x%x", fn,
+  LOG(DEBUG) << StringPrintf("%s:  Default ISO-DEP route: 0x%x", fn,
                              mDefaultIsoDepRoute);
   // Default Routing for ISO-DEP
   tNFA_PROTOCOL_MASK protoMask = NFA_PROTOCOL_MASK_ISO_DEP;
@@ -894,7 +895,7 @@ void RoutingManager::updateDefaultProtocolRoute() {
     if (nfaStat == NFA_STATUS_OK)
       mRoutingEvent.wait();
     else
-      LOG(ERROR) << fn << "Fail to set default proto routing for T3T";
+      LOG(ERROR) << fn << ": Fail to set default proto routing for T3T";
   }
 }
 
@@ -913,7 +914,7 @@ void RoutingManager::updateDefaultRoute() {
 
   if (NFC_GetNCIVersion() != NCI_VERSION_2_0) return;
 
-  LOG(DEBUG) << StringPrintf("%s; Default SC route: 0x%x", fn,
+  LOG(DEBUG) << StringPrintf("%s:  Default SC route: 0x%x", fn,
                              mDefaultSysCodeRoute);
 
   // Register System Code for routing
@@ -935,7 +936,7 @@ void RoutingManager::updateDefaultRoute() {
 
   // Check if default AID was already added or not
   if (!mDefaultAidRouteAdded) {
-    LOG(DEBUG) << StringPrintf("%s; Default AID route: 0x%x", fn,
+    LOG(DEBUG) << StringPrintf("%s:  Default AID route: 0x%x", fn,
                                defaultAidRoute);
 
     // Register zero lengthy Aid for default Aid Routing
@@ -975,8 +976,8 @@ void RoutingManager::updateDefaultRoute() {
 tNFA_TECHNOLOGY_MASK RoutingManager::updateTechnologyABFRoute(int route,
                                                               int felicaRoute) {
   static const char fn[] = "RoutingManager::updateTechnologyABFRoute";
-  LOG(DEBUG) << StringPrintf("%s; New default A/B route: 0x%x", fn, route);
-  LOG(DEBUG) << StringPrintf("%s; New default F route: 0x%x", fn, felicaRoute);
+  LOG(DEBUG) << StringPrintf("%s:  New default A/B route: 0x%x", fn, route);
+  LOG(DEBUG) << StringPrintf("%s:  New default F route: 0x%x", fn, felicaRoute);
   mEeInfoChanged = true;
   mDefaultFelicaRoute = felicaRoute;
   mDefaultOffHostRoute = route;
@@ -996,12 +997,12 @@ tNFA_TECHNOLOGY_MASK RoutingManager::updateEeTechRouteSetting() {
   static const char fn[] = "RoutingManager::updateEeTechRouteSetting";
   tNFA_TECHNOLOGY_MASK allSeTechMask = 0x00;
 
-  LOG(DEBUG) << StringPrintf("%s; Default route A/B: 0x%x", fn,
+  LOG(DEBUG) << StringPrintf("%s:  Default route A/B: 0x%x", fn,
                              mDefaultOffHostRoute);
-  LOG(DEBUG) << StringPrintf("%s; Default route F: 0x%x", fn,
+  LOG(DEBUG) << StringPrintf("%s:  Default route F: 0x%x", fn,
                              mDefaultFelicaRoute);
 
-  LOG(DEBUG) << StringPrintf("%s; Nb NFCEE: %d", fn, mEeInfo.num_ee);
+  LOG(DEBUG) << StringPrintf("%s:  Nb NFCEE: %d", fn, mEeInfo.num_ee);
 
   tNFA_STATUS nfaStat;
 
@@ -1050,8 +1051,8 @@ tNFA_TECHNOLOGY_MASK RoutingManager::updateEeTechRouteSetting() {
 
     LOG(DEBUG) << StringPrintf("%s: seTechMask[%u]=0x%02x", fn, i, seTechMask);
     if (seTechMask != 0x00) {
-      LOG(DEBUG) << StringPrintf(": Configuring tech mask 0x%02x on EE 0x%04x",
-                                 seTechMask, eeHandle);
+      LOG(DEBUG) << StringPrintf("%s: Configuring tech mask 0x%02x on EE 0x%04x",
+                                 fn, seTechMask, eeHandle);
 
       nfaStat = NFA_CeConfigureUiccListenTech(eeHandle, seTechMask);
       if (nfaStat != NFA_STATUS_OK)
@@ -1144,7 +1145,7 @@ void RoutingManager::nfaEeCallback(tNFA_EE_EVT event,
 
   RoutingManager& routingManager = RoutingManager::getInstance();
   if (!eventData) {
-    LOG(ERROR) << "eventData is null";
+    LOG(ERROR) << fn << ": eventData is null";
     return;
   }
   routingManager.mCbEventData = *eventData;
@@ -1490,7 +1491,7 @@ void RoutingManager::nfcFCeCallback(uint8_t event,
 *******************************************************************************/
 bool RoutingManager::setNfcSecure(bool enable) {
   mSecureNfcEnabled = enable;
-  LOG(INFO) << "setNfcSecure NfcService " << enable;
+  LOG(INFO) << __func__ << ": enable= " << enable;
   NFA_SetNfcSecure(enable);
   return true;
 }
@@ -1509,7 +1510,7 @@ void RoutingManager::eeSetPwrAndLinkCtrl(uint8_t config) {
   tNFA_STATUS status = NFA_STATUS_OK;
 
   if (mOffHostRouteEse.size() > 0) {
-    LOG(DEBUG) << StringPrintf("%s - nfceeId: 0x%02X, config: 0x%02X", fn,
+    LOG(DEBUG) << StringPrintf("%s: nfceeId: 0x%02X, config: 0x%02X", fn,
                                mOffHostRouteEse[0], config);
 
     SyncEventGuard guard(mEePwrAndLinkCtrlEvent);
@@ -1542,12 +1543,12 @@ void RoutingManager::eeSetPwrAndLinkCtrl(uint8_t config) {
 void RoutingManager::clearRoutingEntry(int clearFlags) {
   static const char fn[] = "RoutingManager::clearRoutingEntry";
 
-  LOG(DEBUG) << StringPrintf("%s;  clearFlags = %x", fn, clearFlags);
+  LOG(DEBUG) << StringPrintf("%s:   clearFlags = %x", fn, clearFlags);
   tNFA_STATUS nfaStat = NFA_STATUS_FAILED;
   bool clear_tech = false, clear_proto = false, clear_sc = false;
 
   if (clearFlags & CLEAR_AID_ENTRIES) {
-    LOG(DEBUG) << StringPrintf("%s; clear all of aid based routing", fn);
+    LOG(DEBUG) << StringPrintf("%s:  clear all of aid based routing", fn);
     RoutingManager::getInstance().removeAidRouting((uint8_t*)NFA_REMOVE_ALL_AID,
                                                    NFA_REMOVE_ALL_AID_LEN);
     mDefaultAidRouteAdded = false;
