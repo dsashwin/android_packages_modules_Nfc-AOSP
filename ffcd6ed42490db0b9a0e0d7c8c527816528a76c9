@@ -172,6 +172,24 @@
       "parentUuid": "2f97f105_255dd22f",
       "revId": "ffcd6ed42490db0b9a0e0d7c8c527816528a76c9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dae836f_bbac856d",
+        "filename": "libnfc-nci/src/nfa/dm/nfa_dm_discover.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2723,
+      "author": {
+        "id": 1328430
+      },
+      "writtenOn": "2025-03-03T11:49:03Z",
+      "side": 1,
+      "message": "when the RSP is receieved, it seems the nfa_dm_disc_notify_deactivation() is called in line#2697?",
+      "parentUuid": "559c88c8_95c9aea7",
+      "revId": "ffcd6ed42490db0b9a0e0d7c8c527816528a76c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
