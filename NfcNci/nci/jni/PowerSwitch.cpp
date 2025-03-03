@@ -207,9 +207,8 @@ TheEnd:
 }
 
 bool PowerSwitch::setScreenOffPowerState(ScreenOffPowerState newState) {
-  LOG(DEBUG) << StringPrintf(
-      "PowerSwitch::setScreenOffPowerState: level=%s (%u)",
-      screenOffPowerStateToString(newState), newState);
+  LOG(DEBUG) << StringPrintf("PowerSwitch::%s: level=%s (%u)", __func__,
+                             screenOffPowerStateToString(newState), newState);
 
   mMutex.lock();
   mDesiredScreenOffPowerState = (int)newState;
@@ -234,7 +233,7 @@ bool PowerSwitch::setModeOff(PowerActivity deactivated) {
   mCurrActivity &= ~deactivated;
   retVal = mCurrActivity != 0;
   LOG(DEBUG) << StringPrintf(
-      "PowerSwitch::setModeOff(deactivated=0x%x) : mCurrActivity=0x%x",
+      "PowerSwitch::%s(deactivated=0x%x) : mCurrActivity=0x%x", __func__,
       deactivated, mCurrActivity);
   mMutex.unlock();
   return retVal;
@@ -256,8 +255,8 @@ bool PowerSwitch::setModeOn(PowerActivity activated) {
   mCurrActivity |= activated;
   retVal = mCurrActivity != 0;
   LOG(DEBUG) << StringPrintf(
-      "PowerSwitch::setModeOn(activated=0x%x) : mCurrActivity=0x%x", activated,
-      mCurrActivity);
+      "PowerSwitch::%s(activated=0x%x) : mCurrActivity=0x%x", __func__,
+      activated, mCurrActivity);
   mMutex.unlock();
   return retVal;
 }
