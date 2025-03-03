@@ -190,6 +190,24 @@
       "parentUuid": "559c88c8_95c9aea7",
       "revId": "ffcd6ed42490db0b9a0e0d7c8c527816528a76c9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81c838a0_12fe6cae",
+        "filename": "libnfc-nci/src/nfa/dm/nfa_dm_discover.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2723,
+      "author": {
+        "id": 1153044
+      },
+      "writtenOn": "2025-03-03T12:03:53Z",
+      "side": 1,
+      "message": "when the RSP is received, we are in RFST_DISCOVERY state. There is not call to nfa_dm_disc_notify_deactivation()",
+      "parentUuid": "1dae836f_bbac856d",
+      "revId": "ffcd6ed42490db0b9a0e0d7c8c527816528a76c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
