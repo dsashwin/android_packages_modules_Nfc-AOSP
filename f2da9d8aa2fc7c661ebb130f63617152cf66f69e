@@ -52,6 +52,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "391ab34a_6ea5fec2",
+        "filename": "NfcNci/nci/jni/RoutingManager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1009,
+      "author": {
+        "id": 1153044
+      },
+      "writtenOn": "2025-03-03T10:51:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "257a99dd_d7c055fc",
+      "range": {
+        "startLine": 1008,
+        "startChar": 2,
+        "endLine": 1009,
+        "endChar": 49
+      },
+      "revId": "f2da9d8aa2fc7c661ebb130f63617152cf66f69e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "956cd39e_c29edd21",
@@ -107,6 +131,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9ae07cd_4794af92",
+        "filename": "NfcNci/nci/jni/RoutingManager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1069,
+      "author": {
+        "id": 1153044
+      },
+      "writtenOn": "2025-03-03T10:51:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "956cd39e_c29edd21",
+      "revId": "f2da9d8aa2fc7c661ebb130f63617152cf66f69e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4905ad64_1aa6878d",
@@ -154,6 +196,30 @@
           ]
         }
       ],
+      "revId": "f2da9d8aa2fc7c661ebb130f63617152cf66f69e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49bde778_e8713605",
+        "filename": "NfcNci/nci/jni/RoutingManager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1079,
+      "author": {
+        "id": 1153044
+      },
+      "writtenOn": "2025-03-03T10:51:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4905ad64_1aa6878d",
+      "range": {
+        "startLine": 1072,
+        "startChar": 3,
+        "endLine": 1079,
+        "endChar": 3
+      },
       "revId": "f2da9d8aa2fc7c661ebb130f63617152cf66f69e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
