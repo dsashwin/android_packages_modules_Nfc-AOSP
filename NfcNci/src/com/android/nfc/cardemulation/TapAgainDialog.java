@@ -67,7 +67,7 @@ public class TapAgainDialog extends AlertActivity implements DialogInterface.OnC
         Intent intent = getIntent();
         ApduServiceInfo serviceInfo = intent.getParcelableExtra(EXTRA_APDU_SERVICE);
         if (serviceInfo == null) {
-            Log.e(TAG, "serviceInfo is null");
+            Log.e(TAG, "onCreate: serviceInfo is null");
             finish();
             return;
         }
@@ -106,7 +106,7 @@ public class TapAgainDialog extends AlertActivity implements DialogInterface.OnC
         try {
             unregisterReceiver(mReceiver);
         } catch (IllegalArgumentException e) {
-            Log.e(TAG, "Failed to unregister receiver", e);
+            Log.e(TAG, "onDestroy: Failed to unregister receiver", e);
         }
     }
 
