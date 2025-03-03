@@ -1,0 +1,161 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "257a99dd_d7c055fc",
+        "filename": "NfcNci/nci/jni/RoutingManager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1009,
+      "author": {
+        "id": 1328430
+      },
+      "writtenOn": "2025-03-03T09:48:16Z",
+      "side": 1,
+      "message": "these two parameters are not used anymore, and should be removed.",
+      "range": {
+        "startLine": 1008,
+        "startChar": 2,
+        "endLine": 1009,
+        "endChar": 49
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0739ac19_50d1e35c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "NfcNci/nci/jni/RoutingManager.cpp",
+              "range": {
+                "startLine": 1008,
+                "startChar": 0,
+                "endLine": 1011,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "NfcNci/nci/jni/RoutingManager.cpp",
+              "range": {
+                "startLine": 1037,
+                "startChar": 0,
+                "endLine": 1039,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "f2da9d8aa2fc7c661ebb130f63617152cf66f69e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "956cd39e_c29edd21",
+        "filename": "NfcNci/nci/jni/RoutingManager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1069,
+      "author": {
+        "id": 1328430
+      },
+      "writtenOn": "2025-03-03T09:48:16Z",
+      "side": 1,
+      "message": "the host listen mask check should be added. maybe like below?\n!(allSeTechMask \u0026 NFA_TECHNOLOGY_MASK_A) \u0026\u0026 (mHostListenTechMask \u0026 NFA_TECHNOLOGY_MASK_A)",
+      "fixSuggestions": [
+        {
+          "fixId": "a84dcb0e_65beeeb8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "NfcNci/nci/jni/RoutingManager.cpp",
+              "range": {
+                "startLine": 1069,
+                "startChar": 0,
+                "endLine": 1070,
+                "endChar": 0
+              },
+              "replacement": "  if (!(allSeTechMask \u0026 NFA_TECHNOLOGY_MASK_A) \u0026\u0026\n      (mHostListenTechMask \u0026 NFA_TECHNOLOGY_MASK_A)) {\n"
+            },
+            {
+              "path": "NfcNci/nci/jni/RoutingManager.cpp",
+              "range": {
+                "startLine": 1073,
+                "startChar": 0,
+                "endLine": 1074,
+                "endChar": 0
+              },
+              "replacement": "  if (!(allSeTechMask \u0026 NFA_TECHNOLOGY_MASK_B) \u0026\u0026\n      (mHostListenTechMask \u0026 NFA_TECHNOLOGY_MASK_B)) {\n"
+            },
+            {
+              "path": "NfcNci/nci/jni/RoutingManager.cpp",
+              "range": {
+                "startLine": 1077,
+                "startChar": 0,
+                "endLine": 1078,
+                "endChar": 0
+              },
+              "replacement": "  if (!(allSeTechMask \u0026 NFA_TECHNOLOGY_MASK_F) \u0026\u0026\n      (mHostListenTechMask \u0026 NFA_TECHNOLOGY_MASK_F)) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f2da9d8aa2fc7c661ebb130f63617152cf66f69e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4905ad64_1aa6878d",
+        "filename": "NfcNci/nci/jni/RoutingManager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1079,
+      "author": {
+        "id": 1328430
+      },
+      "writtenOn": "2025-03-03T09:48:16Z",
+      "side": 1,
+      "message": "same comment as above",
+      "range": {
+        "startLine": 1072,
+        "startChar": 3,
+        "endLine": 1079,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3f768455_89fa9363",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "NfcNci/nci/jni/RoutingManager.cpp",
+              "range": {
+                "startLine": 1072,
+                "startChar": 0,
+                "endLine": 1073,
+                "endChar": 0
+              },
+              "replacement": "  // Check if some tech should be routed to DH.\n"
+            },
+            {
+              "path": "NfcNci/nci/jni/RoutingManager.cpp",
+              "range": {
+                "startLine": 1076,
+                "startChar": 0,
+                "endLine": 1077,
+                "endChar": 0
+              },
+              "replacement": "  // Check if some tech should be routed to DH.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f2da9d8aa2fc7c661ebb130f63617152cf66f69e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
