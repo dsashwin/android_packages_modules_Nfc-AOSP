@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f97f105_255dd22f",
+        "filename": "libnfc-nci/src/nfa/dm/nfa_dm_discover.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2723,
+      "author": {
+        "id": 1328430
+      },
+      "writtenOn": "2025-03-03T09:53:19Z",
+      "side": 1,
+      "message": "dont we need to wait for the RSP based on line#2710 ?",
+      "fixSuggestions": [
+        {
+          "fixId": "3adcc3cd_d55b864a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "libnfc-nci/src/nfa/dm/nfa_dm_discover.cc",
+              "range": {
+                "startLine": 1377,
+                "startChar": 0,
+                "endLine": 1378,
+                "endChar": 0
+              },
+              "replacement": "    if (appl_dta_mode_flag \u003d\u003d 1 \u0026\u0026\n        tech_n_mode \u003d\u003d NFC_DISCOVERY_TYPE_LISTEN_A) {\n"
+            },
+            {
+              "path": "libnfc-nci/src/nfa/dm/nfa_dm_discover.cc",
+              "range": {
+                "startLine": 1775,
+                "startChar": 0,
+                "endLine": 1776,
+                "endChar": 0
+              },
+              "replacement": "        nfa_dm_conn_cback_event_notify(NFA_RF_DISCOVERY_STOPPED_EVT,\n                                        \u0026evt_data);\n"
+            },
+            {
+              "path": "libnfc-nci/src/nfa/dm/nfa_dm_discover.cc",
+              "range": {
+                "startLine": 2116,
+                "startChar": 0,
+                "endLine": 2117,
+                "endChar": 0
+              },
+              "replacement": "        nfa_dm_disc_conn_event_notify(NFA_SELECT_RESULT_EVT,\n                                       NFA_STATUS_FAILED);\n"
+            },
+            {
+              "path": "libnfc-nci/src/nfa/dm/nfa_dm_discover.cc",
+              "range": {
+                "startLine": 2296,
+                "startChar": 0,
+                "endLine": 2297,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "libnfc-nci/src/nfa/dm/nfa_dm_discover.cc",
+              "range": {
+                "startLine": 2320,
+                "startChar": 0,
+                "endLine": 2321,
+                "endChar": 0
+              },
+              "replacement": "          /* in case deactivation is not successful, NFCC shall send\n"
+            },
+            {
+              "path": "libnfc-nci/src/nfa/dm/nfa_dm_discover.cc",
+              "range": {
+                "startLine": 2323,
+                "startChar": 0,
+                "endLine": 2324,
+                "endChar": 0
+              },
+              "replacement": "             deactivation is not successful 3 times also,\n"
+            },
+            {
+              "path": "libnfc-nci/src/nfa/dm/nfa_dm_discover.cc",
+              "range": {
+                "startLine": 2338,
+                "startChar": 0,
+                "endLine": 2340,
+                "endChar": 0
+              },
+              "replacement": "          LOG(DEBUG) \u003c\u003c StringPrintf(\n              \"%s; Rx DEACT_NTF(SLEEP) while stopping,\"\n              \"resending DEACT_CMD(idle) now\",\n              __func__);\n"
+            },
+            {
+              "path": "libnfc-nci/src/nfa/dm/nfa_dm_discover.cc",
+              "range": {
+                "startLine": 2750,
+                "startChar": 0,
+                "endLine": 2751,
+                "endChar": 0
+              },
+              "replacement": "                       NFC_DEACTIVATE_TYPE_SLEEP) ||\n"
+            },
+            {
+              "path": "libnfc-nci/src/nfa/dm/nfa_dm_discover.cc",
+              "range": {
+                "startLine": 2752,
+                "startChar": 0,
+                "endLine": 2753,
+                "endChar": 0
+              },
+              "replacement": "                       NFC_DEACTIVATE_TYPE_SLEEP_AF)) {\n"
+            },
+            {
+              "path": "libnfc-nci/src/nfa/dm/nfa_dm_discover.cc",
+              "range": {
+                "startLine": 2872,
+                "startChar": 0,
+                "endLine": 2873,
+                "endChar": 0
+              },
+              "replacement": "        LOG(VERBOSE) \u003c\u003c StringPrintf(\n            \"Not matched, unexpected activation\");\n"
+            },
+            {
+              "path": "libnfc-nci/src/nfa/dm/nfa_dm_discover.cc",
+              "range": {
+                "startLine": 2896,
+                "startChar": 0,
+                "endLine": 2898,
+                "endChar": 0
+              },
+              "replacement": "      nfa_dm_disc_notify_deactivation(\n          NFA_DM_RF_DEACTIVATE_NTF, \u0026(p_data-\u003enfc_discover));\n"
+            },
+            {
+              "path": "libnfc-nci/src/nfa/dm/nfa_dm_discover.cc",
+              "range": {
+                "startLine": 3167,
+                "startChar": 0,
+                "endLine": 3168,
+                "endChar": 0
+              },
+              "replacement": "      nfa_dm_conn_cback_event_notify(NFA_DETECT_REMOVAL_STARTED_EVT,\n                                      \u0026conn_evt);\n"
+            },
+            {
+              "path": "libnfc-nci/src/nfa/dm/nfa_dm_discover.cc",
+              "range": {
+                "startLine": 3174,
+                "startChar": 0,
+                "endLine": 3175,
+                "endChar": 0
+              },
+              "replacement": "    nfa_dm_conn_cback_event_notify(NFA_DETECT_REMOVAL_STARTED_EVT,\n                                    \u0026conn_evt);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ffcd6ed42490db0b9a0e0d7c8c527816528a76c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
