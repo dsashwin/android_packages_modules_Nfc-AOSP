@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc42c90e_af7436de",
+        "filename": "framework/java/android/nfc/NfcAdapter.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-03-03T23:18:28Z",
+      "side": 1,
+      "message": "`android.nfc.extra.READER_TECH_A_POLLING_LOOP_ANNOTATION`",
+      "range": {
+        "startLine": 285,
+        "startChar": 13,
+        "endLine": 285,
+        "endChar": 56
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a59677c7_344204ea",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "framework/java/android/nfc/NfcAdapter.java",
+              "range": {
+                "startLine": 285,
+                "startChar": 0,
+                "endLine": 286,
+                "endChar": 0
+              },
+              "replacement": "            \"android.nfc.extra.READER_TECH_A_POLLING_LOOP_ANNOTATION\";\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2baf7262f2a328a6721b35feedc92ab41aa45a3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
