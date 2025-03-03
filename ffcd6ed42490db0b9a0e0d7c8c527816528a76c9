@@ -154,6 +154,24 @@
       ],
       "revId": "ffcd6ed42490db0b9a0e0d7c8c527816528a76c9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "559c88c8_95c9aea7",
+        "filename": "libnfc-nci/src/nfa/dm/nfa_dm_discover.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2723,
+      "author": {
+        "id": 1153044
+      },
+      "writtenOn": "2025-03-03T10:50:33Z",
+      "side": 1,
+      "message": "We are still wating for the RSP as flag W4_RSP was not cleared yet. \nThe case here is the following:\nRF_INTF_ACTIVATED_NTF(CE), new state is RFST_LISTEN_ACTIVE\nJNI: RF_DEACT_CMD(idle), wait for completion. set flags W4_RSP | W4_NTF\nRF_DEACT_NTF(disc) from reader -\u003e clear W4_NTF. \nWe are still waiting for the RSP, new state is RFST_DISCOVERY\nRF_DEACT_RSP -\u003e clear flags W4_RSP, RFST_IDLE, restart discovery\n\nBut JNI is still waiting for RF_DEACT_CMD(idle) completion as no call to nfa_dm_disc_notify_deactivation() was done.",
+      "parentUuid": "2f97f105_255dd22f",
+      "revId": "ffcd6ed42490db0b9a0e0d7c8c527816528a76c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
