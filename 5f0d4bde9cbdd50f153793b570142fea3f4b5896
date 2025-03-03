@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80d88a13_a39d683f",
+        "filename": "NfcNci/nci/jni/NativeNfcManager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1368,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-03-03T17:18:57Z",
+      "side": 0,
+      "message": "Can we also cleanup this method in java layer and remove the aconfig flag to avoid more confusion later.",
+      "range": {
+        "startLine": 1368,
+        "startChar": 47,
+        "endLine": 1368,
+        "endChar": 75
+      },
+      "revId": "5f0d4bde9cbdd50f153793b570142fea3f4b5896",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
