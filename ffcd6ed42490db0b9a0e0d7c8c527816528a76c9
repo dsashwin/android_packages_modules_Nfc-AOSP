@@ -226,6 +226,24 @@
       "parentUuid": "81c838a0_12fe6cae",
       "revId": "ffcd6ed42490db0b9a0e0d7c8c527816528a76c9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dcf1830_de1f2c3e",
+        "filename": "libnfc-nci/src/nfa/dm/nfa_dm_discover.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2723,
+      "author": {
+        "id": 1153044
+      },
+      "writtenOn": "2025-03-04T13:03:13Z",
+      "side": 1,
+      "message": "When we receive the RF_DEACT_NTF(disc) from the reader, we go to RFST_DISCOVERY (#2729) and then the DEACT_RSP is received while in this state (#1950, RFST_DISCOVERY), and no call to nfa_dm_disc_notify_deactivation() is done. After we have received this RF_DEACT_RSP, we got to RFST_IDLE (#1960).",
+      "parentUuid": "99d21da8_14a9c74d",
+      "revId": "ffcd6ed42490db0b9a0e0d7c8c527816528a76c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
