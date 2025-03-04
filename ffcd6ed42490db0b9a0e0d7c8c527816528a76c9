@@ -208,6 +208,24 @@
       "parentUuid": "1dae836f_bbac856d",
       "revId": "ffcd6ed42490db0b9a0e0d7c8c527816528a76c9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99d21da8_14a9c74d",
+        "filename": "libnfc-nci/src/nfa/dm/nfa_dm_discover.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2723,
+      "author": {
+        "id": 1328430
+      },
+      "writtenOn": "2025-03-04T12:06:59Z",
+      "side": 1,
+      "message": "if the rsp is receieved later in idle state, wouldn\u0027t nfa_dm_disc_notify_deactivation() be called twice ?",
+      "parentUuid": "81c838a0_12fe6cae",
+      "revId": "ffcd6ed42490db0b9a0e0d7c8c527816528a76c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
