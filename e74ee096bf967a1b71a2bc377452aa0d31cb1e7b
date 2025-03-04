@@ -16,6 +16,24 @@
       "message": "I\u0027m really confused here.\n\nPreviously, `sizeof(name)` was `5`.  And our `memcpy` on the next line was using `4` bytes of `name` for the source of the copy.\n\nBut now, with this change, `sizeof(name)` is `2`.  And our `memcpy` on the next line continues to use `4` bytes of `name`.  Thus, it is reading two bytes (of stack memory) beyond the bounds of the `name` array, and doesn\u0027t have assured consistent behavior.\n\nWe have a similar issue, it seems, with pretty much every \"name\" variable here we\u0027ve shorted in size, while still trying to `memcpy` a much larger size from it.\n\nThis seems really wrong.",
       "revId": "e74ee096bf967a1b71a2bc377452aa0d31cb1e7b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c88540b_86da3d3c",
+        "filename": "libnfc-nci/tests/src/nfa_dm_ndef_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1891081
+      },
+      "writtenOn": "2025-03-04T17:36:54Z",
+      "side": 1,
+      "message": "Oops I missed the `name_len` change. And should initialize name[] as `uint8_t type_name[] \u003d {\u0027U\u0027};` Will change it.",
+      "parentUuid": "15d61693_7b2d7f1b",
+      "revId": "e74ee096bf967a1b71a2bc377452aa0d31cb1e7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
