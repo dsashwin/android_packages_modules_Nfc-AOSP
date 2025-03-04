@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c7ca601_a72bc73f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1306902
+      },
+      "writtenOn": "2025-03-04T09:26:53Z",
+      "side": 1,
+      "message": "Verified with CtsNfcTestCases and also FW update.",
+      "revId": "d03c72f8bb16c7c60e6d4465743a3f75c76f6db4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
