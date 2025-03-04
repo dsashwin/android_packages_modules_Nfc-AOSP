@@ -22,6 +22,30 @@
       },
       "revId": "22ff1eb63aabb0404f81afde55a2dbb70cb82b9c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bf3baf0_3fc5b8e4",
+        "filename": "framework/java/android/nfc/NfcAdapter.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1804,
+      "author": {
+        "id": 1576846
+      },
+      "writtenOn": "2025-03-04T22:00:15Z",
+      "side": 1,
+      "message": "Thank you! Rushed with the fix.",
+      "parentUuid": "423b40dd_ccbf3436",
+      "range": {
+        "startLine": 1804,
+        "startChar": 31,
+        "endLine": 1804,
+        "endChar": 34
+      },
+      "revId": "22ff1eb63aabb0404f81afde55a2dbb70cb82b9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
