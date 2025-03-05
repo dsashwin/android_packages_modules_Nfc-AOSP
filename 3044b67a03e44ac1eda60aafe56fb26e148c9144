@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd285144_97435773",
+        "filename": "libnfc-nci/tests/src/nfc_main_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-03-05T01:53:39Z",
+      "side": 1,
+      "message": "Do we need a real callback instead of random ptr?",
+      "range": {
+        "startLine": 109,
+        "startChar": 47,
+        "endLine": 109,
+        "endChar": 53
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "19d844cd_fc92c8ac",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "libnfc-nci/tests/src/nfc_main_test.cc",
+              "range": {
+                "startLine": 79,
+                "startChar": 0,
+                "endLine": 80,
+                "endChar": 0
+              },
+              "replacement": "  tNFC_CONN_CBACK p_cback \u003d {\n      .conn_id \u003d NFC_ILLEGAL_CONN_ID,\n      .p_cback \u003d (void*)0x1234,\n  };\n"
+            },
+            {
+              "path": "libnfc-nci/tests/src/nfc_main_test.cc",
+              "range": {
+                "startLine": 85,
+                "startChar": 0,
+                "endLine": 86,
+                "endChar": 0
+              },
+              "replacement": "  tNFC_STATUS status \u003d NFC_ConnCreate(dest_type, id, protocol, \u0026p_cback);\n"
+            },
+            {
+              "path": "libnfc-nci/tests/src/nfc_main_test.cc",
+              "range": {
+                "startLine": 95,
+                "startChar": 0,
+                "endLine": 96,
+                "endChar": 0
+              },
+              "replacement": "  tNFC_CONN_CBACK p_cback \u003d {\n      .conn_id \u003d NFC_ILLEGAL_CONN_ID,\n      .p_cback \u003d (void*)0x5678,\n  };\n"
+            },
+            {
+              "path": "libnfc-nci/tests/src/nfc_main_test.cc",
+              "range": {
+                "startLine": 100,
+                "startChar": 0,
+                "endLine": 101,
+                "endChar": 0
+              },
+              "replacement": "  tNFC_STATUS status \u003d NFC_ConnCreate(dest_type, id, protocol, \u0026p_cback);\n"
+            },
+            {
+              "path": "libnfc-nci/tests/src/nfc_main_test.cc",
+              "range": {
+                "startLine": 109,
+                "startChar": 0,
+                "endLine": 110,
+                "endChar": 0
+              },
+              "replacement": "  tNFC_CONN_CBACK p_cback \u003d {\n      .conn_id \u003d NFC_ILLEGAL_CONN_ID,\n      .p_cback \u003d (void*)0x9012,\n  };\n"
+            },
+            {
+              "path": "libnfc-nci/tests/src/nfc_main_test.cc",
+              "range": {
+                "startLine": 115,
+                "startChar": 0,
+                "endLine": 116,
+                "endChar": 0
+              },
+              "replacement": "  tNFC_STATUS status \u003d NFC_ConnCreate(dest_type, id, protocol, \u0026p_cback);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3044b67a03e44ac1eda60aafe56fb26e148c9144",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03d4574a_4f098656",
+        "filename": "libnfc-nci/tests/src/nfc_main_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-03-05T01:53:39Z",
+      "side": 1,
+      "message": "same here, don\u0027t use dangling pointers.",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "95aca3a0_511ea1ba",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "libnfc-nci/tests/src/nfc_main_test.cc",
+              "range": {
+                "startLine": 129,
+                "startChar": 0,
+                "endLine": 131,
+                "endChar": 0
+              },
+              "replacement": "  NFC_HDR* buf1 \u003d (NFC_HDR*)0x1234;\n  NFC_HDR* buf2 \u003d (NFC_HDR*)0x5678;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3044b67a03e44ac1eda60aafe56fb26e148c9144",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
