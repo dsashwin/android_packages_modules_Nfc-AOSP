@@ -244,6 +244,24 @@
       "parentUuid": "99d21da8_14a9c74d",
       "revId": "ffcd6ed42490db0b9a0e0d7c8c527816528a76c9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2083ec3_97f8c7d6",
+        "filename": "libnfc-nci/src/nfa/dm/nfa_dm_discover.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2723,
+      "author": {
+        "id": 1328430
+      },
+      "writtenOn": "2025-03-05T10:22:01Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4dcf1830_de1f2c3e",
+      "revId": "ffcd6ed42490db0b9a0e0d7c8c527816528a76c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
