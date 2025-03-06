@@ -200,6 +200,7 @@ class NfcExitFrameMultiDeviceTestCases(base_test.BaseTestClass):
                 _LOG.info("casimir_id = " + casimir_id)
                 self.pn532 = pn532.Casimir(casimir_id)
             else:
+                self._setup_failure_reason = 'Failed to connect to PN532 board.'
                 self.pn532 = pn532.PN532(pn532_serial_path)
                 self.pn532.mute()
                 self._setup_failure_reason = (
