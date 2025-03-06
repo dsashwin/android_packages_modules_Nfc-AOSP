@@ -16,6 +16,23 @@
       "message": "Dear,\n\nAdapt for corresponding modify, thanks.",
       "revId": "5207055fdf20ceead40d436dbf0466c7097f6cc5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f907d06_b5ec3c95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1306902
+      },
+      "writtenOn": "2025-03-06T06:50:50Z",
+      "side": 1,
+      "message": "Verified with atest NfcManagerTests.",
+      "revId": "5207055fdf20ceead40d436dbf0466c7097f6cc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
