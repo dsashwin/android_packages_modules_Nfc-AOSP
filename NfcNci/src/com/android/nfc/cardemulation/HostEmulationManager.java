@@ -930,6 +930,8 @@ public class HostEmulationManager {
                             // Waiting for service to be bound
                             Log.d(TAG, "Waiting for new service.");
                             // Queue SELECT APDU to be used
+                            mActiveServiceName = resolvedService;
+                            mActiveServiceUserId = UserHandle.getUserHandleForUid(resolvedServiceInfo.getUid()).getIdentifier();
                             mSelectApdu = data;
                             mState = STATE_W4_SERVICE;
                         }
@@ -1479,7 +1481,12 @@ public class HostEmulationManager {
                                     .build())
                             .build());
 
-            if (mPollingFramesToSend != null && mPollingFramesToSend.containsKey(name)) {
+            if (mSelectApdu != null
+                    && name.equals(mActiveServiceName)
+                    && mPaymentServiceUserId == mActiveServiceUserId) {
+                sendDataToServiceLocked(mPaymentService, mSelectApdu);
+                mSelectApdu = null;
+            } else if (mPollingFramesToSend != null && mPollingFramesToSend.containsKey(name)) {
                 sendPollingFramesToServiceLocked(mPaymentService, mPollingFramesToSend.get(name));
                 mPollingFramesToSend.remove(name);
                 if (mUnprocessedPollingFrames != null) {
@@ -1586,7 +1593,9 @@ public class HostEmulationManager {
                 Log.d(TAG, "Service bound: " + name);
 
                 // Send pending select APDU
-                if (mSelectApdu != null) {
+                if (mSelectApdu != null
+                    && name.equals(mActiveServiceName)
+                    && mUserId == mActiveServiceUserId) {
                     if (mStatsdUtils != null) {
                         mStatsdUtils.notifyCardEmulationEventServiceBound();
                     }
