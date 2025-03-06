@@ -684,7 +684,7 @@ public class HostEmulationManager {
     }
 
     private void allowOneTransaction() {
-        Log.d(TAG, "disabling observe mode for one transaction.");
+        Log.d(TAG, "Disabling observe mode for one transaction.");
         mEnableObserveModeAfterTransaction = true;
         NfcAdapter adapter = NfcAdapter.getDefaultAdapter(mContext);
         mHandler.post(() -> adapter.setObserveModeEnabled(false));

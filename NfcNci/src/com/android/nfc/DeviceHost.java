@@ -48,6 +48,10 @@ public interface DeviceHost {
 
         public void onPollingLoopDetected(List<PollingFrame> pollingFrames);
 
+        public void onObserveModeResumedInFirmware();
+
+        public void onObserveModeSuspendedInFirmware(PollingFrame exitFrame);
+
         public void onWlcStopped(int wpt_end_condition);
 
         public void onTagRfDiscovered(boolean discovered);

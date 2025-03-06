@@ -624,6 +624,21 @@ public class NativeNfcManager implements DeviceHost {
         Trace.endSection();
     }
 
+    private void onObserveModeResumedInFirmware() {
+        mListener.onObserveModeResumedInFirmware();
+    }
+
+    private void onObserveModeSuspendedInFirmware(int type, byte[] data) {
+        int pollingFrameType = PollingFrame.POLLING_LOOP_TYPE_UNKNOWN;
+        if (type == 0x00) {
+            pollingFrameType = PollingFrame.POLLING_LOOP_TYPE_A;
+        } else if (type == 0x01) {
+            pollingFrameType = PollingFrame.POLLING_LOOP_TYPE_B;
+        }
+
+        mListener.onObserveModeSuspendedInFirmware(new PollingFrame(pollingFrameType, data, -1, -1, true));
+    }
+
     private native boolean doDetectEpRemoval(int waiting_time_int);
 
     @Override

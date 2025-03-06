@@ -81,6 +81,8 @@ enum AndroidSubOpcodeId : 8 {
   SET_PASSIVE_OBSERVER_EXIT_FRAME = 0x06,
   GET_PASSIVE_OBSERVER_EXIT_FRAME = 0x07,
   BLANK_NCI = 0x8,
+  ANDROID_PASSIVE_OBSERVER_SUSPENDED = 0x9,
+  ANDROID_PASSIVE_OBSERVER_RESUMED = 0xA,
 }
 
 enum Status : 8 {
@@ -959,3 +961,11 @@ packet AndroidSetPassiveObserverExitFrameCommand : AndroidPacket(mt = COMMAND, a
 packet AndroidSetPassiveObserverExitFrameResponse : AndroidPacket(mt = RESPONSE, android_sub_oid = SET_PASSIVE_OBSERVER_EXIT_FRAME) {
   status: Status,
 }
+
+packet PassiveObserverSuspendedNotification : AndroidPacket(mt = NOTIFICATION, android_sub_oid = ANDROID_PASSIVE_OBSERVER_SUSPENDED) {
+  exit_frame_type: 8,
+  _size_(_payload_): 8,
+  _payload_
+}
+
+packet PassiveObserverResumedNotification : AndroidPacket(mt = NOTIFICATION, android_sub_oid = ANDROID_PASSIVE_OBSERVER_RESUMED) {}
