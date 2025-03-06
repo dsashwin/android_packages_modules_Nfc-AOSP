@@ -69,7 +69,6 @@ import com.android.nfc.NfcStatsLog;
 import com.android.nfc.PerfettoTrigger;
 import com.android.nfc.cardemulation.RegisteredAidCache.AidResolveInfo;
 import com.android.nfc.cardemulation.util.StatsdUtils;
-import com.android.nfc.cardemulation.util.StatsdUtilsContext;
 import com.android.nfc.flags.Flags;
 import com.android.nfc.proto.NfcEventProto;
 
@@ -930,6 +929,10 @@ public class HostEmulationManager {
                             // Waiting for service to be bound
                             Log.d(TAG, "Waiting for new service.");
                             // Queue SELECT APDU to be used
+                            mActiveServiceName = resolvedService;
+                            mActiveServiceUserId =
+                                    UserHandle.getUserHandleForUid(resolvedServiceInfo.getUid())
+                                            .getIdentifier();
                             mSelectApdu = data;
                             mState = STATE_W4_SERVICE;
                         }
@@ -1479,15 +1482,7 @@ public class HostEmulationManager {
                                     .build())
                             .build());
 
-            if (mPollingFramesToSend != null && mPollingFramesToSend.containsKey(name)) {
-                sendPollingFramesToServiceLocked(mPaymentService, mPollingFramesToSend.get(name));
-                mPollingFramesToSend.remove(name);
-                if (mUnprocessedPollingFrames != null) {
-                    ArrayList unprocessedPollingFrames = mUnprocessedPollingFrames;
-                    mUnprocessedPollingFrames = null;
-                    onPollingLoopDetected(unprocessedPollingFrames);
-                }
-            }
+            handlePendingSend(name, mPaymentServiceUserId, mPaymentService);
         }
 
         @Override
@@ -1586,36 +1581,8 @@ public class HostEmulationManager {
                 Log.d(TAG, "Service bound: " + name);
 
                 // Send pending select APDU
-                if (mSelectApdu != null) {
-                    if (mStatsdUtils != null) {
-                        mStatsdUtils.notifyCardEmulationEventServiceBound();
-                    }
-                    NfcInjector.getInstance().getNfcEventLog().logEvent(
-                            NfcEventProto.EventType.newBuilder()
-                                    .setCeRoutedAid(
-                                        NfcEventProto.NfcCeRoutedAid.newBuilder()
-                                            .setAid(mLastSelectedAid == null
-                                                        ? "" : mLastSelectedAid)
-                                            .setComponentInfo(
-                                                NfcEventProto.NfcComponentInfo.newBuilder()
-                                                    .setPackageName(
-                                                        name.getPackageName())
-                                                    .setClassName(
-                                                        name.getClassName())
-                                                    .build())
-                                            .build())
-                                    .build());
-                    sendDataToServiceLocked(messenger, mSelectApdu);
-                    mSelectApdu = null;
-                } else if (mPollingFramesToSend != null && mPollingFramesToSend.containsKey(name)) {
-                    sendPollingFramesToServiceLocked(messenger, mPollingFramesToSend.get(name));
-                    mPollingFramesToSend.remove(name);
-                    if (mUnprocessedPollingFrames != null) {
-                        ArrayList unprocessedPollingFrames = mUnprocessedPollingFrames;
-                        mUnprocessedPollingFrames = null;
-                        onPollingLoopDetected(unprocessedPollingFrames);
-                    }
-                } else {
+
+                if (!handlePendingSend(name, mUserId, messenger)) {
                     Log.d(TAG, "bound with nothing to send");
                 }
             }
@@ -1636,6 +1603,44 @@ public class HostEmulationManager {
             }
         }
     };
+
+    private boolean handlePendingSend(ComponentName name, int userId, Messenger messenger) {
+        if (mSelectApdu != null
+                && name.equals(mActiveServiceName)
+                && userId == mActiveServiceUserId) {
+            if (mStatsdUtils != null) {
+                mStatsdUtils.notifyCardEmulationEventServiceBound();
+            }
+            NfcInjector.getInstance().getNfcEventLog().logEvent(
+                    NfcEventProto.EventType.newBuilder()
+                            .setCeRoutedAid(
+                                NfcEventProto.NfcCeRoutedAid.newBuilder()
+                                    .setAid(mLastSelectedAid == null
+                                                ? "" : mLastSelectedAid)
+                                    .setComponentInfo(
+                                        NfcEventProto.NfcComponentInfo.newBuilder()
+                                            .setPackageName(
+                                                name.getPackageName())
+                                            .setClassName(
+                                                name.getClassName())
+                                            .build())
+                                    .build())
+                            .build());
+            sendDataToServiceLocked(messenger, mSelectApdu);
+            mSelectApdu = null;
+            return true;
+        } else if (mPollingFramesToSend != null && mPollingFramesToSend.containsKey(name)) {
+            sendPollingFramesToServiceLocked(messenger, mPollingFramesToSend.get(name));
+            mPollingFramesToSend.remove(name);
+            if (mUnprocessedPollingFrames != null) {
+                ArrayList unprocessedPollingFrames = mUnprocessedPollingFrames;
+                mUnprocessedPollingFrames = null;
+                onPollingLoopDetected(unprocessedPollingFrames);
+                return true;
+            }
+        }
+        return false;
+    }
 
     private ServiceConnection mConnection =
         new HostEmulationServiceConnection(UserHandle.CURRENT.getIdentifier());
