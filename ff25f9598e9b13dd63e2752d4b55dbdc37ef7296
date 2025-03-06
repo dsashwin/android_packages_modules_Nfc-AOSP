@@ -33,6 +33,24 @@
       "message": "We cannot change the default, it might break other OEMs. Please use a RRO app to override the default on your devices. Use [Pixel device config](https://cs.android.com/android/platform/superproject/main/+/main:device/google/raviole/raven/rro_overlays/NfcOverlay/) as reference.",
       "revId": "ff25f9598e9b13dd63e2752d4b55dbdc37ef7296",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db510f69_045c66f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3601933
+      },
+      "writtenOn": "2025-03-06T03:19:18Z",
+      "side": 1,
+      "message": "Looks good this way, thanks.🙏Similar to customization",
+      "parentUuid": "61f5d73c_12176c5d",
+      "revId": "ff25f9598e9b13dd63e2752d4b55dbdc37ef7296",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
