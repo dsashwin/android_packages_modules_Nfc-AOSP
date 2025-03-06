@@ -832,6 +832,17 @@ public class NfcService implements DeviceHostListener, ForegroundUtils.Callback 
     }
 
     @Override
+    public void onObserveModeSuspendedInFirmware(PollingFrame exitFrame) {
+        mCardEmulationManager.onObserveModeSuspendedInFirmware(exitFrame);
+        onObserveModeStateChanged(false);
+    }
+
+    @Override
+    public void onObserveModeEnabledInFirmware() {
+        onObserveModeStateChanged(true);
+    }
+
+    @Override
     public void onEeListenActivated(boolean isActivated) {
         mEeListenActivated = isActivated;
         mCardEmulationManager.onEeListenActivated(isActivated);
