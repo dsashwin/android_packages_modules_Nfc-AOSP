@@ -328,6 +328,16 @@ public class HostEmulationManager {
         mNfcOemExtensionCallback = nfcOemExtensionCallback;
     }
 
+    public void onBootCompleted() {
+        if (!mPaymentServiceBound) {
+            ComponentNameAndUser preferredService = mAidCache.getPreferredService();
+            if (preferredService != null) {
+                Log.d(TAG, "onBootCompleted, payment service not bound, binding");
+                onPreferredPaymentServiceChanged(preferredService);
+            }
+        }
+    }
+
     /**
      *  Preferred payment service changed
      */
