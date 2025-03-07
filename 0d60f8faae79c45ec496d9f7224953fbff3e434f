@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f0b342a_4ac9a462",
+        "filename": "NfcNci/src/com/android/nfc/NfcService.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 5665,
+      "author": {
+        "id": 1974730
+      },
+      "writtenOn": "2025-03-07T16:41:53Z",
+      "side": 1,
+      "message": "ACTION_BOOT_COMPLETED",
+      "revId": "0d60f8faae79c45ec496d9f7224953fbff3e434f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
