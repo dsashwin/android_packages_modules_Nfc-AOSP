@@ -5698,7 +5698,7 @@ public class NfcService implements DeviceHostListener, ForegroundUtils.Callback 
                 handleScreenStateChanged();
             } else if (action.equals(Intent.ACTION_BOOT_COMPLETED) && mIsHceCapable) {
                 if (DBG) Log.d(TAG, action + " received");
-                mCardEmulationManager.onBootCompleted();
+                mHandler.postDelayed(() -> mCardEmulationManager.onBootCompleted(), 15_000);
             } else if (action.equals(Intent.ACTION_USER_SWITCHED)) {
                 int userId = intent.getIntExtra(Intent.EXTRA_USER_HANDLE, 0);
                 mUserId = userId;
