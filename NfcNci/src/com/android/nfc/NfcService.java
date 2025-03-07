@@ -2269,6 +2269,11 @@ public class NfcService implements DeviceHostListener, ForegroundUtils.Callback 
         }
 
         @Override
+        public boolean isReaderModeAnnotationSupported() {
+            return mDeviceHost.isReaderModeAnnotationSupported();
+        }
+
+        @Override
         public boolean isObserveModeSupported() {
             if (!isNfcEnabled()) {
                 Log.e(TAG, "isObserveModeSupported: NFC must be enabled but is: " + mState);
