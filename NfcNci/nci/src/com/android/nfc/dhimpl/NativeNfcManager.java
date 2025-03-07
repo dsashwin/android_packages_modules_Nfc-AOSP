@@ -704,6 +704,15 @@ public class NativeNfcManager implements DeviceHost {
             != NfcProprietaryCaps.PassiveObserveMode.NOT_SUPPORTED;
     }
 
+    private  boolean isReaderModeAnnotationsSupportedCaps() {
+        return mProprietaryCaps.isReaderModeAnnotationsSupported();
+    }
+
+    @Override
+    public  boolean isReaderModeAnnotationsSupported() {
+        return isReaderModeAnnotationsSupportedCaps();
+    }
+
     private static void logProprietaryCaps(NfcProprietaryCaps proprietaryCaps) {
         int observeModeStatsd = CAPS_OBSERVE_MODE_UNKNOWN;
 
