@@ -40,6 +40,7 @@ python_test_host {
         ":NfcEmulatorApduApp",
     ],
     test_options: {
+<<<<<<< HEAD
         unit_test: false,
         runner: "mobly",
     },
@@ -47,6 +48,14 @@ python_test_host {
 }
 
 // CTS-V specific binary build target that excludes the snippet APKs.
+=======
+    device_common_data: [
+        ":NfcEmulatorTestApp",
+        ":NfcEmulatorApduApp",
+    ],
+    test_options: {
+        unit_test: false,
+>>>>>>> PATCH
 python_test_host {
     name: "CtsNfcHceMultiDeviceTestCases-py-ctsv",
     main: "cts_nfc_hce_multi_device_test.py",
