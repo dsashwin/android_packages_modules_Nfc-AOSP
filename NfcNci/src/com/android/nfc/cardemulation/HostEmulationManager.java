@@ -158,6 +158,7 @@ public class HostEmulationManager {
     // Variables below are for a non-payment service,
     // that is typically only bound in the STATE_XFER state.
     Messenger mService;
+    private boolean mIsBootCompleted = false;
 
     static class HostEmulationConnection {
         @UserIdInt int mUserId;
@@ -333,6 +334,7 @@ public class HostEmulationManager {
     }
 
     public void onBootCompleted() {
+        mIsBootCompleted = true;
         if (!mPaymentServiceBound) {
             ComponentNameAndUser preferredPaymentService = mAidCache.getPreferredPaymentService();
             // getPreferredPaymentService returns a non-null object even if there is no role holder,
@@ -340,15 +342,12 @@ public class HostEmulationManager {
             ComponentName preferredPaymentServiceName = preferredPaymentService.getComponentName();
             if (preferredPaymentServiceName != null) {
                 Log.d(TAG, "onBootCompleted, payment service not bound, binding");
-                onPreferredPaymentServiceChanged(preferredPaymentService);
+                onPreferredPaymentServiceChanged(preferredPaymentService, true);
             }
         }
     }
 
-    /**
-     *  Preferred payment service changed
-     */
-    public void onPreferredPaymentServiceChanged(final ComponentNameAndUser service) {
+    private void onPreferredPaymentServiceChanged(final ComponentNameAndUser service, boolean isBoot) {
         mHandler.post(() -> {
             synchronized (mLock) {
                 if (!isHostCardEmulationActivated()) {
@@ -363,6 +362,13 @@ public class HostEmulationManager {
                 }
             }
         });
+    }
+
+    /**
+     *  Preferred payment service changed
+     */
+    public void onPreferredPaymentServiceChanged(final ComponentNameAndUser service) {
+        onPreferredPaymentServiceChanged(service, false);
     }
 
     private Messenger getForegroundServiceOrDefault() {
@@ -1290,7 +1296,7 @@ public class HostEmulationManager {
                         new ComponentNameAndUser(userId, serviceName),
                         new HostEmulationConnection(userId, serviceName, mPaymentConnection));
             }
-            if (mContext.bindServiceAsUser(intent, mPaymentConnection,
+            if (mIsBootCompleted && mContext.bindServiceAsUser(intent, mPaymentConnection,
                     Context.BIND_AUTO_CREATE | Context.BIND_ALLOW_BACKGROUND_ACTIVITY_STARTS,
                     UserHandle.of(userId))) {
                 mPaymentServiceBound = true;
