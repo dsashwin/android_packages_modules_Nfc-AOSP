@@ -125,7 +125,7 @@ class CtsNfcHceMultiDeviceTestCases(base_test.BaseTestClass):
 
     def _set_up_emulator(self, *args, start_emulator_fun=None, service_list=[],
                  expected_service=None, is_payment=False, preferred_service=None,
-                 payment_default_service=None):
+                 payment_default_service=None, should_disable_services_on_destroy=True):
         """
         Sets up emulator device for multidevice tests.
         :param is_payment: bool
@@ -142,6 +142,8 @@ class CtsNfcHceMultiDeviceTestCases(base_test.BaseTestClass):
             Service to set as preferred service, if any.
         :param payment_default_service: String
             For payment tests only: the default payment service that is expected to handle APDUs.
+        :param should_disable_services_on_destroy: bool
+            Whether to disable services on destroy (set to False for reboot tests).
         :param args: arguments for start_emulator_fun, if any
 
         :return:
@@ -153,10 +155,12 @@ class CtsNfcHceMultiDeviceTestCases(base_test.BaseTestClass):
         else:
             if preferred_service is None:
                 self.emulator.nfc_emulator.startSimpleEmulatorActivity(service_list,
-                                                                       expected_service, is_payment)
+                                                                       expected_service, is_payment,
+                                                                       should_disable_services_on_destroy)
             else:
                 self.emulator.nfc_emulator.startSimpleEmulatorActivityWithPreferredService(
-                    service_list, expected_service, preferred_service, is_payment
+                    service_list, expected_service, preferred_service, is_payment,
+                    should_disable_services_on_destroy
                 )
 
         if is_payment:
@@ -333,6 +337,45 @@ class CtsNfcHceMultiDeviceTestCases(base_test.BaseTestClass):
         )
 
         self._set_up_reader_and_assert_transaction(expected_service=_PAYMENT_SERVICE_1)
+
+    @CddTest(requirements = ["7.4.4/C-2-2", "7.4.4/C-1-2", "9.1/C-0-1"])
+    def test_single_payment_service_after_reboot(self):
+        """Tests successful APDU exchange between payment service and
+        reader after a reboot.
+
+        Test Steps:
+        1. Set callback handler on emulator for when the instrumentation app is
+        set to default wallet app.
+        2. Reboot the emulator device.
+        3. Start emulator activity and wait for the app to hold the wallet role.
+        4. Start PN532 reader, which should trigger APDU exchange between
+        reader and emulator.
+
+        Verifies:
+        1. Verifies emulator device sets the instrumentation emulator app to the
+        default wallet app.
+        2. Verifies a successful APDU exchange after reboot.
+        """
+        # Set the role before rebooting and ensure it remains enabled after
+        # reboot to ensure that the NFC stack binds to it at bootup.
+        self._set_up_emulator(
+            service_list=[_PAYMENT_SERVICE_1],
+            expected_service=_PAYMENT_SERVICE_1,
+            is_payment=True,
+            payment_default_service=_PAYMENT_SERVICE_1,
+            should_disable_services_on_destroy=False
+        )
+        self.emulator.reboot()
+        # Setup the payment service activity to handle the transaction after
+        # reboot.
+        self._set_up_emulator(
+            service_list=[_PAYMENT_SERVICE_1],
+            expected_service=_PAYMENT_SERVICE_1,
+            is_payment=True,
+            payment_default_service=_PAYMENT_SERVICE_1
+        )
+        self._set_up_reader_and_assert_transaction(expected_service=_PAYMENT_SERVICE_1)
+
 
     @CddTest(requirements = ["7.4.4/C-2-2", "7.4.4/C-1-2", "9.1/C-0-1"])
     def test_single_payment_service_with_background_app(self):
