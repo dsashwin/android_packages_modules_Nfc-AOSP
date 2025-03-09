@@ -335,6 +335,45 @@ class CtsNfcHceMultiDeviceTestCases(base_test.BaseTestClass):
         self._set_up_reader_and_assert_transaction(expected_service=_PAYMENT_SERVICE_1)
 
     @CddTest(requirements = ["7.4.4/C-2-2", "7.4.4/C-1-2", "9.1/C-0-1"])
+    def test_single_payment_service_after_reboot(self):
+        """Tests successful APDU exchange between payment service and
+        reader after a reboot.
+
+        Test Steps:
+        1. Set callback handler on emulator for when the instrumentation app is
+        set to default wallet app.
+        2. Reboot the emulator device.
+        3. Start emulator activity and wait for the app to hold the wallet role.
+        4. Start PN532 reader, which should trigger APDU exchange between
+        reader and emulator.
+
+        Verifies:
+        1. Verifies emulator device sets the instrumentation emulator app to the
+        default wallet app.
+        2. Verifies a successful APDU exchange after reboot.
+        """
+        # Ensure the role is forcefully set before rebooting
+        # Note: This utility is an overkill for just setting the role, but reusing
+        # exiting code to avoid duplication.
+        self._set_up_emulator(
+            service_list=[_PAYMENT_SERVICE_1],
+            expected_service=_PAYMENT_SERVICE_1,
+            is_payment=True,
+            payment_default_service=_PAYMENT_SERVICE_1
+        )
+        self.emulator.reboot()
+        # Setup the payment service activity to handle the transaction after
+        # reboot.
+        self._set_up_emulator(
+            service_list=[_PAYMENT_SERVICE_1],
+            expected_service=_PAYMENT_SERVICE_1,
+            is_payment=True,
+            payment_default_service=_PAYMENT_SERVICE_1
+        )
+        self._set_up_reader_and_assert_transaction(expected_service=_PAYMENT_SERVICE_1)
+
+
+    @CddTest(requirements = ["7.4.4/C-2-2", "7.4.4/C-1-2", "9.1/C-0-1"])
     def test_single_payment_service_with_background_app(self):
         """Tests successful APDU exchange between payment service and
         reader.
