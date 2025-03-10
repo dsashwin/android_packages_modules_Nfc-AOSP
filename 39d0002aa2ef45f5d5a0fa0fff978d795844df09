@@ -98,6 +98,30 @@
       },
       "revId": "39d0002aa2ef45f5d5a0fa0fff978d795844df09",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8b34d72_9a587132",
+        "filename": "NfcNci/src/com/android/nfc/cardemulation/TapAgainDialog.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1306902
+      },
+      "writtenOn": "2025-03-10T11:44:35Z",
+      "side": 1,
+      "message": "No, it\u0027s not my intention.\n\nThe style check error is asking you to add a newline.",
+      "parentUuid": "6254e006_0169f869",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 41
+      },
+      "revId": "39d0002aa2ef45f5d5a0fa0fff978d795844df09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
