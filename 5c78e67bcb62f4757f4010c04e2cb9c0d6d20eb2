@@ -1,5 +1,91 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fafc1983_2747be7b",
+        "filename": "libnfc-nci/tests/src/nfc_ncif_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2025-03-10T14:21:44Z",
+      "side": 1,
+      "message": "We do a `malloc` here, which means the heap memory we get is uninitialized, so...",
+      "revId": "5c78e67bcb62f4757f4010c04e2cb9c0d6d20eb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38fa72c8_3cfe827f",
+        "filename": "libnfc-nci/tests/src/nfc_ncif_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2025-03-10T14:21:44Z",
+      "side": 1,
+      "message": "...when we do `|\u003d` here, we\u0027re doing that with uninitalized memory.  Do we want to just assign this with a simple `\u003d`, or is there something else we intended here?",
+      "revId": "5c78e67bcb62f4757f4010c04e2cb9c0d6d20eb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34fb7f6e_4eec6315",
+        "filename": "libnfc-nci/tests/src/nfc_ncif_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2025-03-10T14:21:44Z",
+      "side": 1,
+      "message": "Same issue here.",
+      "revId": "5c78e67bcb62f4757f4010c04e2cb9c0d6d20eb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9482760_3dd30a08",
+        "filename": "libnfc-nci/tests/src/nfc_ncif_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2025-03-10T14:21:44Z",
+      "side": 1,
+      "message": "Note that if we turn the line before into `\u003d`, then this `|\u003d` will be fine.",
+      "revId": "5c78e67bcb62f4757f4010c04e2cb9c0d6d20eb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a36d8254_f1a5d0fa",
+        "filename": "libnfc-nci/tests/src/nfc_ncif_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2025-03-10T14:21:44Z",
+      "side": 1,
+      "message": "Same issue here.",
+      "revId": "5c78e67bcb62f4757f4010c04e2cb9c0d6d20eb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
