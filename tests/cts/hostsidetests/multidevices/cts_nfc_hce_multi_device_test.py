@@ -159,8 +159,7 @@ class CtsNfcHceMultiDeviceTestCases(base_test.BaseTestClass):
                                                                        should_disable_services_on_destroy)
             else:
                 self.emulator.nfc_emulator.startSimpleEmulatorActivityWithPreferredService(
-                    service_list, expected_service, preferred_service, is_payment,
-                    should_disable_services_on_destroy
+                    service_list, expected_service, preferred_service, is_payment
                 )
 
         if is_payment:
