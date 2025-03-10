@@ -184,6 +184,30 @@
       },
       "revId": "80f76ba9503c3031845bfd9c817b72aa3ebfd1ea",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08b05e6d_8a5ed613",
+        "filename": "NfcNci/src/com/android/nfc/NfcProprietaryCaps.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-03-10T19:54:16Z",
+      "side": 1,
+      "message": "Why not in this CL? I\u0027m assuming you also need a public API for this (similar to isObserveModeSupported())",
+      "parentUuid": "562586d0_527b3122",
+      "range": {
+        "startLine": 64,
+        "startChar": 19,
+        "endLine": 64,
+        "endChar": 51
+      },
+      "revId": "80f76ba9503c3031845bfd9c817b72aa3ebfd1ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
