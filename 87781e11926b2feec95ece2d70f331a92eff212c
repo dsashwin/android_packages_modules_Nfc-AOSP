@@ -16,6 +16,29 @@
       "message": "Dear,\n\ndone~",
       "revId": "87781e11926b2feec95ece2d70f331a92eff212c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fff38815_ec95a6c3",
+        "filename": "NfcNci/src/com/android/nfc/cardemulation/TapAgainDialog.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1306902
+      },
+      "writtenOn": "2025-03-10T11:45:16Z",
+      "side": 1,
+      "message": "```suggestion\nimport android.widget.ImageView;\n\nimport androidx.appcompat.widget.Toolbar;\n```",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 38
+      },
+      "revId": "87781e11926b2feec95ece2d70f331a92eff212c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
