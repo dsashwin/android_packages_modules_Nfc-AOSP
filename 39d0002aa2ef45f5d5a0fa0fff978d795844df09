@@ -74,6 +74,30 @@
       ],
       "revId": "39d0002aa2ef45f5d5a0fa0fff978d795844df09",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6254e006_0169f869",
+        "filename": "NfcNci/src/com/android/nfc/cardemulation/TapAgainDialog.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 3601933
+      },
+      "writtenOn": "2025-03-10T11:42:44Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "40c6ee6c_3a40cde3",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 41
+      },
+      "revId": "39d0002aa2ef45f5d5a0fa0fff978d795844df09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
