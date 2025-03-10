@@ -122,6 +122,30 @@
       },
       "revId": "39d0002aa2ef45f5d5a0fa0fff978d795844df09",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "842fbb01_d9e9ee37",
+        "filename": "NfcNci/src/com/android/nfc/cardemulation/TapAgainDialog.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 3601933
+      },
+      "writtenOn": "2025-03-10T11:49:39Z",
+      "side": 1,
+      "message": "Sorry, I overlooked this.\n\n🙏",
+      "parentUuid": "e8b34d72_9a587132",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 41
+      },
+      "revId": "39d0002aa2ef45f5d5a0fa0fff978d795844df09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
