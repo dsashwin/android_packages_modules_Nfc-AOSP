@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cea4fa45_09719bcb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3601933
+      },
+      "writtenOn": "2025-03-10T01:29:50Z",
+      "side": 1,
+      "message": "Dear,\n\nBy actively triggering the problem and combining it with this fix, it works fine.\n\nThank you for your help in reviewing this revision in your spare time.",
+      "revId": "8af4294db26ce1411250846deb00f79832111185",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
