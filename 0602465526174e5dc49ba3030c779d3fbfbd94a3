@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50fbc54b_4c17c2a8",
+        "filename": "libnfc-nci/src/adaptation/NfcAdaptation.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1085,
+      "author": {
+        "id": 1306902
+      },
+      "writtenOn": "2025-03-10T12:51:10Z",
+      "side": 1,
+      "message": "Could you use HAL_NFC_STATUS_OK instead of 0x00?",
+      "range": {
+        "startLine": 1085,
+        "startChar": 58,
+        "endLine": 1085,
+        "endChar": 62
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "af6103c2_9e8b5716",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "libnfc-nci/src/adaptation/NfcAdaptation.cc",
+              "range": {
+                "startLine": 1085,
+                "startChar": 0,
+                "endLine": 1086,
+                "endChar": 0
+              },
+              "replacement": "    sNfcVendorExtn-\u003eprocessEvent(HANDLE_NFC_PRE_DISCOVER, HAL_NFC_STATUS_OK);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0602465526174e5dc49ba3030c779d3fbfbd94a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6f7d334_2f6b0af3",
+        "filename": "libnfc-nci/src/adaptation/NfcAdaptation.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1178,
+      "author": {
+        "id": 1306902
+      },
+      "writtenOn": "2025-03-10T12:51:10Z",
+      "side": 1,
+      "message": "Could you use HAL_NFC_STATUS_OK instead of 0x00?",
+      "range": {
+        "startLine": 1178,
+        "startChar": 67,
+        "endLine": 1178,
+        "endChar": 71
+      },
+      "revId": "0602465526174e5dc49ba3030c779d3fbfbd94a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
