@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d233cb83_a8fb2b27",
+        "filename": "NfcNci/src/com/android/nfc/NfcProprietaryCaps.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-03-10T17:55:58Z",
+      "side": 1,
+      "message": "Shouldn\u0027t you be using this from NfcService?",
+      "range": {
+        "startLine": 64,
+        "startChar": 19,
+        "endLine": 64,
+        "endChar": 51
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8d224f25_c0e2d34c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "NfcNci/src/com/android/nfc/NfcProprietaryCaps.java",
+              "range": {
+                "startLine": 23,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": "/**\n * This class represents the NFC proprietary capabilities.\n */\n"
+            },
+            {
+              "path": "NfcNci/src/com/android/nfc/NfcProprietaryCaps.java",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 38,
+                "endChar": 0
+              },
+              "replacement": "    /**\n     * Passive observe mode.\n     */\n"
+            },
+            {
+              "path": "NfcNci/src/com/android/nfc/NfcProprietaryCaps.java",
+              "range": {
+                "startLine": 80,
+                "startChar": 0,
+                "endLine": 80,
+                "endChar": 0
+              },
+              "replacement": "    /**\n     * Create a NfcProprietaryCaps object from a byte array.\n     *\n     * @param caps The byte array containing the proprietary capabilities.\n     * @return A new NfcProprietaryCaps object.\n     */\n"
+            },
+            {
+              "path": "NfcNci/src/com/android/nfc/NfcProprietaryCaps.java",
+              "range": {
+                "startLine": 91,
+                "startChar": 0,
+                "endLine": 94,
+                "endChar": 0
+              },
+              "replacement": "            int valueLen \u003d caps[offset++];\n            int valueOffset \u003d offset;\n            offset +\u003d valueLen;\n"
+            },
+            {
+              "path": "NfcNci/src/com/android/nfc/NfcProprietaryCaps.java",
+              "range": {
+                "startLine": 98,
+                "startChar": 0,
+                "endLine": 99,
+                "endChar": 0
+              },
+              "replacement": "            if (valueLen \u003c 1 || offset \u003e caps.length) {\n"
+            },
+            {
+              "path": "NfcNci/src/com/android/nfc/NfcProprietaryCaps.java",
+              "range": {
+                "startLine": 103,
+                "startChar": 0,
+                "endLine": 109,
+                "endChar": 0
+              },
+              "replacement": "                    passiveObserveMode \u003d switch (caps[valueOffset]) {\n                        case 0:\n                            passiveObserveMode \u003d PassiveObserveMode.NOT_SUPPORTED;\n                            break;\n                        case 1:\n                            passiveObserveMode \u003d PassiveObserveMode.SUPPORT_WITH_RF_DEACTIVATION;\n                            break;\n                        case 2:\n                            passiveObserveMode \u003d PassiveObserveMode.SUPPORT_WITHOUT_RF_DEACTIVATION;\n                            break;\n                        default:\n                            passiveObserveMode \u003d PassiveObserveMode.NOT_SUPPORTED;\n                            break;\n                    }\n"
+            },
+            {
+              "path": "NfcNci/src/com/android/nfc/NfcProprietaryCaps.java",
+              "range": {
+                "startLine": 111,
+                "startChar": 0,
+                "endLine": 112,
+                "endChar": 0
+              },
+              "replacement": "                    isPollingFrameNotificationSupported \u003d caps[valueOffset] \u003d\u003d 0x1;\n"
+            },
+            {
+              "path": "NfcNci/src/com/android/nfc/NfcProprietaryCaps.java",
+              "range": {
+                "startLine": 114,
+                "startChar": 0,
+                "endLine": 115,
+                "endChar": 0
+              },
+              "replacement": "                    isPowerSavingModeSupported \u003d caps[valueOffset] \u003d\u003d 0x1;\n"
+            },
+            {
+              "path": "NfcNci/src/com/android/nfc/NfcProprietaryCaps.java",
+              "range": {
+                "startLine": 117,
+                "startChar": 0,
+                "endLine": 118,
+                "endChar": 0
+              },
+              "replacement": "                    isAutotransactPollingLoopFilterSupported \u003d caps[valueOffset] \u003d\u003d 0x1;\n"
+            },
+            {
+              "path": "NfcNci/src/com/android/nfc/NfcProprietaryCaps.java",
+              "range": {
+                "startLine": 120,
+                "startChar": 0,
+                "endLine": 121,
+                "endChar": 0
+              },
+              "replacement": "                    numberOfExitFramesSupported \u003d caps[valueOffset];\n                    break;\n"
+            },
+            {
+              "path": "NfcNci/src/com/android/nfc/NfcProprietaryCaps.java",
+              "range": {
+                "startLine": 122,
+                "startChar": 0,
+                "endLine": 123,
+                "endChar": 0
+              },
+              "replacement": "                    isReaderModeAnnotationsSupported \u003d caps[valueOffset] \u003d\u003d 0x1;\n                    break;\n                default:\n"
+            },
+            {
+              "path": "NfcNci/src/com/android/nfc/NfcProprietaryCaps.java",
+              "range": {
+                "startLine": 124,
+                "startChar": 0,
+                "endLine": 125,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "NfcNci/src/com/android/nfc/NfcProprietaryCaps.java",
+              "range": {
+                "startLine": 143,
+                "startChar": 0,
+                "endLine": 143,
+                "endChar": 0
+              },
+              "replacement": "                + \", numberOfExitFramesSupported\u003d\"\n                + mNumberOfExitFramesSupported\n                + \", isReaderModeAnnotationsSupported\u003d\"\n                + mIsReaderModeAnnotationsSupported\n"
+            }
+          ]
+        }
+      ],
+      "revId": "80f76ba9503c3031845bfd9c817b72aa3ebfd1ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
