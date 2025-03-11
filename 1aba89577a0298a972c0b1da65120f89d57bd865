@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1668ee0_169b6fa2",
+        "filename": "NfcNci/nci/src/com/android/nfc/dhimpl/NativeNfcManager.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 1986287
+      },
+      "writtenOn": "2025-03-11T21:03:13Z",
+      "side": 1,
+      "message": "Could these be encoded as an enum instead of a raw int? Or at the very least could the values be made constants?",
+      "revId": "1aba89577a0298a972c0b1da65120f89d57bd865",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27d6a3f0_594320d6",
+        "filename": "framework/java/android/nfc/cardemulation/CardEmulation.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 1361,
+      "author": {
+        "id": 1986287
+      },
+      "writtenOn": "2025-03-11T21:03:13Z",
+      "side": 1,
+      "message": "Can this be made `@NonNull`? I don\u0027t see any instances of you passing `null` to it. If it needs to stay `@Nullable`, what does `null` mean?",
+      "revId": "1aba89577a0298a972c0b1da65120f89d57bd865",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19a6fd72_73703191",
+        "filename": "libnfc-nci/tools/casimir/src/controller.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 1752,
+      "author": {
+        "id": 1986287
+      },
+      "writtenOn": "2025-03-11T21:03:13Z",
+      "side": 1,
+      "message": "Famous last words 😄 Would it be better to panic?",
+      "revId": "1aba89577a0298a972c0b1da65120f89d57bd865",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
