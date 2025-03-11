@@ -43,9 +43,10 @@ import java.util.Set;
 
 public class AidRoutingManager {
 
-    static final String TAG = "AidRoutingManager";
+    static final String TAG = "Nfc_AidRoutingManager";
 
     static final boolean DBG = NfcProperties.debug_enabled().orElse(true);
+    static final boolean VDBG = NfcProperties.verbose_debug_enabled().orElse(true);
 
     static final int ROUTE_HOST = 0x00;
 
@@ -102,19 +103,38 @@ public class AidRoutingManager {
 
     public AidRoutingManager() {
         mDefaultRoute = mRoutingOptionManager.getDefaultRoute();
-        if (DBG) Log.d(TAG, "mDefaultRoute=0x" + Integer.toHexString(mDefaultRoute));
+        if (DBG) {
+            Log.d(TAG, "mDefaultRoute=0x" + Integer.toHexString(mDefaultRoute));
+        }
         mDefaultOffHostRoute = mRoutingOptionManager.getDefaultOffHostRoute();
-        if (DBG) Log.d(TAG, "mDefaultOffHostRoute=0x" + Integer.toHexString(mDefaultOffHostRoute));
+        if (DBG) {
+            Log.d(TAG, "mDefaultOffHostRoute=0x"
+                    + Integer.toHexString(mDefaultOffHostRoute));
+        }
         mDefaultFelicaRoute = mRoutingOptionManager.getDefaultFelicaRoute();
-        if (DBG) Log.d(TAG, "mDefaultFelicaRoute=0x" + Integer.toHexString(mDefaultFelicaRoute));
+        if (DBG) {
+            Log.d(TAG, "mDefaultFelicaRoute=0x"
+                    + Integer.toHexString(mDefaultFelicaRoute));
+        }
         mOffHostRouteUicc = mRoutingOptionManager.getOffHostRouteUicc();
-        if (DBG) Log.d(TAG, "mOffHostRouteUicc=" + Arrays.toString(mOffHostRouteUicc));
+        if (DBG) {
+            Log.d(TAG,
+                    "mOffHostRouteUicc=" + Arrays.toString(mOffHostRouteUicc));
+        }
         mOffHostRouteEse = mRoutingOptionManager.getOffHostRouteEse();
-        if (DBG) Log.d(TAG, "mOffHostRouteEse=" + Arrays.toString(mOffHostRouteEse));
+        if (DBG) {
+            Log.d(TAG, "mOffHostRouteEse=" + Arrays.toString(mOffHostRouteEse));
+        }
         mAidMatchingSupport = mRoutingOptionManager.getAidMatchingSupport();
-        if (DBG) Log.d(TAG, "mAidMatchingSupport=0x" + Integer.toHexString(mAidMatchingSupport));
+        if (DBG) {
+            Log.d(TAG, "mAidMatchingSupport=0x"
+                    + Integer.toHexString(mAidMatchingSupport));
+        }
         mDefaultIsoDepRoute = mRoutingOptionManager.getDefaultIsoDepRoute();
-        if (DBG) Log.d(TAG, "mDefaultIsoDepRoute=0x" + Integer.toHexString(mDefaultIsoDepRoute));
+        if (DBG) {
+            Log.d(TAG, "mDefaultIsoDepRoute=0x"
+                    + Integer.toHexString(mDefaultIsoDepRoute));
+        }
     }
 
     public boolean supportsAidPrefixRouting() {
@@ -140,7 +160,10 @@ public class AidRoutingManager {
                 routeTableSize += (aid.length() / 0x02)+ AID_HDR_LENGTH;
             }
         }
-        if (DBG) Log.d(TAG, "calculateAidRouteSize: " + routeTableSize);
+        if (DBG) {
+            Log.d(TAG, "calculateAidRouteSize: size for route "
+                    + String.format("%02X", mDefaultRoute) + "=" + routeTableSize);
+        }
         return routeTableSize;
     }
 
@@ -274,6 +297,10 @@ public class AidRoutingManager {
             mDefaultOffHostRoute = mRoutingOptionManager.getDefaultOffHostRoute();
             mDefaultFelicaRoute = mRoutingOptionManager.getDefaultFelicaRoute();
         }
+        if (DBG) {
+            Log.d(TAG, "configureRouting: Nb of AIDs in aidMap=" + aidMap.size()
+                    + ", mDefaultRoute=" + String.format("0x%02X", mDefaultRoute));
+        }
 
         boolean isPowerStateUpdated = false;
         seList.add(mDefaultRoute);
@@ -317,6 +344,10 @@ public class AidRoutingManager {
             infoForAid.put(aid, aidType);
         }
 
+        if (DBG) {
+            Log.d(TAG, "configureRouting: Nb of different routes in routing table="
+                    + aidRoutingTable.size());
+        }
         if (!mRoutingOptionManager.isAutoChangeEnabled() && seList.size() >= 2) {
             Log.d(TAG, "configureRouting: AutoRouting is not enabled, make only one item in list");
             int firstRoute = seList.get(0);
@@ -338,7 +369,7 @@ public class AidRoutingManager {
             mAidRoutingTable = aidRoutingTable;
 
             mMaxAidRoutingTableSize = NfcService.getInstance().getAidRoutingTableSize();
-            if (DBG) {
+            if (VDBG) {
                 Log.d(TAG, "configureRouting: mMaxAidRoutingTableSize: " + mMaxAidRoutingTableSize);
             }
 
@@ -402,7 +433,7 @@ public class AidRoutingManager {
                                     Log.e(TAG, "configureRouting: This device does not support "
                                             + "prefix AIDs.");
                                 } else if (mAidMatchingSupport == AID_MATCHING_PREFIX_ONLY) {
-                                    if (DBG) {
+                                    if (VDBG) {
                                         Log.d(TAG, "configureRouting: Routing prefix AID " + aid
                                                 + " to route " + Integer.toString(route));
                                     }
@@ -410,7 +441,7 @@ public class AidRoutingManager {
                                     aidRoutingTableCache.put(aid.substring(0,aid.length() - 1), aidMap.get(aid));
                                 } else if (mAidMatchingSupport == AID_MATCHING_EXACT_OR_PREFIX ||
                                   mAidMatchingSupport == AID_MATCHING_EXACT_OR_SUBSET_OR_PREFIX) {
-                                    if (DBG) {
+                                    if (VDBG) {
                                         Log.d(TAG, "configureRouting: Routing prefix AID " + aid
                                                 + " to route " + Integer.toString(route));
                                     }
@@ -426,14 +457,14 @@ public class AidRoutingManager {
                                     Log.e(TAG, "configureRouting: Device does not support subset "
                                             + "AIDs but AID [" + aid + "] is registered");
                                 } else if (mAidMatchingSupport == AID_MATCHING_EXACT_OR_SUBSET_OR_PREFIX) {
-                                    if (DBG) {
+                                    if (VDBG) {
                                         Log.d(TAG, "configureRouting: Routing subset AID " + aid
                                                 + " to route " + Integer.toString(route));
                                     }
                                     aidRoutingTableCache.put(aid.substring(0,aid.length() - 1), aidMap.get(aid));
                                 }
                             } else {
-                                if (DBG) {
+                                if (VDBG) {
                                     Log.d(TAG, "configureRouting: Routing exact AID " + aid
                                             + " to route " + Integer.toString(route));
                                 }
@@ -474,9 +505,10 @@ public class AidRoutingManager {
                         mPowerEmptyAid = default_route_power_state;
                         entry.aidInfo = RegisteredAidCache.AID_ROUTE_QUAL_PREFIX;
                         entry.power = default_route_power_state;
-
+                        if (VDBG) {
+                            Log.d(TAG, "configureRouting: Add emptyAid into AidRoutingTable");
+                        }
                         aidRoutingTableCache.put(emptyAid, entry);
-                        if (DBG) Log.d(TAG, "configureRouting: Add emptyAid into AidRoutingTable");
                     }
                 }
 
@@ -503,7 +535,9 @@ public class AidRoutingManager {
 
                 // Unchecked Offhosts rout to host
                 if (mDefaultRoute != ROUTE_HOST) {
-                    Log.d(TAG, "configureRouting: check offHost route to host");
+                    if (VDBG) {
+                        Log.d(TAG, "configureRouting: check offHost route to host");
+                    }
                     checkOffHostRouteToHost(aidRoutingTableCache);
                 }
 
@@ -552,7 +586,7 @@ public class AidRoutingManager {
                 int aidType = aidEntry.getValue().aidInfo;
                 String aid = aidEntry.getKey();
                 int power = aidEntry.getValue().power;
-                if (DBG)  {
+                if (VDBG)  {
                     Log.d(TAG, "commit: aid:" + aid + ",route:" + route
                         + ",aidtype:" + aidType + ", power state:" + power);
                 }
