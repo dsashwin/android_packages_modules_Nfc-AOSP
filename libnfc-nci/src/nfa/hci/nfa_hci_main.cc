@@ -699,6 +699,7 @@ static void nfa_hci_conn_cback(uint8_t conn_id, tNFC_CONN_EVT event,
   uint16_t pkt_len;
   const uint8_t MAX_BUFF_SIZE = 100;
   char buff[MAX_BUFF_SIZE];
+  int frag_idx = -1;
   LOG(VERBOSE) << StringPrintf("%s: State=%u  Cmd=%u", __func__,
                                nfa_hci_cb.hci_state, event);
   if (event == NFC_CONN_CREATE_CEVT) {
@@ -752,6 +753,86 @@ static void nfa_hci_conn_cback(uint8_t conn_id, tNFC_CONN_EVT event,
   pipe = (*p++) & 0x7F;
   if (pkt_len != 0) pkt_len--;
 
+  int i;
+  if (chaining_bit == NFA_HCI_MESSAGE_FRAGMENTATION) {
+    LOG(VERBOSE) << StringPrintf("%s: chaining bit set on pipe 0x%02X ",
+                                 __func__, pipe);
+
+    // Check if frag on this pipe yet
+    for (i = 0; i < nfa_hci_cb.frag_cnt; i++) {
+      if (nfa_hci_cb.frag_info[i].pipe == pipe) {
+        LOG(VERBOSE) << StringPrintf(
+            "%s: found data stored for pipe at idx %d ", __func__, i);
+
+        // frag ongoing on this pipe
+        // Restore data
+        nfa_hci_cb.assembling = true;
+        nfa_hci_cb.assembly_failed = nfa_hci_cb.frag_info[i].assembly_failed;
+        nfa_hci_cb.type = nfa_hci_cb.frag_info[i].type;
+        nfa_hci_cb.inst = nfa_hci_cb.frag_info[i].inst;
+        nfa_hci_cb.msg_len = nfa_hci_cb.frag_info[i].msg_len;
+        nfa_hci_cb.max_msg_len = nfa_hci_cb.frag_info[i].max_msg_len;
+        nfa_hci_cb.p_msg_data = nfa_hci_cb.frag_info[i].p_msg_data;
+        memcpy(nfa_hci_cb.msg_data, nfa_hci_cb.frag_info[i].msg_data,
+               sizeof(nfa_hci_cb.msg_data));
+        frag_idx = i;
+        break;
+      }
+    }
+
+    // If frag on new pipe
+    if (i == nfa_hci_cb.frag_cnt) {
+      // Store data
+      nfa_hci_cb.assembling = false;
+      frag_idx = nfa_hci_cb.frag_cnt;
+
+      LOG(VERBOSE) << StringPrintf(
+          "%s: New pipe for fragmentation, store at idx %d ", __func__,
+          frag_idx);
+
+      if (nfa_hci_cb.frag_cnt < NFA_HCI_MAX_FRAG_INFO) {
+        nfa_hci_cb.frag_cnt++;
+      } else {
+        LOG(VERBOSE) << StringPrintf(
+            "%s: Exceeded boundaries of array for fragmented info, exiting",
+            __func__);
+
+        return;
+      }
+
+      nfa_hci_cb.frag_info[frag_idx].pipe = pipe;
+      nfa_hci_cb.frag_info[frag_idx].assembly_failed = false;
+      nfa_hci_cb.frag_info[frag_idx].type = ((*p) >> 0x06) & 0x03;
+      nfa_hci_cb.frag_info[frag_idx].inst = (*(p + 1) & 0x3F);
+      nfa_hci_cb.frag_info[frag_idx].msg_len = 0;
+    }
+  } else {  // no frag or last frag
+    nfa_hci_cb.assembling = false;
+
+    // Last frag?
+    // Check if frag on this pipe yet
+    for (i = 0; i < nfa_hci_cb.frag_cnt; i++) {
+      if (nfa_hci_cb.frag_info[i].pipe == pipe) {
+        // last frag on this pipe
+
+        LOG(VERBOSE) << StringPrintf("%s: Last fragment for pipe at idx %d",
+                                     __func__, i);
+
+        // Restore data
+        nfa_hci_cb.assembling = true;
+        nfa_hci_cb.assembly_failed = nfa_hci_cb.frag_info[i].assembly_failed;
+        nfa_hci_cb.type = nfa_hci_cb.frag_info[i].type;
+        nfa_hci_cb.inst = nfa_hci_cb.frag_info[i].inst;
+        nfa_hci_cb.msg_len = nfa_hci_cb.frag_info[i].msg_len;
+        nfa_hci_cb.max_msg_len = nfa_hci_cb.frag_info[i].max_msg_len;
+        nfa_hci_cb.p_msg_data = nfa_hci_cb.frag_info[i].p_msg_data;
+        memcpy(nfa_hci_cb.msg_data, nfa_hci_cb.frag_info[i].msg_data,
+               sizeof(nfa_hci_cb.msg_data));
+        frag_idx = i;
+        break;
+      }
+    }
+  }
   if (nfa_hci_cb.assembling == false) {
     if (pkt_len < 1) {
       LOG(ERROR) << StringPrintf(
@@ -801,6 +882,41 @@ static void nfa_hci_conn_cback(uint8_t conn_id, tNFC_CONN_EVT event,
     }
   }
 
+  // Store data for frag cases
+  if ((nfa_hci_cb.frag_cnt) && (frag_idx != -1)) {
+    LOG(DEBUG) << StringPrintf(
+        "%s; Fragmentation still ongoing, ended processing for pipe at idx %d",
+        __func__, frag_idx);
+
+    // Last frag message, reshuffle data
+    if (nfa_hci_cb.assembling == false) {
+      nfa_hci_cb.frag_cnt--;
+
+      LOG(DEBUG) << StringPrintf(
+          "%s; Last fragment for pipe 0x%02X, remaining pipes using "
+          "fragmentation: %d",
+          __func__, pipe, nfa_hci_cb.frag_cnt);
+
+      for (int j = frag_idx; j < nfa_hci_cb.frag_cnt; j++) {
+        memcpy(nfa_hci_cb.frag_info + j, nfa_hci_cb.frag_info + (j + 1),
+               sizeof(tNFA_HCI_FRAG_INFO));
+      }
+    } else {  // Still assembling
+      LOG(DEBUG) << StringPrintf("%s; Still assembling on pipe 0x%02X",
+                                 __func__, pipe);
+
+      // Store data
+      nfa_hci_cb.frag_info[frag_idx].assembly_failed =
+          nfa_hci_cb.assembly_failed;
+      nfa_hci_cb.frag_info[frag_idx].inst = nfa_hci_cb.inst;
+      nfa_hci_cb.frag_info[frag_idx].max_msg_len = nfa_hci_cb.max_msg_len;
+      nfa_hci_cb.frag_info[frag_idx].msg_len = nfa_hci_cb.msg_len;
+      memcpy(nfa_hci_cb.frag_info[frag_idx].msg_data, nfa_hci_cb.msg_data,
+             NFA_MAX_HCI_EVENT_LEN);
+      nfa_hci_cb.frag_info[frag_idx].p_msg_data = nfa_hci_cb.p_msg_data;
+      nfa_hci_cb.frag_info[frag_idx].type = nfa_hci_cb.type;
+    }
+  }
   LOG(VERBOSE) << StringPrintf(
       "%s: Recvd data pipe=%d  %s  chain=%d  assmbl=%d  len=%d", __func__,
       (uint8_t)pipe,
