@@ -16,6 +16,24 @@
       "message": "Are we intentionally making a distinction between \"disabled\"/\"enabled\" vs. \"suspeded\"/\"resumed\"? If not, it may be best to keep the terms the same in the Java/C++ codebase (even if the NCI command names differ) just so that it\u0027s clear to anyone reading the code that they mean the same thing.",
       "revId": "6b5f2aa1ac8a2e6248091767e38d186fec43c1f4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf6ccaf2_436231c7",
+        "filename": "framework/java/android/nfc/cardemulation/CardEmulation.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1361,
+      "author": {
+        "id": 1949311
+      },
+      "writtenOn": "2025-03-11T18:51:50Z",
+      "side": 1,
+      "message": "Changed to enabled/disabled",
+      "parentUuid": "6379fcb6_d0990ee6",
+      "revId": "6b5f2aa1ac8a2e6248091767e38d186fec43c1f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
