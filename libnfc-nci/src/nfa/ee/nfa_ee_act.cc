@@ -2658,6 +2658,7 @@ void nfa_ee_nci_disc_req_ntf(tNFA_EE_MSG* p_data) {
   uint8_t report_ntf = 0;
   uint8_t xx;
   std::vector<uint8_t> uicc_ids;
+  uint8_t listen_cnt = 0;
 
   LOG(VERBOSE) << StringPrintf("%s: num_info=%d cur_ee=%d", __func__,
                                p_cbk->num_info, nfa_ee_cb.cur_ee);
@@ -2705,10 +2706,13 @@ void nfa_ee_nci_disc_req_ntf(tNFA_EE_MSG* p_data) {
         p_cb->ee_status = NFA_EE_STATUS_ACTIVE | NFA_EE_STATUS_MEP_MASK;
       }
       if (p_cbk->info[xx].tech_n_mode == NFC_DISCOVERY_TYPE_LISTEN_A) {
+        listen_cnt++;
         p_cb->la_protocol = p_cbk->info[xx].protocol;
       } else if (p_cbk->info[xx].tech_n_mode == NFC_DISCOVERY_TYPE_LISTEN_B) {
+        listen_cnt++;
         p_cb->lb_protocol = p_cbk->info[xx].protocol;
       } else if (p_cbk->info[xx].tech_n_mode == NFC_DISCOVERY_TYPE_LISTEN_F) {
+        listen_cnt++;
         p_cb->lf_protocol = p_cbk->info[xx].protocol;
       } else if (p_cbk->info[xx].tech_n_mode ==
                  NFC_DISCOVERY_TYPE_LISTEN_B_PRIME) {
@@ -2731,10 +2735,13 @@ void nfa_ee_nci_disc_req_ntf(tNFA_EE_MSG* p_data) {
       }
     } else {
       if (p_cbk->info[xx].tech_n_mode == NFC_DISCOVERY_TYPE_LISTEN_A) {
+        listen_cnt++;
         p_cb->la_protocol = 0;
       } else if (p_cbk->info[xx].tech_n_mode == NFC_DISCOVERY_TYPE_LISTEN_B) {
+        listen_cnt++;
         p_cb->lb_protocol = 0;
       } else if (p_cbk->info[xx].tech_n_mode == NFC_DISCOVERY_TYPE_LISTEN_F) {
+        listen_cnt++;
         p_cb->lf_protocol = 0;
       } else if (p_cbk->info[xx].tech_n_mode ==
                  NFC_DISCOVERY_TYPE_LISTEN_B_PRIME) {
@@ -2750,7 +2757,7 @@ void nfa_ee_nci_disc_req_ntf(tNFA_EE_MSG* p_data) {
   }
 
   /* Report NFA_EE_DISCOVER_REQ_EVT for all active NFCEE */
-  if (report_ntf) nfa_ee_report_discover_req_evt();
+  if (report_ntf && listen_cnt) nfa_ee_report_discover_req_evt();
 }
 
 /*******************************************************************************
