@@ -641,8 +641,10 @@ static void nfa_ee_conn_cback(uint8_t conn_id, tNFC_CONN_EVT event,
 *******************************************************************************/
 int nfa_ee_find_max_aid_cfg_len(void) {
   int max_lmrt_size = NFC_GetLmrtSize();
-  if (max_lmrt_size > NFA_EE_MAX_PROTO_TECH_EXT_ROUTE_LEN) {
-    return max_lmrt_size - NFA_EE_MAX_PROTO_TECH_EXT_ROUTE_LEN;
+  int reserved =
+      (NFA_EE_MAX_PROTO_TECH_EXT_ROUTE_LEN + NFA_EE_MAX_SYSTEM_CODE_CFG_LEN);
+  if (max_lmrt_size > reserved) {
+    return (max_lmrt_size - reserved);
   } else {
     return 0;
   }
@@ -2717,11 +2719,16 @@ void nfa_ee_nci_disc_req_ntf(tNFA_EE_MSG* p_data) {
         nfa_ee_report_event(p_cb->p_ee_cback, NFA_EE_DISCOVER_REQ_EVT,
                             &nfa_ee_cback_data);
       }
-      LOG(VERBOSE) << StringPrintf(
-          "%s:  nfcee_id=0x%x ee_status=0x%x ecb_flags=0x%x la_protocol=0x%x "
-          "lb_protocol=0x%x lf_protocol=0x%x",
-          __func__, p_cb->nfcee_id, p_cb->ee_status, p_cb->ecb_flags,
-          p_cb->la_protocol, p_cb->lb_protocol, p_cb->lf_protocol);
+      if (listen_cnt) {
+        LOG(VERBOSE) << StringPrintf(
+            "%s:  nfcee_id=0x%x ee_status=0x%x ecb_flags=0x%x la_protocol=0x%x "
+            "lb_protocol=0x%x lf_protocol=0x%x",
+            __func__, p_cb->nfcee_id, p_cb->ee_status, p_cb->ecb_flags,
+            p_cb->la_protocol, p_cb->lb_protocol, p_cb->lf_protocol);
+      } else {
+        LOG(VERBOSE) << StringPrintf(
+            "%s: Only poll information in message, do nothing", __func__);
+      }
     } else {
       if (p_cbk->info[xx].tech_n_mode == NFC_DISCOVERY_TYPE_LISTEN_A) {
         p_cb->la_protocol = 0;
