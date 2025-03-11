@@ -876,11 +876,6 @@ public class CardEmulationManager implements RegisteredServicesCache.Callback,
                                     .setPollingLoopFilter(pollingLoopFilter)
                                     .build())
                             .build());
-            if (Flags.exitFrames()
-                    && mAidCache.isDefaultOrAssociatedWalletPackage(service.getPackageName(),
-                    userId)) {
-                updateFirmwareExitFramesForWalletRole(userId);
-            }
             return true;
         }
 
@@ -915,11 +910,6 @@ public class CardEmulationManager implements RegisteredServicesCache.Callback,
                                     .setPollingLoopFilter(pollingLoopFilter)
                                     .build())
                             .build());
-            if (Flags.exitFrames()
-                    && mAidCache.isDefaultOrAssociatedWalletPackage(service.getPackageName(),
-                    userId)) {
-                updateFirmwareExitFramesForWalletRole(userId);
-            }
             return true;
         }
 
@@ -928,6 +918,7 @@ public class CardEmulationManager implements RegisteredServicesCache.Callback,
                 String pollingLoopPatternFilter, boolean autoTransact) throws RemoteException {
             NfcPermissions.validateUserId(userId);
             NfcPermissions.enforceUserPermissions(mContext);
+            Log.e(TAG, "adding plpf " + pollingLoopPatternFilter);
             if (!isServiceRegistered(userId, service)) {
                 Log.e(TAG, "service ("+ service + ") isn't registed for user " + userId);
                 return false;
@@ -954,11 +945,6 @@ public class CardEmulationManager implements RegisteredServicesCache.Callback,
                                     .setPollingLoopFilter(pollingLoopPatternFilter)
                                     .build())
                             .build());
-            if (Flags.exitFrames()
-                    && mAidCache.isDefaultOrAssociatedWalletPackage(service.getPackageName(),
-                    userId)) {
-                updateFirmwareExitFramesForWalletRole(userId);
-            }
             return true;
         }
 
@@ -967,6 +953,7 @@ public class CardEmulationManager implements RegisteredServicesCache.Callback,
                 String pollingLoopPatternFilter) throws RemoteException {
             NfcPermissions.validateUserId(userId);
             NfcPermissions.enforceUserPermissions(mContext);
+            Log.e(TAG, "removing plpf " + pollingLoopPatternFilter);
             if (!isServiceRegistered(userId, service)) {
                 Log.e(TAG, "service ("+ service + ") isn't registed for user " + userId);
                 return false;
@@ -993,11 +980,6 @@ public class CardEmulationManager implements RegisteredServicesCache.Callback,
                                     .setPollingLoopFilter(pollingLoopPatternFilter)
                                     .build())
                             .build());
-            if (Flags.exitFrames()
-                    && mAidCache.isDefaultOrAssociatedWalletPackage(service.getPackageName(),
-                    userId)) {
-                updateFirmwareExitFramesForWalletRole(userId);
-            }
             return true;
         }
 
@@ -1679,7 +1661,7 @@ public class CardEmulationManager implements RegisteredServicesCache.Callback,
                 .filter(Objects::nonNull)
                 .limit(nfcService.getNumberOfFirmwareExitFramesSupported())
                 .collect(Collectors.toList());
-        Log.d(TAG, "Updating firmware exit frame table with " + exitFrames.size() + " frames");
+        Log.d(TAG, "Updating firmware exit frame table with " + exitFrames + " frames", new Throwable());
         nfcService.setFirmwareExitFrameTable(exitFrames, FIRMWARE_EXIT_FRAME_TIMEOUT_MS);
     }
 
