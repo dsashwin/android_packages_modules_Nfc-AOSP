@@ -35,13 +35,15 @@ import android.view.WindowManager;
 import android.widget.ImageView;
 
 import androidx.appcompat.widget.Toolbar;
+import android.sysprop.NfcProperties;
 
 import com.android.nfc.cardemulation.util.AlertActivity;
 
 import java.util.concurrent.atomic.AtomicReference;
 
 public class TapAgainDialog extends AlertActivity implements DialogInterface.OnClickListener {
-    private static final String TAG = "TapAgainDialog";
+    private static final String TAG = "Nfc_TapAgainDialog";
+    static final boolean DBG = NfcProperties.debug_enabled().orElse(true);
     public static final String ACTION_CLOSE =
             "com.android.nfc.cardemulation.action.CLOSE_TAP_DIALOG";
     public static final String EXTRA_APDU_SERVICE = "apdu_service";
@@ -56,7 +58,9 @@ public class TapAgainDialog extends AlertActivity implements DialogInterface.OnC
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-
+        if(DBG){
+            Log.d(TAG,"onCreate");
+        }
         setTheme(com.android.nfc.R.style.TapAgainDayNight);
 
         final NfcAdapter adapter = NfcAdapter.getDefaultAdapter(this);
