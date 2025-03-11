@@ -25,7 +25,6 @@ import android.content.Context;
 import android.nfc.PackageAndUser;
 import android.os.Binder;
 import android.os.UserHandle;
-import android.os.UserManager;
 import android.permission.flags.Flags;
 import android.sysprop.NfcProperties;
 import android.util.Log;
@@ -36,7 +35,6 @@ import com.android.nfc.NfcInjector;
 import com.android.nfc.proto.NfcEventProto;
 
 import java.util.List;
-import java.util.Objects;
 
 public class WalletRoleObserver {
     static final boolean DBG = NfcProperties.debug_enabled().orElse(true);
