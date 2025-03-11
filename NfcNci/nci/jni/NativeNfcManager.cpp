@@ -1213,6 +1213,7 @@ void static nfaVSCallback(uint8_t event, uint16_t param_len, uint8_t* p_param) {
         } break;
         case NCI_ANDROID_PASSIVE_OBSERVER_SUSPENDED_NTF: {
           LOG(INFO) << "Observe mode suspended NTF received";
+          gObserveModeEnabled = false;
           struct nfc_jni_native_data* nat = getNative(NULL, NULL);
           if (!nat) {
               LOG(ERROR) << StringPrintf("cached nat is null");
@@ -1251,8 +1252,22 @@ void static nfaVSCallback(uint8_t event, uint16_t param_len, uint8_t* p_param) {
           return;
         } break;
         case NCI_ANDROID_PASSIVE_OBSERVER_RESUMED_NTF: {
-              LOG(INFO) << "Observe mode resumed NTF received";
-              return;
+            LOG(INFO) << "Observe mode resumed NTF received";
+            gObserveModeEnabled = true;
+            struct nfc_jni_native_data* nat = getNative(NULL, NULL);
+            if (!nat) {
+                LOG(ERROR) << StringPrintf("cached nat is null");
+                return;
+            }
+            JNIEnv* e = NULL;
+            ScopedAttach attach(nat->vm, &e);
+            if (e == NULL) {
+                LOG(ERROR) << StringPrintf("jni env is null");
+                return;
+            }
+            e->CallVoidMethod(nat->manager,
+                              android::gCachedNfcManagerOnObserveModeEnabledInFirmware);
+            return;
         } break;
         case NCI_ANDROID_RESTART_RF_DISCOVERY_REQUEST_NTF: {
                 struct nfc_jni_native_data* nat = getNative(NULL, NULL);
