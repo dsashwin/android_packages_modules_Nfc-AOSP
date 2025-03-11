@@ -4761,7 +4761,7 @@ public class NfcService implements DeviceHostListener, ForegroundUtils.Callback 
      */
     public boolean isNdefNfceefeatureEnabled() {
         boolean status = mDeviceHost.isNdefNfceefeatureEnabled();
-        if (DBG) Log.d(TAG, "isNdefNfceefeatureEnabled: status:" + status);
+        if (DBG) Log.d(TAG, "isNdefNfceefeatureEnabled: status=" + status);
         return status;
     }
 
@@ -5150,7 +5150,7 @@ public class NfcService implements DeviceHostListener, ForegroundUtils.Callback 
 
                 case MSG_APPLY_SCREEN_STATE:
                     mScreenState = (Integer)msg.obj;
-                    Log.d(TAG, "handleMessage: MSG_APPLY_SCREEN_STATE"
+                    Log.d(TAG, "handleMessage: MSG_APPLY_SCREEN_STATE "
                             + ScreenStateHelper.screenStateToString(mScreenState));
 
                     synchronized (NfcService.this) {

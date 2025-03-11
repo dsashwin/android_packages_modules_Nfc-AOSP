@@ -108,8 +108,9 @@ public class CardEmulationManager implements RegisteredServicesCache.Callback,
         EnabledNfcFServices.Callback, WalletRoleObserver.Callback,
         PreferredSubscriptionService.Callback,
         HostEmulationManager.NfcAidRoutingListener {
-    static final String TAG = "CardEmulationManager";
+    static final String TAG = "Nfc_CardEmulationManager";
     static final boolean DBG = NfcProperties.debug_enabled().orElse(true);
+    static final boolean VDBG = false;
 
     static final int NFC_HCE_APDU = 0x01;
     static final int NFC_HCE_NFCF = 0x04;
@@ -297,10 +298,12 @@ public class CardEmulationManager implements RegisteredServicesCache.Callback,
                     PowerManager.USER_ACTIVITY_FLAG_INDIRECT);
         }
         if (technology == NFC_HCE_APDU) {
+            if (DBG) Log.d(TAG, "onHostCardEmulationActivated: HCE activation");
             mHostEmulationManager.onHostEmulationActivated();
             mPreferredServices.onHostEmulationActivated();
             mNotSkipAid = false;
         } else if (technology == NFC_HCE_NFCF) {
+            if (DBG) Log.d(TAG, "onHostCardEmulationActivated: HCE-F activation");
             mHostNfcFEmulationManager.onHostEmulationActivated();
             mNfcFServicesCache.onHostEmulationActivated();
             mEnabledNfcFServices.onHostEmulationActivated();
@@ -317,8 +320,10 @@ public class CardEmulationManager implements RegisteredServicesCache.Callback,
         }
 
         if (technology == NFC_HCE_APDU) {
+            if (DBG) Log.d(TAG, "onHostCardEmulationData: HCE data");
             mHostEmulationManager.onHostEmulationData(data);
         } else if (technology == NFC_HCE_NFCF) {
+            if (DBG) Log.d(TAG, "onHostCardEmulationData: HCE-F data");
             mHostNfcFEmulationManager.onHostEmulationData(data);
         }
         // Don't trigger userActivity if it's selecting NDEF AID
@@ -331,9 +336,11 @@ public class CardEmulationManager implements RegisteredServicesCache.Callback,
 
     public void onHostCardEmulationDeactivated(int technology) {
         if (technology == NFC_HCE_APDU) {
+            if (DBG) Log.d(TAG, "onHostCardEmulationDeactivated: HCE deactivated");
             mHostEmulationManager.onHostEmulationDeactivated();
             mPreferredServices.onHostEmulationDeactivated();
         } else if (technology == NFC_HCE_NFCF) {
+            if (DBG) Log.d(TAG, "onHostCardEmulationDeactivated: HCE-F deactivated");
             mHostNfcFEmulationManager.onHostEmulationDeactivated();
             mNfcFServicesCache.onHostEmulationDeactivated();
             mEnabledNfcFServices.onHostEmulationDeactivated();
@@ -356,6 +363,7 @@ public class CardEmulationManager implements RegisteredServicesCache.Callback,
     }
 
     public void onUserSwitched(int userId) {
+        if (DBG) Log.d(TAG, "onUserSwitched");
         mWalletRoleObserver.onUserSwitched(userId);
         // for HCE
         mServiceCache.onUserSwitched();
@@ -379,6 +387,7 @@ public class CardEmulationManager implements RegisteredServicesCache.Callback,
     }
 
     public void onNfcEnabled() {
+        if (DBG) Log.d(TAG, "onNfcEnabled");
         // for HCE
         mAidCache.onNfcEnabled();
         // for HCE-F
@@ -386,6 +395,7 @@ public class CardEmulationManager implements RegisteredServicesCache.Callback,
     }
 
     public void onNfcDisabled() {
+        if (DBG) Log.d(TAG, "onNfcDisabled");
         // for HCE
         mAidCache.onNfcDisabled();
         // for HCE-F
@@ -396,6 +406,7 @@ public class CardEmulationManager implements RegisteredServicesCache.Callback,
     }
 
     public void onSecureNfcToggled() {
+        if (DBG) Log.d(TAG, "onSecureNfcToggled");
         mAidCache.onSecureNfcToggled();
         mT3tIdentifiersCache.onSecureNfcToggled();
     }
@@ -609,6 +620,10 @@ public class CardEmulationManager implements RegisteredServicesCache.Callback,
 
     boolean setDefaultServiceForCategoryChecked(int userId, ComponentName service,
             String category) {
+        if (DBG) {
+            Log.d(TAG, "setDefaultServiceForCategoryChecked: service=" + service + ", category="
+                    + category);
+        }
         if (!CardEmulation.CATEGORY_PAYMENT.equals(category)) {
             Log.e(TAG, "setDefaultServiceForCategoryChecked: Not allowing defaults for category "
                     + category);
@@ -763,6 +778,10 @@ public class CardEmulationManager implements RegisteredServicesCache.Callback,
             if (!isServiceRegistered(userId, service)) {
                 return false;
             }
+            if (DBG) {
+                Log.d(TAG, "isDefaultServiceForCategory: service=" + service + ", category="
+                        + category);
+            }
             if (mWalletRoleObserver.isWalletRoleFeatureEnabled()) {
                 PackageAndUser holder =
                         mWalletRoleObserver.getDefaultWalletRoleHolder(userId);
@@ -804,6 +823,9 @@ public class CardEmulationManager implements RegisteredServicesCache.Callback,
                 throws RemoteException {
             NfcPermissions.validateProfileId(mContext, userId);
             NfcPermissions.enforceAdminPermissions(mContext);
+            if (DBG) {
+                Log.d(TAG, "setDefaultForNextTap: service=" + service);
+            }
             if (service != null && !isServiceRegistered(userId, service)) {
                 return false;
             }
@@ -1166,6 +1188,10 @@ public class CardEmulationManager implements RegisteredServicesCache.Callback,
             }
             String defaultComponent = Settings.Secure.getString(mContext.getContentResolver(),
                     Constants.SETTINGS_SECURE_NFC_PAYMENT_DEFAULT_COMPONENT);
+            if (DBG) {
+                Log.d(TAG,
+                        "isDefaultPaymentRegistered: " + (defaultComponent != null ? true : false));
+            }
             return defaultComponent != null ? true : false;
         }
 
