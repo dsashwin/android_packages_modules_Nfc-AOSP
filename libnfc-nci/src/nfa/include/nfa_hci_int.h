@@ -359,6 +359,22 @@ typedef struct {
   uint8_t hci_version;     /* HCI Version */
 } tNFA_ID_MGMT_GATE_INFO;
 
+#ifndef NFA_HCI_MAX_FRAG_INFO
+#define NFA_HCI_MAX_FRAG_INFO 5
+#endif
+
+typedef struct {
+  uint8_t pipe;
+  uint16_t msg_len;     /* For segmentation - length of the combined message */
+  uint16_t max_msg_len; /* Maximum reassembled message size */
+  uint8_t msg_data[NFA_MAX_HCI_EVENT_LEN]; /* For segmentation - the combined
+   message data */
+  uint8_t* p_msg_data;  /* For segmentation - reassembled message */
+  uint8_t type;         /* Instruction type of incoming message */
+  uint8_t inst;         /* Instruction of incoming message */
+  bool assembly_failed; /* Set true if Insufficient buffer to Reassemble */
+} tNFA_HCI_FRAG_INFO;
+
 /* NFA HCI control block */
 typedef struct {
   tNFA_HCI_STATE hci_state; /* state of the HCI */
@@ -424,6 +440,8 @@ typedef struct {
     tNFA_ID_MGMT_GATE_INFO id_mgmt_gate;
   } cfg;
 
+  int frag_cnt;
+  tNFA_HCI_FRAG_INFO frag_info[NFA_HCI_MAX_FRAG_INFO];
 } tNFA_HCI_CB;
 
 /*****************************************************************************
