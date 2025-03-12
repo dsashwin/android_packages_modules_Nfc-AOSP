@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ec608a1_2e6bfc29",
+        "filename": "NfcNci/nci/src/com/android/nfc/dhimpl/NativeNfcManager.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 1949311
+      },
+      "writtenOn": "2025-03-12T18:23:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1668ee0_169b6fa2",
+      "revId": "1aba89577a0298a972c0b1da65120f89d57bd865",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27d6a3f0_594320d6",
@@ -35,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4bb81eb_1cfb9b1a",
+        "filename": "framework/java/android/nfc/cardemulation/CardEmulation.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 1361,
+      "author": {
+        "id": 1949311
+      },
+      "writtenOn": "2025-03-12T18:23:24Z",
+      "side": 1,
+      "message": "Added to the param comment. If we are unable to parse the NFCC response we might not have this. I think null is a better value than an \"empty\" PollingFrame",
+      "parentUuid": "27d6a3f0_594320d6",
+      "revId": "1aba89577a0298a972c0b1da65120f89d57bd865",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19a6fd72_73703191",
@@ -48,6 +84,24 @@
       "writtenOn": "2025-03-11T21:03:13Z",
       "side": 1,
       "message": "Famous last words 😄 Would it be better to panic?",
+      "revId": "1aba89577a0298a972c0b1da65120f89d57bd865",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5d87908_22745b04",
+        "filename": "libnfc-nci/tools/casimir/src/controller.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 1752,
+      "author": {
+        "id": 1949311
+      },
+      "writtenOn": "2025-03-12T18:23:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19a6fd72_73703191",
       "revId": "1aba89577a0298a972c0b1da65120f89d57bd865",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
