@@ -506,6 +506,7 @@ public class NfcAdapterTest {
     @RequiresFlagsEnabled({android.nfc.Flags.FLAG_NFC_OBSERVE_MODE,
             android.permission.flags.Flags.FLAG_WALLET_ROLE_ENABLED})
     public void testAllowTransaction_walletRoleEnabled() {
+        requestWalletRoleIfUnavailable(createAndResumeActivity(), mContext);
         WalletRoleTestUtils.runWithRole(mContext, WalletRoleTestUtils.CTS_PACKAGE_NAME, () -> {
             NfcAdapter adapter = getDefaultAdapter();
             adapter.notifyHceDeactivated();
@@ -520,6 +521,7 @@ public class NfcAdapterTest {
     @RequiresFlagsEnabled({android.nfc.Flags.FLAG_NFC_OBSERVE_MODE,
             android.permission.flags.Flags.FLAG_WALLET_ROLE_ENABLED})
     public void testDisallowTransaction_walletRoleEnabled() {
+        requestWalletRoleIfUnavailable(createAndResumeActivity(), mContext);
         WalletRoleTestUtils.runWithRole(mContext, WalletRoleTestUtils.CTS_PACKAGE_NAME, () -> {
             NfcAdapter adapter = getDefaultAdapter();
             adapter.notifyHceDeactivated();

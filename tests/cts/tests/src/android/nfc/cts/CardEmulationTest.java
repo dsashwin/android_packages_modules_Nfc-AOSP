@@ -6,6 +6,7 @@ import static android.nfc.cts.WalletRoleTestUtils.WALLET_HOLDER_SERVICE_DESC;
 import static android.nfc.cts.WalletRoleTestUtils.getWalletRoleHolderService;
 import static android.nfc.cts.WalletRoleTestUtils.runWithRole;
 import static android.nfc.cts.WalletRoleTestUtils.runWithRoleNone;
+import static android.nfc.cts.WalletRoleTestUtils.requestWalletRoleIfUnavailable;
 
 import static com.android.compatibility.common.util.PropertyUtil.getVsrApiLevel;
 import static com.android.compatibility.common.util.SystemUtil.runShellCommand;
@@ -1926,6 +1927,7 @@ public class CardEmulationTest {
     @Test
     @RequiresFlagsEnabled(android.permission.flags.Flags.FLAG_WALLET_ROLE_ENABLED)
     public void testDisallowNonDefaultSetObserveMode() throws NoSuchFieldException {
+        requestWalletRoleIfUnavailable(createAndResumeActivity(), mContext);
         runWithRole(mContext,  WalletRoleTestUtils.WALLET_HOLDER_PACKAGE_NAME, () -> {
             NfcAdapter adapter = NfcAdapter.getDefaultAdapter(mContext);
             Assert.assertTrue(NfcUtils.enableNfc(adapter, mContext));
@@ -2164,6 +2166,7 @@ public class CardEmulationTest {
         Activity activity = createAndResumeActivity();
         CardEmulation instance = CardEmulation.getInstance(mAdapter);
         instance.setPreferredService(activity, WalletRoleTestUtils.getForegroundService());
+        requestWalletRoleIfUnavailable(activity, mContext);
         runWithRole(mContext, WalletRoleTestUtils.WALLET_HOLDER_PACKAGE_NAME, ()-> {
             /*
             * Aid Mapping:
@@ -2275,6 +2278,7 @@ public class CardEmulationTest {
     @Test
     public void testAidResolutionWithRoleHolder() throws NoSuchFieldException {
         CardEmulation instance = CardEmulation.getInstance(mAdapter);
+        requestWalletRoleIfUnavailable(createAndResumeActivity(), mContext);
         runWithRole(mContext, WalletRoleTestUtils.WALLET_HOLDER_PACKAGE_NAME, ()-> {
             /*
              * Aid Mapping:
@@ -2378,6 +2382,7 @@ public class CardEmulationTest {
     public void testAidResolutionWithRoleHolder_holderDoesNotSupportAid_overLappingAids()
             throws NoSuchFieldException {
         CardEmulation instance = CardEmulation.getInstance(mAdapter);
+        requestWalletRoleIfUnavailable(createAndResumeActivity(), mContext);
         runWithRole(mContext, WalletRoleTestUtils.NON_PAYMENT_NFC_PACKAGE_NAME, ()-> {
             /*
              * Aid Mapping:

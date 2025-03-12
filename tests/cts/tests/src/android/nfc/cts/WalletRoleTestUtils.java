@@ -23,10 +23,12 @@ import static android.Manifest.permission.OBSERVE_ROLE_HOLDERS;
 
 import static org.junit.Assume.assumeFalse;
 
+import android.app.Activity;
 import android.app.role.OnRoleHoldersChangedListener;
 import android.app.role.RoleManager;
 import android.content.ComponentName;
 import android.content.Context;
+import android.content.Intent;
 import android.content.res.Resources;
 import android.os.UserManager;
 import android.text.TextUtils;
@@ -272,6 +274,13 @@ public final class WalletRoleTestUtils {
             androidx.test.platform.app.InstrumentationRegistry.getInstrumentation()
                     .getUiAutomation().dropShellPermissionIdentity();
         }
+    }
+
+    static void requestWalletRoleIfUnavailable(Activity activity, Context context) {
+        RoleManager roleManager = context.getSystemService(RoleManager.class);
+        if (roleManager.isRoleAvailable(RoleManager.ROLE_WALLET)) return;
+        Intent intent = roleManager.createRequestRoleIntent(RoleManager.ROLE_WALLET);
+        activity.startActivityForResult(intent, 0);
     }
 
     static String getOverLayDefaultHolder(Context context) {
