@@ -18,7 +18,6 @@ package com.android.nfc.cardemulation;
 import static android.content.pm.PackageManager.FEATURE_TELEPHONY_SUBSCRIPTION;
 import static android.nfc.cardemulation.CardEmulation.SET_SERVICE_ENABLED_STATUS_FAILURE_FEATURE_UNSUPPORTED;
 
-import android.annotation.FlaggedApi;
 import android.annotation.NonNull;
 import android.annotation.Nullable;
 import android.app.ActivityManager;
@@ -1255,11 +1254,13 @@ public class CardEmulationManager implements RegisteredServicesCache.Callback,
                 routingList.add(mRoutingOptionManager.getOverrideDefaultRoute());
                 routingList.add(mRoutingOptionManager.getOverrideDefaultIsoDepRoute());
                 routingList.add(mRoutingOptionManager.getOverrideDefaultOffHostRoute());
+                routingList.add(mRoutingOptionManager.getOverrideDefaultScRoute());
             }
             else {
                 routingList.add(mRoutingOptionManager.getDefaultRoute());
                 routingList.add(mRoutingOptionManager.getDefaultIsoDepRoute());
                 routingList.add(mRoutingOptionManager.getDefaultOffHostRoute());
+                routingList.add(mRoutingOptionManager.getDefaultScRoute());
             }
 
             return routingList.stream()
