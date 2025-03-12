@@ -573,6 +573,8 @@ public class NfcService implements DeviceHostListener, ForegroundUtils.Callback 
     private static final int ACTION_ON_APPLY_ROUTING = 4;
     private static final int ACTION_ON_ROUTING_CHANGED = 5;
 
+    List<String> mRoutingList;
+
     public static NfcService getInstance() {
         return sService;
     }
@@ -3187,6 +3189,7 @@ public class NfcService implements DeviceHostListener, ForegroundUtils.Callback 
             return mIsReaderOptionEnabled;
         }
 
+
         @Override
         public void registerWlcStateListener(
                 INfcWlcStateListener listener) throws RemoteException {
@@ -3521,6 +3524,108 @@ public class NfcService implements DeviceHostListener, ForegroundUtils.Callback 
                     .getInteger(R.integer.max_pause_polling_time_out_ms);
             return timeoutOverlay > 0 ? (long) timeoutOverlay : MAX_POLLING_PAUSE_TIMEOUT;
         }
+
+        @Override
+        public int emulateNfcACard(boolean setConfig, int bitFrameSdd, int platformConfig,
+                int selInfo, byte[] nfcid1, int rats, byte[] histBytes) {
+            Log.i(TAG, "EmulateNfcACard() - setConfig: " + setConfig);
+            NfcPermissions.enforceAdminPermissions(mContext);
+            if (!isNfcEnabled()) {
+                Log.e(TAG, "NFC is not enabled, ignore");
+                return NfcOemExtension.EMULATE_NFC_A_CARD_STATUS_FAILED_NFC_NOT_ENABLED;
+            }
+            byte[] param = new byte[1];
+
+            // stop discovery
+            mDeviceHost.disableDiscovery();
+
+            // Set parameters
+            if (setConfig) {
+                param[0] = 0x00;
+                mDeviceHost.setNciConfig(0x85, param, param.length, false);
+                // Indicate custom config
+                param[0] = 0x01;
+
+                // LA_BIT_FRAME_SDD
+                param[0] = (byte) bitFrameSdd;
+                mDeviceHost.setNciConfig(0x30, param, param.length, true);
+
+                // LA_PLATFORM_CONFIG
+                param[0] = (byte) platformConfig;
+                mDeviceHost.setNciConfig(0x31, param, param.length, true);
+
+                // LA_SEL_INFO
+                param[0] = (byte) selInfo;
+                mDeviceHost.setNciConfig(0x32, param, param.length, true);
+
+                // LA_NFCID1
+                mDeviceHost.setNciConfig(0x33, nfcid1, nfcid1.length, true);
+
+                // SET UID and SAK
+                mDeviceHost.setUidAndSak(nfcid1, nfcid1.length, selInfo);
+
+                // LI_A_RATS_TB1
+                param[0] = 0x60; // rats;
+                mDeviceHost.setNciConfig(0x58, param, param.length, true);
+
+                // LI_A_HIST_BY
+                mDeviceHost.setNciConfig(0x59, histBytes, histBytes.length, true);
+
+                // Set Tech A route to NDEF-NFCEE
+                try {
+                    mRoutingList =
+                            mCardEmulationManager.getNfcCardEmulationInterface().getRoutingStatus();
+                    for (int i = 0; i < mRoutingList.size(); i++) {
+                        Log.d("value is ", mRoutingList.get(i).toString());
+                    }
+                } catch (RemoteException e) {
+                    Log.e(TAG, "Failed to call getRoutingStatus", e);
+                }
+                try {
+                    mCardEmulationManager.getNfcCardEmulationInterface().overwriteRoutingTable(0,
+                            mRoutingList.get(0).toString(),
+                            mRoutingList.get(1).toString(),
+                            "NDEF-NFCEE",
+                            mRoutingList.get(3).toString());
+                } catch (RemoteException e) {
+                    Log.e(TAG, "Failed to call overwriteRoutingTable", e);
+                    return NfcOemExtension.EMULATE_NFC_A_CARD_STATUS_FAILED_INTERNAL;
+                }
+
+            } else {
+                param[0] = 0x01;
+                mDeviceHost.setNciConfig(0x85, param, param.length, false);
+                // Reset custom config
+                param[0] = 0x00;
+
+                // LA_NFCID1
+                mDeviceHost.setNciConfig(0x33, param, param.length, false);
+
+                // LI_A_RATS_TB1
+                mDeviceHost.setNciConfig(0x58, param, param.length, false);
+
+                // LI_A_HIST_BY
+                mDeviceHost.setNciConfig(0x59, param, param.length, false);
+
+                selInfo = 0;
+                mDeviceHost.setUidAndSak(nfcid1, 0, selInfo);
+
+                try {
+                    mCardEmulationManager.getNfcCardEmulationInterface().overwriteRoutingTable(0,
+                            mRoutingList.get(0).toString(), mRoutingList.get(1).toString(),
+                            mRoutingList.get(2).toString(), mRoutingList.get(3).toString());
+                } catch (RemoteException e) {
+                    Log.e(TAG, "Failed to call overwriteRoutingTable", e);
+                    return NfcOemExtension.EMULATE_NFC_A_CARD_STATUS_FAILED_INTERNAL;
+                }
+            }
+
+            NfcDiscoveryParameters params = computeDiscoveryParameters(mScreenState);
+            boolean shouldRestart = mCurrentDiscoveryParameters.shouldEnableDiscovery();
+            mDeviceHost.enableDiscovery(params, shouldRestart);
+            return NfcOemExtension.EMULATE_NFC_A_CARD_STATUS_OK;
+        }
+
 
         private void updateNfCState() {
             if (mNfcOemExtensionCallback != null) {

@@ -339,4 +339,14 @@ public interface DeviceHost {
      * Restarts RF Discovery
      */
     void restartRfDiscovery();
+
+    /**
+     * Set NCI Configurations
+     */
+    void setNciConfig(int paramId, byte[] param, int length, boolean custom);
+
+    /**
+     * Set Uid and Sak
+     */
+    boolean setUidAndSak(byte[] uid, int length, int sak);
 }
