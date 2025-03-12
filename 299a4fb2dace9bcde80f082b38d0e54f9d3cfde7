@@ -1,0 +1,86 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c40575e3_f37d1531",
+        "filename": "NfcNci/src/com/android/nfc/NfcService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 2775,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-03-12T22:45:10Z",
+      "side": 1,
+      "message": "```\nif (extras.containsKey(NfcAdapter.EXTRA_READER_TECH_A_POLLING_LOOP_ANNOTATION) \u0026\u0026 ! isReaderModeAnnotationsSupported()) {\n                Log.e(TAG, \"setReaderMode() called with annotation on an unsupported device.\");\n                return;\n}\n```",
+      "range": {
+        "startLine": 2775,
+        "startChar": 12,
+        "endLine": 2775,
+        "endChar": 13
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "20b9007b_8eeb5e4d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "NfcNci/src/com/android/nfc/NfcService.java",
+              "range": {
+                "startLine": 2776,
+                "startChar": 0,
+                "endLine": 2776,
+                "endChar": 0
+              },
+              "replacement": "            if (extras.containsKey(NfcAdapter.EXTRA_READER_TECH_A_POLLING_LOOP_ANNOTATION)\n                    \u0026\u0026 !isReaderModeAnnotationsSupported()) {\n                Log.e(TAG, \"setReaderMode() called with annotation on an unsupported device.\");\n                return;\n            }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "299a4fb2dace9bcde80f082b38d0e54f9d3cfde7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "347d16fc_52a00526",
+        "filename": "framework/java/android/nfc/NfcAdapter.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1210,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-03-12T22:45:10Z",
+      "side": 1,
+      "message": "nit: I would drop the `s` here since the extra does not have `ANNOTATIONS`",
+      "range": {
+        "startLine": 1210,
+        "startChar": 41,
+        "endLine": 1210,
+        "endChar": 42
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "822057cc_3f031012",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "framework/java/android/nfc/NfcAdapter.java",
+              "range": {
+                "startLine": 1210,
+                "startChar": 0,
+                "endLine": 1211,
+                "endChar": 0
+              },
+              "replacement": "    public boolean isReaderModeAnnotationSupported() {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "299a4fb2dace9bcde80f082b38d0e54f9d3cfde7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
