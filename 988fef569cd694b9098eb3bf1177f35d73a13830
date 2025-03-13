@@ -16,6 +16,24 @@
       "message": "Please fix this WARNING reported by Bpfmt: This file is not formatted.\n\nAnalyzer Description: Formats Android.bp files.\nOwner: soong-team@google.com\n\nThis file is not formatted.\n\nRun `prebuilts/build-tools/linux-x86/bin/bpfmt -w {filename}` to format the file, or apply the suggested fix. You may also want to add `bpfmt \u003d true` to `PREUPLOAD.cfg`",
       "revId": "988fef569cd694b9098eb3bf1177f35d73a13830",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1370e2a_52d98d0e",
+        "filename": "NfcNci/testutils/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1968105
+      },
+      "writtenOn": "2025-03-13T18:18:19Z",
+      "side": 1,
+      "message": "\u003e Please fix this WARNING reported by Bpfmt: This file is not formatted.\n\u003e \n\u003e Analyzer Description: Formats Android.bp files.\n\u003e Owner: soong-team@google.com\n\u003e \n\u003e This file is not formatted.\n\u003e \n\u003e Run `prebuilts/build-tools/linux-x86/bin/bpfmt -w {filename}` to format the file, or apply the suggested fix. You may also want to add `bpfmt \u003d true` to `PREUPLOAD.cfg`",
+      "parentUuid": "c56a74e2_b09cd996",
+      "revId": "988fef569cd694b9098eb3bf1177f35d73a13830",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
