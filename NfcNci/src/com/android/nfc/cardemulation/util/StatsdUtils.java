@@ -18,6 +18,8 @@ package com.android.nfc.cardemulation.util;
 import static com.android.nfc.NfcStatsLog.NFC_POLLING_LOOP_NOTIFICATION_REPORTED__PROPRIETARY_FRAME_TYPE__ECP_V1;
 import static com.android.nfc.NfcStatsLog.NFC_POLLING_LOOP_NOTIFICATION_REPORTED__PROPRIETARY_FRAME_TYPE__ECP_V2;
 import static com.android.nfc.NfcStatsLog.NFC_POLLING_LOOP_NOTIFICATION_REPORTED__PROPRIETARY_FRAME_TYPE__PROPRIETARY_FRAME_UNKNOWN;
+import static com.android.nfc.NfcStatsLog.NFC_AUTO_TRANSACT_REPORTED__PROCESSOR_TYPE__PROCESSOR_TYPE_UNKNOWN;
+import static com.android.nfc.NfcStatsLog.NFC_AUTO_TRANSACT_REPORTED__PROCESSOR_TYPE__PROCESSOR_HOST;
 
 import android.annotation.FlaggedApi;
 import android.annotation.NonNull;
@@ -84,6 +86,13 @@ public class StatsdUtils {
             NfcStatsLog.NFC_OBSERVE_MODE_STATE_CHANGED__TRIGGER_SOURCE__FOREGROUND_APP;
     public static final int TRIGGER_SOURCE_AUTO_TRANSACT =
             NfcStatsLog.NFC_OBSERVE_MODE_STATE_CHANGED__TRIGGER_SOURCE__AUTO_TRANSACT;
+
+    public static final int PROCESSOR_TYPE_UNKNOWN =
+            NfcStatsLog.NFC_AUTO_TRANSACT_REPORTED__AUTO_TRANSACT_PROCESSOR__PROCESSOR_TYPE_UNKNOWN;
+    public static final int PROCESSOR_TYPE_HOST =
+            NfcStatsLog.NFC_AUTO_TRANSACT_REPORTED__AUTO_TRANSACT_PROCESSOR__HOST;
+    public static final int PROCESSOR_TYPE_NFCC =
+            NfcStatsLog.NFC_AUTO_TRANSACT_REPORTED__AUTO_TRANSACT_PROCESSOR__NFCC;
 
     /** Name of SE terminal to log in statsd */
     private String mSeName = "";
@@ -319,6 +328,11 @@ public class StatsdUtils {
                         : NfcStatsLog.NFC_OBSERVE_MODE_STATE_CHANGED__STATE__OBSERVE_MODE_DISABLED,
                 overrideTriggerSource != null ? overrideTriggerSource : triggerSource, latencyMs);
       mStatsdUtilsContext.setObserveModeTriggerSource(null);
+    }
+
+    public void logAutoTransactReported(int processor, byte[] data) {
+      NfcStatsLog.write(NfcStatsLog.NFC_AUTO_TRANSACT_REPORTED, processor, data.length,
+          getFrameType(data));
     }
 
     private final HashMap<String, PollingFrameLog> pollingFrameMap = new HashMap<>();
