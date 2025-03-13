@@ -42,6 +42,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29669101_5cd2eafe",
+        "filename": "NfcNci/src/com/android/nfc/NfcService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 2775,
+      "author": {
+        "id": 1978537
+      },
+      "writtenOn": "2025-03-13T17:25:48Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "c40575e3_f37d1531",
+      "range": {
+        "startLine": 2775,
+        "startChar": 12,
+        "endLine": 2775,
+        "endChar": 13
+      },
+      "revId": "299a4fb2dace9bcde80f082b38d0e54f9d3cfde7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "347d16fc_52a00526",
