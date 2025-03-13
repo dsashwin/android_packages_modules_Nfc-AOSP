@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "738f2db8_c47d789c",
+        "filename": "framework/java/android/nfc/cardemulation/CardEmulation.java",
+        "patchSetId": 13
+      },
+      "lineNbr": 1360,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-03-13T22:08:41Z",
+      "side": 1,
+      "message": "Please don\u0027t add any new test apis. We are not allowed to add new APIs inside mainline modules.\n\ngo/android-api-types#testapi\n\n```\n[2/12/2020 Added] The semantics of @TestApi is not compatible with mainline modules. Mainline modules should not expose @TestApi, because the semantics of @TestApi -- may be removed at any dessert release -- is not compatible with how mainline modules are updated.\n```",
+      "range": {
+        "startLine": 1360,
+        "startChar": 5,
+        "endLine": 1360,
+        "endChar": 16
+      },
+      "revId": "1d218b74dd23e1a53e6da85a03165502f592e8e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
