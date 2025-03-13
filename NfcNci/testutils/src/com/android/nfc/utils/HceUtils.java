@@ -47,6 +47,7 @@ import com.android.nfc.service.TransportService2;
 import com.google.common.util.concurrent.MoreExecutors;
 
 import java.util.HashMap;
+import java.util.Set;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
@@ -370,7 +371,9 @@ public final class HceUtils {
                     .adoptShellPermissionIdentity(
                             MANAGE_DEFAULT_APPLICATIONS, INTERACT_ACROSS_USERS_FULL);
             assert roleManager != null;
-            roleManager.setDefaultApplication(
+
+
+                roleManager.setDefaultApplication(
                     RoleManager.ROLE_WALLET,
                     packageName,
                     0,
