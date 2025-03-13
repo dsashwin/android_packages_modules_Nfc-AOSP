@@ -371,7 +371,7 @@ public final class HceUtils {
                             MANAGE_DEFAULT_APPLICATIONS, INTERACT_ACROSS_USERS_FULL);
             assert roleManager != null;
             roleManager.setDefaultApplication(
-                    RoleManager.ROLE_WALLET,
+                RoleManager.ROLE_WALLET,
                     packageName,
                     0,
                     MoreExecutors.directExecutor(),
