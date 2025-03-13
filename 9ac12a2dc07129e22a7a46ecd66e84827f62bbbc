@@ -16,6 +16,24 @@
       "message": "It\u0027s failing coverage target boot test.",
       "revId": "9ac12a2dc07129e22a7a46ecd66e84827f62bbbc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf678306_9562717d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1088076
+      },
+      "writtenOn": "2025-03-13T19:33:47Z",
+      "side": 1,
+      "message": "nvm, postsubmit boot is also failing.",
+      "parentUuid": "d60cf952_4ae593f4",
+      "revId": "9ac12a2dc07129e22a7a46ecd66e84827f62bbbc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
