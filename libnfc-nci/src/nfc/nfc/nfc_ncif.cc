@@ -1529,14 +1529,13 @@ void nfc_ncif_proc_reset_rsp(uint8_t* p, bool is_ntf) {
 
   status = *p_len > 0 ? *p++ : NCI_STATUS_FAILED;
   if (*p_len > 2 && is_ntf) {
-    LOG(WARNING) << StringPrintf("reset notification!!:0x%x ", status);
     /* clean up, if the state is OPEN
      * FW does not report reset ntf right now */
-    if (status == NCI2_X_RESET_TRIGGER_TYPE_CORE_RESET_CMD_RECEIVED ||
-        status == NCI2_X_RESET_TRIGGER_TYPE_POWERED_ON) {
-      LOG(VERBOSE) << StringPrintf(
-          "CORE_RESET_NTF Received status nfc_state : 0x%x : 0x%x", status,
-          nfc_cb.nfc_state);
+    if ((status == NCI2_X_RESET_TRIGGER_TYPE_CORE_RESET_CMD_RECEIVED ||
+         status == NCI2_X_RESET_TRIGGER_TYPE_POWERED_ON) &&
+        (nfc_cb.nfc_state < NFC_STATE_IDLE)) {
+      LOG(VERBOSE) << StringPrintf("%s: status=0x%x nfc_state=0x%x", __func__,
+                                   status, nfc_cb.nfc_state);
       nfc_stop_timer(&nfc_cb.nci_wait_rsp_timer);
       p++;
       STREAM_TO_UINT8(nfc_cb.nci_version, p);
