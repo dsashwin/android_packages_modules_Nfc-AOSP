@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96dfb699_234d08a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1306902
+      },
+      "writtenOn": "2025-03-14T09:53:38Z",
+      "side": 1,
+      "message": "It changes too much, let\u0027s separate it to another topic.",
+      "revId": "cc22c7ea1859870193d554a494278c1ca2054988",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
