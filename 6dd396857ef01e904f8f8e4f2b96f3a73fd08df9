@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "41e54800_b0c1c5ac",
+        "filename": "NfcNci/nci/jni/NativeNfcManager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1306902
+      },
+      "writtenOn": "2025-03-14T06:28:58Z",
+      "side": 1,
+      "message": "Could you simplify it?\n```suggestion\n  if (gIsSelectingRfInterface \u0026\u0026 !natTag.getMultiProtocolTagSupport()) {\n    if (discoveredDevice-\u003emore \u003d\u003d NCI_DISCOVER_NTF_MORE) return;\n    LOG(WARNING) \u003c\u003c StringPrintf(\n        \"%s: reselecting, mismatch in nb of detected interfaces, \"\n        \"restarting discovery\",\n        __func__);\n    nativeNfcTag_doConnectStatus(false);\n    natTag.setReselect(false);\n    NFA_Deactivate(FALSE);\n  }\n```",
+      "range": {
+        "startLine": 273,
+        "startChar": 0,
+        "endLine": 287,
+        "endChar": 3
+      },
+      "revId": "6dd396857ef01e904f8f8e4f2b96f3a73fd08df9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f2e60185_b32859a8",
         "filename": "NfcNci/nci/jni/NativeNfcManager.cpp",
         "patchSetId": 2
