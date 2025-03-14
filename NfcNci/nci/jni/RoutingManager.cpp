@@ -71,6 +71,7 @@ static const uint16_t DEFAULT_SYS_CODE = 0xFEFE;
 
 static const uint8_t AID_ROUTE_QUAL_PREFIX = 0x10;
 
+static bool gFirstRun = true;
 
 /*******************************************************************************
 **
@@ -225,6 +226,8 @@ bool RoutingManager::initialize(nfc_jni_native_data* native) {
     LOG(ERROR) << fn << ": Failed to register wildcard AID for DH";
 
   // Trigger RT update
+  gFirstRun = true;
+  mNfceeListenConfig.nb_config = 0;;
   mEeInfoChanged = true;
   mDefaultAidRouteAdded = false;
 
@@ -972,7 +975,10 @@ void RoutingManager::updateDefaultRoute() {
     // Default AID route should be added only if different from ISO-DEP route
     if ((defaultAidRoute != mDefaultIsoDepRoute) ||
         (mDefaultIsoDepRoute == NFC_DH_ID)) {
+if (!gFirstRun) {
       removeAidRouting(nullptr, 0);
+        gFirstRun = false;
+      }
       uint8_t powerState = 0x01;
       if (!mSecureNfcEnabled)
         powerState =
@@ -1005,6 +1011,39 @@ tNFA_TECHNOLOGY_MASK RoutingManager::updateTechnologyABFRoute(int route,
   mDefaultFelicaRoute = felicaRoute;
   mDefaultOffHostRoute = route;
   return mSeTechMask;
+}
+
+/*******************************************************************************
+**
+** Function:        checkUiccListenConfigNeeded
+**
+** Description:     Check and update UICC listen configuration
+**
+** Returns:         None
+**
+*******************************************************************************/
+bool RoutingManager::checkUiccListenConfigNeeded(
+    tNFA_HANDLE eeHandle, tNFA_TECHNOLOGY_MASK seTechMask) {
+      static const char fn[] = "RoutingManager::checkUiccListenConfigNeeded";
+  bool found = false, config = false;
+  for (int j = 0; j < mNfceeListenConfig.nb_config; j++) {
+    if (mNfceeListenConfig.config[j].nfcee_id == eeHandle) {
+      found = true;
+      if (mNfceeListenConfig.config[j].tech_mask != seTechMask) {
+        mNfceeListenConfig.config[j].tech_mask = seTechMask;
+        config = true;
+        break;
+      }
+    }
+  }
+  if (!found) {
+    mNfceeListenConfig.config[mNfceeListenConfig.nb_config].nfcee_id = eeHandle;
+    mNfceeListenConfig.config[mNfceeListenConfig.nb_config].tech_mask =
+        seTechMask;
+    mNfceeListenConfig.nb_config++;
+    config = true;
+  }
+  return config;
 }
 
 /*******************************************************************************
@@ -1068,9 +1107,11 @@ tNFA_TECHNOLOGY_MASK RoutingManager::updateEeTechRouteSetting() {
           "%s: Configuring tech mask 0x%02x on EE 0x%04x", fn, seTechMask,
           eeHandle);
 
-      nfaStat = NFA_CeConfigureUiccListenTech(eeHandle, seTechMask);
-      if (nfaStat != NFA_STATUS_OK)
-        LOG(ERROR) << fn << ": Failed to configure UICC listen technologies.";
+      if (checkUiccListenConfigNeeded(eeHandle, seTechMask)) {
+        nfaStat = NFA_CeConfigureUiccListenTech(eeHandle, seTechMask);
+        if (nfaStat != NFA_STATUS_OK)
+          LOG(ERROR) << fn << ": Failed to configure UICC listen technologies.";
+      }
 
       nfaStat = NFA_EeSetDefaultTechRouting(
           eeHandle, seTechMask, mSecureNfcEnabled ? 0 : seTechMask, 0,
