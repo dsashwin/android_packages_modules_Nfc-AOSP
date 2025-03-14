@@ -327,6 +327,9 @@ public class HostEmulationManagerTest {
         assertTrue(mHostEmulationManager.mEnableObserveModeAfterTransaction);
         assertTrue(frame1.getTriggeredAutoTransact());
         assertEquals(HostEmulationManager.STATE_POLLING_LOOP, mHostEmulationManager.mState);
+        verify(mStatsdUtils).logAutoTransactReported(StatsdUtils.PROCESSOR_HOST, data.getBytes());
+        verify(mStatsdUtils).setNextObserveModeTriggerSource(
+                StatsdUtils.TRIGGER_SOURCE_AUTO_TRANSACT);
     }
 
     @Test
