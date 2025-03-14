@@ -1259,6 +1259,18 @@ static void rw_mfc_handle_read_op(uint8_t* data) {
         rw_mfc_handle_op_complete();
 
         (*rw_cb.p_cback)(RW_MFC_NDEF_DETECT_EVT, (tRW_DATA*)&ndef_data);
+      } else {
+        tRW_DETECT_NDEF_DATA ndef_data;
+        ndef_data.status = NFC_STATUS_FAILED;
+        ndef_data.protocol = NFC_PROTOCOL_MIFARE;
+        ndef_data.flags = RW_NDEF_FL_UNKNOWN;
+        ndef_data.max_size = 0;
+        ndef_data.cur_size = 0;
+        LOG(DEBUG) << __func__ << "; status=NFC_STATUS_FAILED";
+        /* If not Halt move to idle state */
+        rw_mfc_handle_op_complete();
+
+        (*rw_cb.p_cback)(RW_MFC_NDEF_DETECT_EVT, (tRW_DATA*)&ndef_data);
       }
       break;
 
