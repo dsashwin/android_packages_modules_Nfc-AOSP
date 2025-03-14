@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2e60185_b32859a8",
+        "filename": "NfcNci/nci/jni/NativeNfcManager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1306902
+      },
+      "writtenOn": "2025-03-14T06:25:59Z",
+      "side": 1,
+      "message": "Is it ok to move it to the last if/else section?\n```suggestion\n      if (eventData-\u003edeactivated.type !\u003d NFA_DEACTIVATE_TYPE_SLEEP) {\n        {\n          SyncEventGuard g(gDeactivatedEvent);\n          gActivated \u003d false;  // guard this variable from multi-threaded access\n          gDeactivatedEvent.notifyOne();\n        }\n        nativeNfcTag_resetPresenceCheck();\n        NfcTag::getInstance().connectionEventHandler(connEvent, eventData);\n        nativeNfcTag_abortWaits();\n        NfcTag::getInstance().abort();\n      } else if (gIsTagDeactivating) {\n        NfcTag::getInstance().setActive(false);\n        nativeNfcTag_doDeactivateStatus(0);\n      } else if (!sIsDisabling) {\n        NfcTag::getInstance().selectNextTagIfExists();\n      }\n\n```",
+      "range": {
+        "startLine": 524,
+        "startChar": 0,
+        "endLine": 542,
+        "endChar": 0
+      },
+      "revId": "6dd396857ef01e904f8f8e4f2b96f3a73fd08df9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
