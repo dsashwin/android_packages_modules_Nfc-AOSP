@@ -50,6 +50,30 @@
       ],
       "revId": "1903d5c74e730a04be63a993e7c110905dfc511c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "522c706e_52b74483",
+        "filename": "libnfc-nci/src/nfa/rw/nfa_rw_api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 927,
+      "author": {
+        "id": 1153044
+      },
+      "writtenOn": "2025-03-14T09:09:32Z",
+      "side": 1,
+      "message": "You are right, the problem was corrected with this commit: \"Fix OOB and code defects in T5T module\" (Ie0ae98e948ed7784f796bd5d0ef04cd6efff2138)\nI will abandon the change",
+      "parentUuid": "1f54ee22_757f90e9",
+      "range": {
+        "startLine": 927,
+        "startChar": 45,
+        "endLine": 927,
+        "endChar": 61
+      },
+      "revId": "1903d5c74e730a04be63a993e7c110905dfc511c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
