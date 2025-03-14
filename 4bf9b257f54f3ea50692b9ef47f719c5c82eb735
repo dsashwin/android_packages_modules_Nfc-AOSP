@@ -46,6 +46,30 @@
       },
       "revId": "4bf9b257f54f3ea50692b9ef47f719c5c82eb735",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2be4fe8d_2ec62203",
+        "filename": "libnfc-nci/src/include/nci_defs.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-03-14T16:41:26Z",
+      "side": 0,
+      "message": "Looks like these 3 remaining entries are not used anywhere. Can you just remove these 3 as well to avoid confusion.",
+      "parentUuid": "f6206ea2_a43633d3",
+      "range": {
+        "startLine": 235,
+        "startChar": 0,
+        "endLine": 238,
+        "endChar": 53
+      },
+      "revId": "4bf9b257f54f3ea50692b9ef47f719c5c82eb735",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
