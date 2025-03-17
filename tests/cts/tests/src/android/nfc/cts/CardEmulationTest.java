@@ -101,7 +101,7 @@ public class CardEmulationTest {
     }
 
     @Before
-    public void setUp() throws NoSuchFieldException, RemoteException {
+    public void setUp() throws NoSuchFieldException, RemoteException, InterruptedException {
         assumeTrue("Device must support NFC HCE", supportsHardware());
         mContext = InstrumentationRegistry.getContext();
         mAdapter = NfcAdapter.getDefaultAdapter(mContext);
@@ -112,6 +112,8 @@ public class CardEmulationTest {
 
     @After
     public void tearDown() throws Exception {
+        Assert.assertTrue("NFC Adapter could not be enabled",
+            NfcUtils.enableNfc(mAdapter, mContext));
         sCurrentPollLoopReceiver = null;
     }
 
