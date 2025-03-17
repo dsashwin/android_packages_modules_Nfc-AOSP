@@ -46,7 +46,7 @@ public final class NfcUtils {
                 public void onReceive(Context context, Intent intent) {
                     int s = intent.getIntExtra(NfcAdapter.EXTRA_ADAPTER_STATE,
                             NfcAdapter.STATE_OFF);
-                    if (s == NfcAdapter.STATE_TURNING_ON) {
+                    if (s != NfcAdapter.STATE_ON) {
                         return;
                     }
                     context.unregisterReceiver(this);
@@ -66,7 +66,7 @@ public final class NfcUtils {
             if (!nfcAdapter.enable()) {
                 return false;
             }
-            countDownLatch.await(2000, TimeUnit.MILLISECONDS);
+            countDownLatch.await(20, TimeUnit.SECONDS);
             return state.get() == NfcAdapter.STATE_ON;
         } catch (Exception e) {
             e.printStackTrace();
@@ -93,7 +93,7 @@ public final class NfcUtils {
                 public void onReceive(Context context, Intent intent) {
                     int s =  intent.getIntExtra(NfcAdapter.EXTRA_ADAPTER_STATE,
                             NfcAdapter.STATE_ON);
-                    if (s == NfcAdapter.STATE_TURNING_OFF) {
+                    if (s != NfcAdapter.STATE_OFF) {
                         return;
                     }
                     context.unregisterReceiver(this);
@@ -117,7 +117,7 @@ public final class NfcUtils {
                 result = nfcAdapter.disable();
             }
             if (!result) return false;
-            countDownLatch.await(2000, TimeUnit.MILLISECONDS);
+            countDownLatch.await(20, TimeUnit.SECONDS);
             return state.get() == NfcAdapter.STATE_OFF;
         } catch (Exception e) {
             return false;
