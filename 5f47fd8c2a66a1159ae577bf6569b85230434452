@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c862dfbf_58237fd7",
+        "filename": "tests/cts/tests/src/android/nfc/cts/CardEmulationTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1986287
+      },
+      "writtenOn": "2025-03-17T21:55:39Z",
+      "side": 1,
+      "message": "Do we still need the similar code that\u0027s in `testEventListener_hardwareError` if we have this now? Or if we do, is there a way we can consolidate the two?",
+      "revId": "5f47fd8c2a66a1159ae577bf6569b85230434452",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a295cc05_daaceb40",
         "filename": "tests/cts/tests/src/android/nfc/cts/CardEmulationTest.java",
         "patchSetId": 2
@@ -75,6 +92,41 @@
                 "endChar": 0
               },
               "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "5f47fd8c2a66a1159ae577bf6569b85230434452",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "991e9386_512810f8",
+        "filename": "tests/cts/tests/src/android/nfc/cts/CardEmulationTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1986287
+      },
+      "writtenOn": "2025-03-17T21:55:39Z",
+      "side": 1,
+      "message": "Could you add a description for the `assertTrue`?",
+      "fixSuggestions": [
+        {
+          "fixId": "5cbbb746_4f0f9393",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tests/cts/tests/src/android/nfc/cts/CardEmulationTest.java",
+              "range": {
+                "startLine": 146,
+                "startChar": 0,
+                "endLine": 147,
+                "endChar": 0
+              },
+              "replacement": "        Assert.assertTrue(\"NFC Adapter could not be enabled\",\n            NfcUtils.enableNfc(mAdapter, mContext));\n"
             }
           ]
         }
