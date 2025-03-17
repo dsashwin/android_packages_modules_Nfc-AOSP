@@ -182,6 +182,30 @@
       },
       "revId": "78b68ec3929caf34a2259dd5c611d8699afce8c1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "684be5ee_a1a8d95b",
+        "filename": "NfcNci/src/com/android/nfc/cardemulation/HostEmulationManager.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1127,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-03-17T16:40:22Z",
+      "side": 1,
+      "message": "You should use `DBG`, that is already under a sys prop.",
+      "parentUuid": "8eebf052_878e6a35",
+      "range": {
+        "startLine": 1126,
+        "startChar": 0,
+        "endLine": 1127,
+        "endChar": 69
+      },
+      "revId": "78b68ec3929caf34a2259dd5c611d8699afce8c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
