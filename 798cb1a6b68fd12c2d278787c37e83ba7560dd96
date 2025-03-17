@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31d11cf2_f9bca38a",
+        "filename": "NfcNci/nci/jni/NativeNfcManager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1436,
+      "author": {
+        "id": 1306902
+      },
+      "writtenOn": "2025-03-17T15:07:47Z",
+      "side": 0,
+      "message": "Could you keep this log?",
+      "range": {
+        "startLine": 1436,
+        "startChar": 2,
+        "endLine": 1436,
+        "endChar": 51
+      },
+      "revId": "798cb1a6b68fd12c2d278787c37e83ba7560dd96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
