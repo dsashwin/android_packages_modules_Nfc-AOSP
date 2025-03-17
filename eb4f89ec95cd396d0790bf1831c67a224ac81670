@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61b64b58_350ff5e1",
+        "filename": "tests/cts/hostsidetests/multidevices/cts_nfc_hce_multi_device_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1360,
+      "author": {
+        "id": 1388157
+      },
+      "writtenOn": "2025-03-17T19:13:01Z",
+      "side": 1,
+      "message": "This part also could fail when self.emulator doesn\u0027t exist, so there should be a hasattr check here as well.",
+      "range": {
+        "startLine": 1355,
+        "startChar": 0,
+        "endLine": 1360,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9acbe3a6_7a7ca70f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tests/cts/hostsidetests/multidevices/cts_nfc_hce_multi_device_test.py",
+              "range": {
+                "startLine": 1355,
+                "startChar": 0,
+                "endLine": 1360,
+                "endChar": 0
+              },
+              "replacement": "        if hasattr(self, \u0027emulator\u0027):\n            param_list \u003d [[self.emulator]]\n            utils.concurrent_exec(lambda d: d.services.create_output_excerpts_all(\n                self.current_test_info),\n                                  param_list\u003dparam_list,\n                                  raise_on_exception\u003dTrue)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "eb4f89ec95cd396d0790bf1831c67a224ac81670",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
