@@ -1431,10 +1431,6 @@ static jint nfcManager_doRegisterT3tIdentifier(JNIEnv* e, jobject,
   int handle = RoutingManager::getInstance().registerT3tIdentifier(buf, bufLen);
 
   LOG(DEBUG) << StringPrintf("%s: handle=%d", __func__, handle);
-  if (handle != NFA_HANDLE_INVALID)
-    RoutingManager::getInstance().commitRouting();
-  LOG(DEBUG) << StringPrintf("%s: exit", __func__);
-
   return handle;
 }
 
@@ -1456,8 +1452,6 @@ static void nfcManager_doDeregisterT3tIdentifier(JNIEnv*, jobject,
   LOG(DEBUG) << StringPrintf("%s: enter; handle=%d", __func__, handle);
 
   RoutingManager::getInstance().deregisterT3tIdentifier(handle);
-  RoutingManager::getInstance().commitRouting();
-
   LOG(DEBUG) << StringPrintf("%s: exit", __func__);
 }
 
