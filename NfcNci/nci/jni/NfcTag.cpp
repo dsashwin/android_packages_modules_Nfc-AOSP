@@ -109,6 +109,7 @@ void NfcTag::initialize(nfc_jni_native_data* native) {
   mtT1tMaxMessageSize = 0;
   mReadCompletedStatus = NFA_STATUS_OK;
   resetTechnologies();
+  mTechnologyTimeoutsTable[TARGET_TYPE_ISO14443_4] = 1500;  // ISO-DEP
   if (NfcConfig::hasKey(NAME_PRESENCE_CHECK_ALGORITHM))
     mPresenceCheckAlgorithm =
         NfcConfig::getUnsigned(NAME_PRESENCE_CHECK_ALGORITHM);
@@ -1513,7 +1514,6 @@ bool NfcTag::isDynamicTagId() {
 void NfcTag::resetAllTransceiveTimeouts() {
   mTechnologyTimeoutsTable[TARGET_TYPE_ISO14443_3A] = 618;   // NfcA
   mTechnologyTimeoutsTable[TARGET_TYPE_ISO14443_3B] = 1000;  // NfcB
-  mTechnologyTimeoutsTable[TARGET_TYPE_ISO14443_4] = 618;    // ISO-DEP
   mTechnologyTimeoutsTable[TARGET_TYPE_FELICA] = 255;        // Felica
   mTechnologyTimeoutsTable[TARGET_TYPE_V] = 1000;            // NfcV
   mTechnologyTimeoutsTable[TARGET_TYPE_NDEF] = 1000;
