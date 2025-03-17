@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd45bd9f_ef8dcbcb",
+        "filename": "tests/cts/tests/src/android/nfc/cts/CardEmulationTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 2518,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-03-17T21:57:12Z",
+      "side": 1,
+      "message": "Why only here? We have a bunch of other places where we do [this](https://source.corp.google.com/search?q\u003dcallActivityOnResume\u0026sq\u003d\u0026ss\u003dh%2Fandroid%2Fplatform%2Fsuperproject%2Fmain%2F%2B%2Frefs%2Fheads%2Fmain:packages%2Fmodules%2FNfc%2F)",
+      "range": {
+        "startLine": 2515,
+        "startChar": 0,
+        "endLine": 2518,
+        "endChar": 77
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0eeba011_09b7b30c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tests/cts/tests/src/android/nfc/cts/CardEmulationTest.java",
+              "range": {
+                "startLine": 2515,
+                "startChar": 0,
+                "endLine": 2519,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "e7f5a060c1bb977b7dd6adaa81dde21aec86570e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
