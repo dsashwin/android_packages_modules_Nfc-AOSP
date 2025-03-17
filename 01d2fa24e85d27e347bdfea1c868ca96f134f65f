@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f37db5ba_5b024735",
+        "filename": "NfcNci/nci/jni/NativeNfcTag.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 880,
+      "author": {
+        "id": 1306902
+      },
+      "writtenOn": "2025-03-17T15:19:54Z",
+      "side": 1,
+      "message": "JNI_FALSE",
+      "range": {
+        "startLine": 880,
+        "startChar": 11,
+        "endLine": 880,
+        "endChar": 16
+      },
+      "revId": "01d2fa24e85d27e347bdfea1c868ca96f134f65f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a519089b_7fca376a",
+        "filename": "NfcNci/nci/jni/NativeNfcTag.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1367,
+      "author": {
+        "id": 1306902
+      },
+      "writtenOn": "2025-03-17T15:19:54Z",
+      "side": 1,
+      "message": "JNI_FALSE",
+      "range": {
+        "startLine": 1367,
+        "startChar": 11,
+        "endLine": 1367,
+        "endChar": 16
+      },
+      "revId": "01d2fa24e85d27e347bdfea1c868ca96f134f65f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51c841b4_e2b2dcae",
+        "filename": "NfcNci/nci/jni/NativeNfcTag.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1621,
+      "author": {
+        "id": 1306902
+      },
+      "writtenOn": "2025-03-17T15:19:54Z",
+      "side": 1,
+      "message": "JNI_FALSE",
+      "range": {
+        "startLine": 1621,
+        "startChar": 11,
+        "endLine": 1621,
+        "endChar": 16
+      },
+      "revId": "01d2fa24e85d27e347bdfea1c868ca96f134f65f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0d10895_98c22fae",
+        "filename": "NfcNci/nci/jni/NativeNfcTag.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1691,
+      "author": {
+        "id": 1306902
+      },
+      "writtenOn": "2025-03-17T15:19:54Z",
+      "side": 1,
+      "message": "JNI_FALSE",
+      "range": {
+        "startLine": 1691,
+        "startChar": 11,
+        "endLine": 1691,
+        "endChar": 16
+      },
+      "revId": "01d2fa24e85d27e347bdfea1c868ca96f134f65f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
