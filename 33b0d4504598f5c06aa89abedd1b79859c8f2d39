@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7eaa96a_cb7538e0",
+        "filename": "NfcNci/src/com/android/nfc/cardemulation/AidRoutingManager.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-03-17T15:59:29Z",
+      "side": 0,
+      "message": "`if (VDBG)`",
+      "range": {
+        "startLine": 479,
+        "startChar": 24,
+        "endLine": 479,
+        "endChar": 26
+      },
+      "revId": "33b0d4504598f5c06aa89abedd1b79859c8f2d39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "979936bc_325909c3",
+        "filename": "NfcNci/src/com/android/nfc/cardemulation/AidRoutingManager.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-03-17T15:59:29Z",
+      "side": 0,
+      "message": "`if (VDBG)`",
+      "range": {
+        "startLine": 506,
+        "startChar": 0,
+        "endLine": 506,
+        "endChar": 80
+      },
+      "revId": "33b0d4504598f5c06aa89abedd1b79859c8f2d39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
