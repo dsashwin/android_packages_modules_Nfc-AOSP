@@ -1,0 +1,86 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a295cc05_daaceb40",
+        "filename": "tests/cts/tests/src/android/nfc/cts/CardEmulationTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-03-17T21:51:00Z",
+      "side": 1,
+      "message": "We have `NfcUtils.enableNfc(mAdapter, mContext));` just 2 lines below here which handles setting NFC in the correct state. Why do we need this?",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 34
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5091e6ee_0fd0eeb9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tests/cts/tests/src/android/nfc/cts/CardEmulationTest.java",
+              "range": {
+                "startLine": 137,
+                "startChar": 0,
+                "endLine": 138,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "5f47fd8c2a66a1159ae577bf6569b85230434452",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6123af37_e4aa338c",
+        "filename": "tests/cts/tests/src/android/nfc/cts/CardEmulationTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-03-17T21:51:00Z",
+      "side": 1,
+      "message": "Don\u0027t understand why we need this, the test setup above should handle that.",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 146,
+        "endChar": 66
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6d4ddaef_e904131f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tests/cts/tests/src/android/nfc/cts/CardEmulationTest.java",
+              "range": {
+                "startLine": 144,
+                "startChar": 0,
+                "endLine": 146,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "5f47fd8c2a66a1159ae577bf6569b85230434452",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
