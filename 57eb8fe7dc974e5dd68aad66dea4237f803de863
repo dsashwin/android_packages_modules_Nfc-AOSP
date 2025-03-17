@@ -40,6 +40,30 @@
       ],
       "revId": "57eb8fe7dc974e5dd68aad66dea4237f803de863",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e3d410f_ee49030b",
+        "filename": "NfcNci/src/com/android/nfc/cardemulation/PreferredServices.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1153044
+      },
+      "writtenOn": "2025-03-17T10:40:21Z",
+      "side": 1,
+      "message": "Having all NFC related traces containing \"NFC\" makes it easier to filter and found them.",
+      "parentUuid": "938055b7_2078296d",
+      "range": {
+        "startLine": 69,
+        "startChar": 31,
+        "endLine": 69,
+        "endChar": 52
+      },
+      "revId": "57eb8fe7dc974e5dd68aad66dea4237f803de863",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
