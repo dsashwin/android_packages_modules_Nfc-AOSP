@@ -1349,8 +1349,9 @@ class CtsNfcHceMultiDeviceTestCases(base_test.BaseTestClass):
             self.emulator.nfc_emulator.closeActivity()
             self.emulator.nfc_emulator.logInfo(
                 "*** TEST END: " + self.current_test_info.name + " ***")
-        self.pn532.reset_buffers()
-        self.pn532.mute()
+        if hasattr(self, 'pn532'):
+            self.pn532.reset_buffers()
+            self.pn532.mute()
         param_list = [[self.emulator]]
         utils.concurrent_exec(lambda d: d.services.create_output_excerpts_all(
             self.current_test_info),
