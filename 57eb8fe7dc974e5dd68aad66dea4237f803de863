@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "938055b7_2078296d",
+        "filename": "NfcNci/src/com/android/nfc/cardemulation/PreferredServices.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1306902
+      },
+      "writtenOn": "2025-03-17T10:37:55Z",
+      "side": 1,
+      "message": "Why you add a NFC_ prefix in every NFC TAGs?\nIs it necessary?",
+      "range": {
+        "startLine": 69,
+        "startChar": 31,
+        "endLine": 69,
+        "endChar": 52
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b3b5740f_321b4a65",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "NfcNci/src/com/android/nfc/cardemulation/PreferredServices.java",
+              "range": {
+                "startLine": 69,
+                "startChar": 0,
+                "endLine": 70,
+                "endChar": 0
+              },
+              "replacement": "    static final String TAG \u003d \"PreferredServices\";\n"
+            }
+          ]
+        }
+      ],
+      "revId": "57eb8fe7dc974e5dd68aad66dea4237f803de863",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
