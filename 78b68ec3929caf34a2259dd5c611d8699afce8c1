@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a077e6b3_189ca165",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1153044
+      },
+      "writtenOn": "2025-03-17T16:41:09Z",
+      "side": 1,
+      "message": "Could you list the logs you would like to keep? I feel like a lot of these logs are redudant and add some noise to the logcats instead of helping. What would be nice is to have a system property that allows toggling the VDBG logs.\nI would like to keep the logs added for RegisteredAidCache.updateRoutingLocked() and AidRoutingManager.configureRouting().",
+      "parentUuid": "15bd9314_adc779fe",
+      "revId": "78b68ec3929caf34a2259dd5c611d8699afce8c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc2442ad_27894c87",
