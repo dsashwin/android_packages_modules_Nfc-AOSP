@@ -58,7 +58,10 @@ public class TestUtils {
     intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
     Activity activity = InstrumentationRegistry.getInstrumentation().startActivitySync(intent);
     InstrumentationRegistry.getInstrumentation().callActivityOnResume(activity);
-
+    ComponentName topComponentName = mContext.getSystemService(ActivityManager.class)
+    .getRunningTasks(1).get(0).topActivity;
+Assert.assertEquals("Foreground activity not in the foreground",
+    NfcFCardEmulationActivity.class.getName(), topComponentName.getClassName());
     return activity;
   }
 

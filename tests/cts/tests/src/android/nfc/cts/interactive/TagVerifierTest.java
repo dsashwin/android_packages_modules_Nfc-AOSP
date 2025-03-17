@@ -67,6 +67,10 @@ public class TagVerifierTest {
         Activity activity = sInstrumentation.startActivitySync(intent);
         sInstrumentation.runOnMainSync(
                 () -> sInstrumentation.callActivityOnResume(activity));
+        ComponentName topComponentName = mContext.getSystemService(ActivityManager.class)
+                .getRunningTasks(1).get(0).topActivity;
+        Assert.assertEquals("Foreground activity not in the foreground",
+                NfcFCardEmulationActivity.class.getName(), topComponentName.getClassName());
     }
 
     @Test
