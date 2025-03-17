@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d4e41f9_568eaf78",
+        "filename": "NfcNci/nci/jni/NativeNfcTag.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 880,
+      "author": {
+        "id": 1153044
+      },
+      "writtenOn": "2025-03-17T15:52:36Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f37db5ba_5b024735",
+      "range": {
+        "startLine": 880,
+        "startChar": 11,
+        "endLine": 880,
+        "endChar": 16
+      },
+      "revId": "01d2fa24e85d27e347bdfea1c868ca96f134f65f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a519089b_7fca376a",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-03-17T15:19:54Z",
       "side": 1,
       "message": "JNI_FALSE",
+      "range": {
+        "startLine": 1367,
+        "startChar": 11,
+        "endLine": 1367,
+        "endChar": 16
+      },
+      "revId": "01d2fa24e85d27e347bdfea1c868ca96f134f65f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eeaf1998_e0000143",
+        "filename": "NfcNci/nci/jni/NativeNfcTag.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1367,
+      "author": {
+        "id": 1153044
+      },
+      "writtenOn": "2025-03-17T15:52:36Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a519089b_7fca376a",
       "range": {
         "startLine": 1367,
         "startChar": 11,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51462eca_dfbadf4c",
+        "filename": "NfcNci/nci/jni/NativeNfcTag.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1621,
+      "author": {
+        "id": 1153044
+      },
+      "writtenOn": "2025-03-17T15:52:36Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "51c841b4_e2b2dcae",
+      "range": {
+        "startLine": 1621,
+        "startChar": 11,
+        "endLine": 1621,
+        "endChar": 16
+      },
+      "revId": "01d2fa24e85d27e347bdfea1c868ca96f134f65f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0d10895_98c22fae",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-03-17T15:19:54Z",
       "side": 1,
       "message": "JNI_FALSE",
+      "range": {
+        "startLine": 1691,
+        "startChar": 11,
+        "endLine": 1691,
+        "endChar": 16
+      },
+      "revId": "01d2fa24e85d27e347bdfea1c868ca96f134f65f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d769f8dc_f2832927",
+        "filename": "NfcNci/nci/jni/NativeNfcTag.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1691,
+      "author": {
+        "id": 1153044
+      },
+      "writtenOn": "2025-03-17T15:52:36Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e0d10895_98c22fae",
       "range": {
         "startLine": 1691,
         "startChar": 11,
