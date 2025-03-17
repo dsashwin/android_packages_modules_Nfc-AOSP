@@ -100,18 +100,50 @@ public class CardEmulationTest {
         return pm.hasSystemFeature(PackageManager.FEATURE_NFC_OFF_HOST_CARD_EMULATION_ESE);
     }
 
+    private void ensureNfcAdapterEnabled() throws InterruptedException {
+        IntentFilter filter = new IntentFilter(NfcAdapter.ACTION_ADAPTER_STATE_CHANGED);
+        CountDownLatch adapterStateLatch = new CountDownLatch(1);
+        BroadcastReceiver receiver = new BroadcastReceiver() {
+                @Override
+                public void onReceive(Context context, Intent intent) {
+                    if (intent.getAction() == NfcAdapter.ACTION_ADAPTER_STATE_CHANGED
+                            && intent.hasExtra(NfcAdapter.EXTRA_ADAPTER_STATE)
+                            && intent.getIntExtra(NfcAdapter.EXTRA_ADAPTER_STATE, 0)
+                                    == NfcAdapter.STATE_ON) {
+                        adapterStateLatch.countDown();
+                    }
+                }
+            };
+        mContext.registerReceiver(receiver, filter);
+        try {
+            if (mAdapter.getAdapterState() != NfcAdapter.STATE_ON) {
+                // The NFC service has died, so we should wait for it to come back up.
+                if (!adapterStateLatch.await(20, TimeUnit.SECONDS)) {
+                    Assert.assertEquals("NFC service did not come back up within the elapsed time",
+                            mAdapter.getAdapterState(), NfcAdapter.STATE_ON);
+                }
+            }
+        } finally {
+            mContext.unregisterReceiver(receiver);
+        }
+    }
+
     @Before
-    public void setUp() throws NoSuchFieldException, RemoteException {
+    public void setUp() throws NoSuchFieldException, RemoteException, InterruptedException {
         assumeTrue("Device must support NFC HCE", supportsHardware());
         mContext = InstrumentationRegistry.getContext();
         mAdapter = NfcAdapter.getDefaultAdapter(mContext);
         Assert.assertNotNull("NFC Adapter is null", mAdapter);
+        ensureNfcAdapterEnabled();
         Assert.assertTrue("NFC Adapter could not be enabled",
             NfcUtils.enableNfc(mAdapter, mContext));
     }
 
     @After
     public void tearDown() throws Exception {
+        ensureNfcAdapterEnabled();
+        Assert.assertEquals(mAdapter.getAdapterState(), NfcAdapter.STATE_ON);
+        Assert.assertTrue(NfcUtils.enableNfc(mAdapter, mContext));
         sCurrentPollLoopReceiver = null;
     }
 
