@@ -312,7 +312,7 @@ class NfcTag {
   ** Returns:         none
   **
   *******************************************************************************/
-  void resetAllTransceiveTimeouts();
+  void resetAllTransceiveTimeouts(bool incudeType4);
 
   /*******************************************************************************
   **

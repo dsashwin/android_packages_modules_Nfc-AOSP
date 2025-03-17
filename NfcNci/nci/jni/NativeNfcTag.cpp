@@ -851,7 +851,7 @@ jboolean nativeNfcTag_doDisconnect(JNIEnv*, jobject) {
   LOG(DEBUG) << StringPrintf("%s: enter", __func__);
   tNFA_STATUS nfaStat = NFA_STATUS_OK;
 
-  NfcTag::getInstance().resetAllTransceiveTimeouts();
+  NfcTag::getInstance().resetAllTransceiveTimeouts(true);
   sReselectTagIdle = false;
 
   if (NfcTag::getInstance().getActivationState() != NfcTag::Active &&
