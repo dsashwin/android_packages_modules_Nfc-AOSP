@@ -217,6 +217,30 @@
       ],
       "revId": "5c06bb83dfcf3438ed9d074702c7eeb48afadc04",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e219e305_e1bce8b3",
+        "filename": "NfcNci/src/com/android/nfc/NfcService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 749,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-03-18T20:20:15Z",
+      "side": 1,
+      "message": "To clarify, my concern is with using `synchronized (mPollingLoopsDetectedRunnable)`, we are now blocking the HAL notification if the runnable is invoking `mCardEmulationManager.onPollingLoopDetected(new ArrayList\u003c\u003e(frames));` which I suppose is why we added the post() call.",
+      "parentUuid": "d6e1cc46_8942077a",
+      "range": {
+        "startLine": 749,
+        "startChar": 42,
+        "endLine": 749,
+        "endChar": 63
+      },
+      "revId": "5c06bb83dfcf3438ed9d074702c7eeb48afadc04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
