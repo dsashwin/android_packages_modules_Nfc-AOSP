@@ -122,6 +122,30 @@
       },
       "revId": "efea3ca80ef329e94e47c7345280a278170b44c4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c39365d6_17cfc0a3",
+        "filename": "tests/cts/tests/src/android/nfc/cts/NfcUtils.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-03-18T21:12:28Z",
+      "side": 1,
+      "message": "I think there are timeouts on the test runner. If we ever hit this, we are going to see the test runner error out. So, I don\u0027t see a value of such large timeout here.",
+      "parentUuid": "c32c9889_862a0e4a",
+      "range": {
+        "startLine": 124,
+        "startChar": 56,
+        "endLine": 124,
+        "endChar": 76
+      },
+      "revId": "efea3ca80ef329e94e47c7345280a278170b44c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
