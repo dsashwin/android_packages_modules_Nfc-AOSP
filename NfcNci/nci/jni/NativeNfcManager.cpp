@@ -3074,6 +3074,12 @@ static jboolean nfcManager_setFirmwareExitFrameTable(JNIEnv* env, jobject o,
   std::vector<uint8_t> command;
   command.push_back(NCI_ANDROID_SET_PASSIVE_OBSERVER_EXIT_FRAME);
 
+  // TODO(b/380455428)
+  //  Calculate if we actually need to send a second command, which could be required
+  // if we have more than 5 frames.
+  uint8_t more = 0x00;
+  command.push_back(more);
+
   uint8_t timeout_len = env->GetArrayLength(timeout);
   auto* timeout_arr = (uint8_t*)env->GetByteArrayElements(timeout, nullptr);
 
