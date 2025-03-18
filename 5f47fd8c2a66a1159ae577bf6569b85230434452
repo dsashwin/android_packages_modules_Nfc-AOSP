@@ -103,6 +103,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a698fafb_e614ec37",
+        "filename": "tests/cts/tests/src/android/nfc/cts/CardEmulationTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-03-18T17:32:17Z",
+      "side": 1,
+      "message": "Then let\u0027s add this logic to the utility so that it can be reused everywhere.",
+      "parentUuid": "4b3d0b02_8d232a2a",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 34
+      },
+      "revId": "5f47fd8c2a66a1159ae577bf6569b85230434452",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6123af37_e4aa338c",
         "filename": "tests/cts/tests/src/android/nfc/cts/CardEmulationTest.java",
         "patchSetId": 2
