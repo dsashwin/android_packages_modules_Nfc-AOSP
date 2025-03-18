@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c685678a_581bb0c3",
+        "filename": "NfcNci/nci/jni/NativeNfcManager.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 3079,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-03-18T21:17:45Z",
+      "side": 1,
+      "message": "Do we have a check somehwere to error out if there are more than 5 or trim down the list to 5?",
+      "range": {
+        "startLine": 3079,
+        "startChar": 0,
+        "endLine": 3079,
+        "endChar": 35
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0a497a49_136dc132",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "NfcNci/nci/jni/NativeNfcManager.cpp",
+              "range": {
+                "startLine": 3077,
+                "startChar": 0,
+                "endLine": 3080,
+                "endChar": 0
+              },
+              "replacement": "  // TODO(b/380455428): Calculate if we actually need to send a second command,\n  // which could be required if we have more than 5 frames.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8d929fbfd0f7d0a44092af77485f5e0d53cb4767",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
