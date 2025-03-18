@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "471c6347_938c66be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-03-18T19:19:11Z",
+      "side": 1,
+      "message": "Does this really save a lot of system resource? These are not broadcasts, so I\u0027m not sure if this is really fixing anything meaningful.",
+      "revId": "5c06bb83dfcf3438ed9d074702c7eeb48afadc04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a93afa80_a0bd001d",
+        "filename": "NfcNci/src/com/android/nfc/NfcService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-03-18T19:19:11Z",
+      "side": 1,
+      "message": "This is not being cleared after being sent.",
+      "range": {
+        "startLine": 746,
+        "startChar": 44,
+        "endLine": 746,
+        "endChar": 66
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "13e8ecb6_6a701130",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "NfcNci/src/com/android/nfc/NfcService.java",
+              "range": {
+                "startLine": 741,
+                "startChar": 0,
+                "endLine": 754,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "NfcNci/src/com/android/nfc/NfcService.java",
+              "range": {
+                "startLine": 759,
+                "startChar": 0,
+                "endLine": 769,
+                "endChar": 0
+              },
+              "replacement": "            mCardEmulationManager.onPollingLoopDetected((frames));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5c06bb83dfcf3438ed9d074702c7eeb48afadc04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
