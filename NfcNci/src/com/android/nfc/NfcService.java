@@ -785,14 +785,25 @@ public class NfcService implements DeviceHostListener, ForegroundUtils.Callback 
     }
 
     private void restartStack() {
-        try {
-            mContext.unregisterReceiver(mReceiver);
-        } catch (IllegalArgumentException e) {
-            Log.w(TAG, "restartStack: Failed to unregisterScreenState BroadCastReceiver: " + e);
+        boolean isRecovering = false;
+        synchronized (NfcService.this) {
+            if (DBG) Log.d(TAG, "restartStack: mIsRecovering=" + mIsRecovering);
+            isRecovering = mIsRecovering;
+            if (!mIsRecovering) {
+                mIsRecovering = true;
+            }
         }
-        mIsRecovering = true;
-        new EnableDisableTask().execute(TASK_DISABLE);
-        new EnableDisableTask().execute(TASK_ENABLE);
+
+        if (!isRecovering) {
+            if (DBG) Log.d(TAG, "restartStack: Restarting NFC Service");
+            try {
+                mContext.unregisterReceiver(mReceiver);
+            } catch (IllegalArgumentException e) {
+                Log.w(TAG, "restartStack: Failed to unregisterScreenState BroadCastReceiver: " + e);
+            }
+            new EnableDisableTask().execute(TASK_DISABLE);
+            new EnableDisableTask().execute(TASK_ENABLE);
+        }
     }
 
     @Override
