@@ -1,5 +1,7 @@
 package android.nfc.cts;
 
+import static android.nfc.cts.NfcUtils.assumeObserveModeSupported;
+import static android.nfc.cts.NfcUtils.assumeVsrApiGreaterThanUdc;
 import static android.nfc.cts.WalletRoleTestUtils.CTS_PACKAGE_NAME;
 import static android.nfc.cts.WalletRoleTestUtils.WALLET_HOLDER_PACKAGE_NAME;
 import static android.nfc.cts.WalletRoleTestUtils.WALLET_HOLDER_SERVICE_DESC;
@@ -7,7 +9,6 @@ import static android.nfc.cts.WalletRoleTestUtils.getWalletRoleHolderService;
 import static android.nfc.cts.WalletRoleTestUtils.runWithRole;
 import static android.nfc.cts.WalletRoleTestUtils.runWithRoleNone;
 
-import static com.android.compatibility.common.util.PropertyUtil.getVsrApiLevel;
 import static com.android.compatibility.common.util.SystemUtil.runShellCommand;
 
 import static org.junit.Assume.assumeFalse;
@@ -2492,15 +2493,6 @@ public class CardEmulationTest {
                         "test service",
                         "test",
                         "test");
-    }
-
-    private void assumeObserveModeSupported(@NonNull NfcAdapter adapter) {
-        assumeTrue("Observe mode must be supported", adapter.isObserveModeSupported());
-    }
-
-    private void assumeVsrApiGreaterThanUdc() {
-        assumeTrue("Device VSR API level must be greater than UDC",
-            getVsrApiLevel() > Build.VERSION_CODES.UPSIDE_DOWN_CAKE);
     }
 
     private Activity createAndResumeActivity() {
