@@ -132,6 +132,91 @@
       },
       "revId": "5c06bb83dfcf3438ed9d074702c7eeb48afadc04",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "932afda0_bc231a4d",
+        "filename": "NfcNci/src/com/android/nfc/NfcService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-03-18T20:09:45Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a93afa80_a0bd001d",
+      "range": {
+        "startLine": 746,
+        "startChar": 44,
+        "endLine": 746,
+        "endChar": 66
+      },
+      "revId": "5c06bb83dfcf3438ed9d074702c7eeb48afadc04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6e1cc46_8942077a",
+        "filename": "NfcNci/src/com/android/nfc/NfcService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 749,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-03-18T20:09:45Z",
+      "side": 1,
+      "message": "Are we sure this call is not going to deadlock when we get another polling loop from the HAL? WE added this post() call here to avoid a deadlock, are we reintroducing that back?",
+      "range": {
+        "startLine": 749,
+        "startChar": 42,
+        "endLine": 749,
+        "endChar": 63
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1f6f11c7_9a7678d2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "NfcNci/src/com/android/nfc/NfcService.java",
+              "range": {
+                "startLine": 759,
+                "startChar": 0,
+                "endLine": 765,
+                "endChar": 0
+              },
+              "replacement": "            synchronized (mPollingLoopsDetectedRunnable) {\n                mPollingFramesToBeSent.addAll(frames);\n                if (!mHandler.hasCallbacks(mPollingLoopsDetectedRunnable)) {\n                    mHandler.post(mPollingLoopsDetectedRunnable);\n"
+            },
+            {
+              "path": "NfcNci/src/com/android/nfc/NfcService.java",
+              "range": {
+                "startLine": 766,
+                "startChar": 0,
+                "endLine": 768,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "NfcNci/src/com/android/nfc/NfcService.java",
+              "range": {
+                "startLine": 769,
+                "startChar": 0,
+                "endLine": 769,
+                "endChar": 0
+              },
+              "replacement": "            // if (Flags.postCallbacks()) {\n            //     synchronized (mPollingLoopsDetectedRunnable) {\n            //         mPollingFramesToBeSent.addAll(frames);\n            //         if (!mHandler.hasCallbacks(mPollingLoopsDetectedRunnable)) {\n            //             mHandler.post(mPollingLoopsDetectedRunnable);\n            //         }\n            //     }\n            // } else {\n            //     mCardEmulationManager.onPollingLoopDetected((frames));\n            // }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5c06bb83dfcf3438ed9d074702c7eeb48afadc04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
