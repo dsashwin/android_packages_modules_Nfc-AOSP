@@ -108,6 +108,30 @@
       },
       "revId": "5c06bb83dfcf3438ed9d074702c7eeb48afadc04",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "903e458a_157ee90d",
+        "filename": "NfcNci/src/com/android/nfc/NfcService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1978537
+      },
+      "writtenOn": "2025-03-18T20:07:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f14f7e14_fc0bac79",
+      "range": {
+        "startLine": 746,
+        "startChar": 44,
+        "endLine": 746,
+        "endChar": 66
+      },
+      "revId": "5c06bb83dfcf3438ed9d074702c7eeb48afadc04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
