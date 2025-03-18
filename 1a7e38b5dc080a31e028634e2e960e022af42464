@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2f9b865_7e7cd19b",
+        "filename": "NfcNci/src/com/android/nfc/cardemulation/HostEmulationManager.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 1128,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-03-18T17:07:14Z",
+      "side": 1,
+      "message": "This is indicating an error situation, so should be always logged.",
+      "range": {
+        "startLine": 1128,
+        "startChar": 16,
+        "endLine": 1128,
+        "endChar": 20
+      },
+      "revId": "1a7e38b5dc080a31e028634e2e960e022af42464",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
