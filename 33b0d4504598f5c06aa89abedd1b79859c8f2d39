@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75f0ecaf_d138b354",
+        "filename": "NfcNci/src/com/android/nfc/cardemulation/AidRoutingManager.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1153044
+      },
+      "writtenOn": "2025-03-18T13:27:08Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "e7eaa96a_cb7538e0",
+      "range": {
+        "startLine": 479,
+        "startChar": 24,
+        "endLine": 479,
+        "endChar": 26
+      },
+      "revId": "33b0d4504598f5c06aa89abedd1b79859c8f2d39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "979936bc_325909c3",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-03-17T15:59:29Z",
       "side": 0,
       "message": "`if (VDBG)`",
+      "range": {
+        "startLine": 506,
+        "startChar": 0,
+        "endLine": 506,
+        "endChar": 80
+      },
+      "revId": "33b0d4504598f5c06aa89abedd1b79859c8f2d39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c63e7dc3_51b2c1ec",
+        "filename": "NfcNci/src/com/android/nfc/cardemulation/AidRoutingManager.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1153044
+      },
+      "writtenOn": "2025-03-18T13:27:08Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "979936bc_325909c3",
       "range": {
         "startLine": 506,
         "startChar": 0,

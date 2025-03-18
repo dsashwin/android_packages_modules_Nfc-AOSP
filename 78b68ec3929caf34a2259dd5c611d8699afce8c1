@@ -137,6 +137,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d01c41bc_a827dca3",
+        "filename": "NfcNci/src/com/android/nfc/cardemulation/AidRoutingManager.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1153044
+      },
+      "writtenOn": "2025-03-18T13:27:08Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "dc2442ad_27894c87",
+      "range": {
+        "startLine": 122,
+        "startChar": 21,
+        "endLine": 122,
+        "endChar": 39
+      },
+      "revId": "78b68ec3929caf34a2259dd5c611d8699afce8c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2351875_35962356",
@@ -264,6 +288,30 @@
       "side": 1,
       "message": "You can add a new property [here](https://cs.android.com/android/platform/superproject/main/+/main:system/libsysprop/srcs/android/sysprop/NfcProperties.sysprop;drc\u003d75209fa1bdb2e982c963bea18730bda6e1f156c1;l\u003d24) and use it here.",
       "parentUuid": "8d4cfb9a_2c0e2918",
+      "range": {
+        "startLine": 1126,
+        "startChar": 0,
+        "endLine": 1127,
+        "endChar": 69
+      },
+      "revId": "78b68ec3929caf34a2259dd5c611d8699afce8c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfca6687_7da8af67",
+        "filename": "NfcNci/src/com/android/nfc/cardemulation/HostEmulationManager.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1127,
+      "author": {
+        "id": 1153044
+      },
+      "writtenOn": "2025-03-18T13:27:08Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "22070006_6acf2565",
       "range": {
         "startLine": 1126,
         "startChar": 0,
