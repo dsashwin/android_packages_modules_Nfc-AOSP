@@ -67,6 +67,23 @@
       "message": "https://vt.tiktok.com/ZSMTyFSW2/",
       "revId": "5ed33dd0cf8f7798d2f5a5696487c56528f7d241",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19e1b844_43293ba4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3933291
+      },
+      "writtenOn": "2025-03-18T15:37:00Z",
+      "side": 1,
+      "message": "Lihat produk ini pada TikTok Shop https://vt.tiktok.com/ZSMTmtN4D/",
+      "revId": "5ed33dd0cf8f7798d2f5a5696487c56528f7d241",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
