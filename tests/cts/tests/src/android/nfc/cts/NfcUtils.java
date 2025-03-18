@@ -35,43 +35,52 @@ public final class NfcUtils {
     private NfcUtils() {}
 
     static boolean enableNfc(NfcAdapter nfcAdapter, Context context) {
+        BroadcastReceiver nfcChangeListener = null;
+
         try {
             if (nfcAdapter.isEnabled()) {
                 return true;
             }
-            CountDownLatch countDownLatch = new CountDownLatch(1);
-            AtomicInteger state = new AtomicInteger(NfcAdapter.STATE_OFF);
-            BroadcastReceiver nfcChangeListener = new BroadcastReceiver() {
-                @Override
-                public void onReceive(Context context, Intent intent) {
-                    int s = intent.getIntExtra(NfcAdapter.EXTRA_ADAPTER_STATE,
-                            NfcAdapter.STATE_OFF);
-                    if (s == NfcAdapter.STATE_TURNING_ON) {
-                        return;
-                    }
-                    context.unregisterReceiver(this);
-                    state.set(s);
-                    countDownLatch.countDown();
-                }
-            };
             HandlerThread handlerThread = new HandlerThread("nfc_cts_listener");
             handlerThread.start();
             Handler handler = new Handler(handlerThread.getLooper());
             IntentFilter intentFilter = new IntentFilter();
             intentFilter.addAction(NfcAdapter.ACTION_ADAPTER_STATE_CHANGED);
+            CountDownLatch countDownLatch = new CountDownLatch(1);
+            nfcChangeListener = new BroadcastReceiver() {
+                @Override
+                public void onReceive(Context context, Intent intent) {
+                    int s = intent.getIntExtra(NfcAdapter.EXTRA_ADAPTER_STATE,
+                            NfcAdapter.STATE_OFF);
+
+                    if (s == NfcAdapter.STATE_ON) {
+                        countDownLatch.countDown();
+                    }
+                }
+            };
             context.registerReceiver(nfcChangeListener, intentFilter, null,
                     handler);
             androidx.test.platform.app.InstrumentationRegistry.getInstrumentation()
                     .getUiAutomation().adoptShellPermissionIdentity(WRITE_SECURE_SETTINGS);
-            if (!nfcAdapter.enable()) {
+            if (!nfcAdapter.e
+                Log.e(TAG, "Failed to enable NFC");
                 return false;
             }
-            countDownLatch.await(2000, TimeUnit.MILLISECONDS);
-            return state.get() == NfcAdapter.STATE_ON;
+
+            boolean turnedOn = countDownLatch.await(2000, TimeUnit.MILLISECONDS);
+
+            if (!turnedOn) {
+                Log.e(TAG, "Timed out waiting for NFC to enable");
+            }
+
+            return turnedOn;
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.e(TAG, "Failed to enable NFC", e);
             return false;
         } finally {
+            if (nfcChangeListener != null) {
+                context.unregisterReceiver(nfcChangeListener);
+            }
             androidx.test.platform.app.InstrumentationRegistry.getInstrumentation()
                     .getUiAutomation().dropShellPermissionIdentity();
         }
