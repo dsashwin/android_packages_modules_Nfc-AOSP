@@ -991,6 +991,16 @@ void RoutingManager::updateDefaultRoute() {
       else
         mDefaultAidRouteAdded = true;
     }
+    uint8_t powerState = 0x01;
+    if (!mSecureNfcEnabled)
+      powerState =
+          (defaultAidRoute != 0x00) ? mOffHostAidRoutingPowerState : 0x11;
+    nfaStat = NFA_EeAddAidRouting(defaultAidRoute, 0, NULL, powerState,
+                                  AID_ROUTE_QUAL_PREFIX);
+    if (nfaStat != NFA_STATUS_OK)
+      LOG(ERROR) << fn << ": failed to register zero length AID";
+    else
+      mDefaultAidRouteAdded = true;
   }
 }
 
