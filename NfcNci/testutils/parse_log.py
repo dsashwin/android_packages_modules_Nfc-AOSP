@@ -27,6 +27,7 @@ PREAMBLE_LENGTH = 9
 HEADER_LENGTH = 7
 SNOOP_LOG_START = "BEGIN:NFCSNOOP_"
 SNOOP_LOG_END = "END:NFCSNOOP_"
+DUMP_HEADER = "DUMP OF SERVICE nfc:"
 
 # Bytes identifying the starts of polling loop and APDU transactions
 POLLING_LOOP_START_BYTES = bytes.fromhex("6f0c")
@@ -246,19 +247,39 @@ def open_and_parse_file(
   Raises:
     RuntimeError: If the file cannot be found.
   """
-  snoop_file = open_read_file(file_path)
-  str_data = ""
-  found_log = False
-  while line := snoop_file.readline():
-    if not found_log and SNOOP_LOG_START in line:
-      found_log = True
-    elif found_log:
+  raw_bug_report = open_read_file(file_path)
+  found_snoop_log = False
+  found_dump = False
+  snoop_data = ""
+  dump_data = list()
+  while line := raw_bug_report.readline():
+    if not found_dump and DUMP_HEADER in line:
+      found_dump = True
+    elif found_dump:
+      if len(line) == 0:
+        found_dump = False
+      else:
+        dump_data.append(line)
+
+    if not found_snoop_log and SNOOP_LOG_START in line:
+      found_snoop_log = True
+    elif found_snoop_log:
       if SNOOP_LOG_END in line:
         break
-      str_data += line
-  snoop_bytes = inflate(base64.b64decode(str_data))
-  parsed = parse_file(snoop_bytes)
-  return standardize_log(parsed)
+      snoop_data += line
+
+  # parse snoop log data
+  snoop_bytes = inflate(base64.b64decode(snoop_data))
+  parsed_snoop_log = parse_file(snoop_bytes)
+
+  # parse dump data
+  parsed_dump_data = parse_dump_data(dump_data)
+
+  return standardize_log(parsed_snoop_log)
+
+
+def parse_dump_data(data: list[str]):
+  print(data)
 
 
 def find_apdu_transactions(data: bytes, ts: int) -> list[PartialApduEntry]:
