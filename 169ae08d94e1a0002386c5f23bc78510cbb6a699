@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9628939_ba72807a",
+        "filename": "NfcNci/nci/jni/RoutingManager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1306902
+      },
+      "writtenOn": "2025-03-18T15:40:39Z",
+      "side": 1,
+      "message": "Could you simplify it like this?\n```suggestion\n  sEeInfoChangedMutex.lock();\n  bool eechanged \u003d mEeInfoChanged;\n  mEeInfoChanged \u003d false;\n  sEeInfoChangedMutex.unlock();\n  if(eechanged)\n    clearRoutingEntry(CLEAR_PROTOCOL_ENTRIES | CLEAR_TECHNOLOGY_ENTRIES);\n    updateRoutingTable();\n  }\n  if (mAidRoutingConfigured || eechanged) {\n    LOG(DEBUG) \u003c\u003c StringPrintf(\"%s: RT update needed\", fn);\n    {\n      SyncEventGuard guard(mEeUpdateEvent);\n      nfaStat \u003d NFA_EeUpdateNow();\n      if (nfaStat \u003d\u003d NFA_STATUS_OK) {\n        mEeUpdateEvent.wait();  // wait for NFA_EE_UPDATED_EVT\n      }\n    }\n  }\n```",
+      "range": {
+        "startLine": 404,
+        "startChar": 0,
+        "endLine": 422,
+        "endChar": 31
+      },
+      "revId": "169ae08d94e1a0002386c5f23bc78510cbb6a699",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
