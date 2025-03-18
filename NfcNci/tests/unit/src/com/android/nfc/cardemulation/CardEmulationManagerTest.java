@@ -397,10 +397,10 @@ public class CardEmulationManagerTest {
 
     @Test
     public void testOnSecureNfcToggled() {
-        mCardEmulationManager.onSecureNfcToggled();
+        mCardEmulationManager.onTriggerRoutingTableUpdate();
 
-        verify(mRegisteredAidCache).onSecureNfcToggled();
-        verify(mRegisteredT3tIdentifiersCache).onSecureNfcToggled();
+        verify(mRegisteredAidCache).onTriggerRoutingTableUpdate();
+        verify(mRegisteredT3tIdentifiersCache).onTriggerRoutingTableUpdate();
     }
 
     @Test

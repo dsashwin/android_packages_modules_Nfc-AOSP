@@ -181,7 +181,7 @@ public class RegisteredT3tIdentifiersCache {
         mRoutingManager.configureRouting(t3tIdentifiers);
     }
 
-    public void onSecureNfcToggled() {
+    public void onTriggerRoutingTableUpdate() {
         synchronized(mLock) {
             updateRoutingLocked(true);
       }
