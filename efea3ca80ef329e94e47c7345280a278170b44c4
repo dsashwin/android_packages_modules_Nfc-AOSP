@@ -74,6 +74,30 @@
       },
       "revId": "efea3ca80ef329e94e47c7345280a278170b44c4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9babc9e_f8c25749",
+        "filename": "tests/cts/tests/src/android/nfc/cts/NfcUtils.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-03-18T20:11:09Z",
+      "side": 1,
+      "message": "17s to come back up, something is totally broken there. We should not mask that with this test.",
+      "parentUuid": "7319b36b_eb7b07a0",
+      "range": {
+        "startLine": 124,
+        "startChar": 56,
+        "endLine": 124,
+        "endChar": 76
+      },
+      "revId": "efea3ca80ef329e94e47c7345280a278170b44c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
