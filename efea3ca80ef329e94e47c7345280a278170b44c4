@@ -50,6 +50,30 @@
       ],
       "revId": "efea3ca80ef329e94e47c7345280a278170b44c4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7319b36b_eb7b07a0",
+        "filename": "tests/cts/tests/src/android/nfc/cts/NfcUtils.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1978537
+      },
+      "writtenOn": "2025-03-18T20:08:36Z",
+      "side": 1,
+      "message": "this timeout is the max we\u0027ll wait. I\u0027ve seen this take 17s for the NFC stack to come back up fully. Waiting less will just cause use to assert in those cases",
+      "parentUuid": "8b8aec44_5f927517",
+      "range": {
+        "startLine": 124,
+        "startChar": 56,
+        "endLine": 124,
+        "endChar": 76
+      },
+      "revId": "efea3ca80ef329e94e47c7345280a278170b44c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
