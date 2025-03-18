@@ -108,8 +108,8 @@ public class NfcAdapterTest {
         // Backup the original service. It is being overridden
         // when creating a mocked adapter.
         NfcAdapter adapter = NfcAdapter.getDefaultAdapter(mContext);
-        Assume.assumeNotNull("NFC Adapter is null", adapter);
-        assumeTrue("NFC Adapter could not be enabled", NfcUtils.enableNfc(adapter, mContext));
+        assertNotNull("NFC Adapter is null", adapter);
+        assertTrue("NFC Adapter could not be enabled", NfcUtils.enableNfc(adapter, mContext));
     }
 
     @Test
