@@ -18,6 +18,10 @@ package android.nfc.cts;
 
 import static android.Manifest.permission.WRITE_SECURE_SETTINGS;
 
+import static com.android.compatibility.common.util.PropertyUtil.getVsrApiLevel;
+
+import static org.junit.Assume.assumeTrue;
+
 import android.annotation.NonNull;
 import android.annotation.Nullable;
 import android.content.BroadcastReceiver;
@@ -135,5 +139,14 @@ public final class NfcUtils {
                 return false;
             }
         }
+    }
+
+    public static void assumeObserveModeSupported(@NonNull NfcAdapter adapter) {
+        assumeTrue("Observe mode must be supported", adapter.isObserveModeSupported());
+    }
+
+    public static void assumeVsrApiGreaterThanUdc() {
+        assumeTrue("Device VSR API level must be greater than UDC",
+            getVsrApiLevel() > Build.VERSION_CODES.UPSIDE_DOWN_CAKE);
     }
 }
