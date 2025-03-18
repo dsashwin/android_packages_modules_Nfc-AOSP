@@ -35,6 +35,25 @@ public final class NfcUtils {
     private NfcUtils() {}
 
     static boolean enableNfc(NfcAdapter nfcAdapter, Context context) {
+<<<<<<< PATCH SET (68ea63 Fix listener in NfcUtils.enableNfc())
+        BroadcastReceiver nfcChangeListener = null;
+
+||||||| BASE
+        CountDownLatch countDownLatch = new CountDownLatch(1);
+        BroadcastReceiver nfcChangeListener = new BroadcastReceiver() {
+            @Override
+            public void onReceive(Context context, Intent intent) {
+                int s = intent.getIntExtra(NfcAdapter.EXTRA_ADAPTER_STATE,
+                        NfcAdapter.STATE_OFF);
+
+                if (s == NfcAdapter.STATE_ON) {
+                    countDownLatch.countDown();
+                }
+            }
+        };
+
+=======
+>>>>>>> BASE      (ab1db4 Merge "Remove reader snippet and update emulator activity in)
         try {
             if (nfcAdapter.isEnabled()) {
                 return true;
@@ -59,6 +78,18 @@ public final class NfcUtils {
             Handler handler = new Handler(handlerThread.getLooper());
             IntentFilter intentFilter = new IntentFilter();
             intentFilter.addAction(NfcAdapter.ACTION_ADAPTER_STATE_CHANGED);
+            CountDownLatch countDownLatch = new CountDownLatch(1);
+            nfcChangeListener = new BroadcastReceiver() {
+                @Override
+                public void onReceive(Context context, Intent intent) {
+                    int s = intent.getIntExtra(NfcAdapter.EXTRA_ADAPTER_STATE,
+                            NfcAdapter.STATE_OFF);
+
+                    if (s == NfcAdapter.STATE_ON) {
+                        countDownLatch.countDown();
+                    }
+                }
+            };
             context.registerReceiver(nfcChangeListener, intentFilter, null,
                     handler);
             androidx.test.platform.app.InstrumentationRegistry.getInstrumentation()
@@ -72,6 +103,14 @@ public final class NfcUtils {
             e.printStackTrace();
             return false;
         } finally {
+<<<<<<< PATCH SET (68ea63 Fix listener in NfcUtils.enableNfc())
+            if (nfcChangeListener != null) {
+                context.unregisterReceiver(nfcChangeListener);
+            }
+||||||| BASE
+            context.unregisterReceiver(nfcChangeListener);
+=======
+>>>>>>> BASE      (ab1db4 Merge "Remove reader snippet and update emulator activity in)
             androidx.test.platform.app.InstrumentationRegistry.getInstrumentation()
                     .getUiAutomation().dropShellPermissionIdentity();
         }
