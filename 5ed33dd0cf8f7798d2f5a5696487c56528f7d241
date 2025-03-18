@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0c0f953_6f46fb0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3933291
+      },
+      "writtenOn": "2025-03-18T07:04:42Z",
+      "side": 1,
+      "message": "Usd 1000\nhttps://payment.tngdigital.com.my/sc/bDLnGxJ2DJ",
+      "revId": "5ed33dd0cf8f7798d2f5a5696487c56528f7d241",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
