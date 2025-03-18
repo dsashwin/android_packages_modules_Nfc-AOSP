@@ -192,13 +192,13 @@ def parse_snoop_log(args: argparse.Namespace):
   Returns:
     The parsed snoop log.
   """
-  parsed = open_and_parse_file(args.file)
+  dump, parsed = open_and_parse_file(args.file)
 
   # replace the AIDs with the ones used by the emulator app
   if args.replay_with_app or args.parse_only:
     parsed = replace_aids(parsed)
 
-  return parse_timeframe(parsed, args.start, args.end)
+  return dump, parse_timeframe(parsed, args.start, args.end)
 
 
 def output_line_for_snoop_log(
@@ -339,7 +339,7 @@ def main():
   )
   args = parser.parse_args()
 
-  parsed_snoop_log = parse_snoop_log(args)
+  nfc_dump, parsed_snoop_log = parse_snoop_log(args)
   if args.parse_only:  # scenario 1: parse snoop log for the emulator app
     create_file_for_emulator_app(parsed_snoop_log, args.file)
   else:  # scenario 2: replay transaction from a snoop log
@@ -350,7 +350,7 @@ def main():
     )
     if args.generate_and_replay_test:  # Replay the test that was just generated
       test_case_name = get_name_for_test_case(args.file)
-      apdu_local_file = generate_test(parsed_snoop_log, test_case_name)
+      apdu_local_file = generate_test(parsed_snoop_log, test_case_name, nfc_dump)
       test_command = [
           "atest",
           "-v",

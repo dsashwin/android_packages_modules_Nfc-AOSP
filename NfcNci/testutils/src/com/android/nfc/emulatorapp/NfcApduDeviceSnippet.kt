@@ -18,12 +18,42 @@ package com.android.nfc.emulatorapp
 
 import android.app.Instrumentation
 import android.content.Intent
+import android.nfc.NfcAdapter
 import androidx.test.platform.app.InstrumentationRegistry
 import com.android.nfc.utils.NfcSnippet
-import com.google.android.mobly.snippet.rpc.Rpc;
+import com.google.android.mobly.snippet.rpc.Rpc
+
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.Executors
+import java.util.concurrent.TimeUnit
 
 class NfcApduDeviceSnippet : NfcSnippet() {
   private lateinit var mActivity: MainActivity
+  private val mContext = InstrumentationRegistry.getInstrumentation().getContext()
+
+  @Rpc(description = "Checks if observe mode is supported on device")
+  fun isObserveModeSupported(): Boolean {
+    val nfcAdapter = NfcAdapter.getDefaultAdapter(mContext)
+    return nfcAdapter.isObserveModeSupported()
+  }
+
+  @Rpc(description = "Checks if secure NFC is supported on device")
+  fun isSecureNfcSupported(): Boolean {
+    val nfcAdapter = NfcAdapter.getDefaultAdapter(mContext)
+    return nfcAdapter.isSecureNfcSupported()
+  }
+
+  @Rpc(description = "Checks if reader option is supported on device")
+  fun isReaderOptionSupported(): Boolean {
+    val nfcAdapter = NfcAdapter.getDefaultAdapter(mContext)
+    return nfcAdapter.isReaderOptionSupported()
+  }
+
+  @Rpc(description = "Checks if controller always on is supported on device")
+  fun isControllerAlwaysOnSupported(): Boolean {
+    val nfcAdapter = NfcAdapter.getDefaultAdapter(mContext)
+    return nfcAdapter.isControllerAlwaysOnSupported()
+  }
 
   @Rpc(description = "Start Main Activity")
   fun startMainActivity(json: String) {
@@ -40,5 +70,50 @@ class NfcApduDeviceSnippet : NfcSnippet() {
   @Rpc(description = "Close activity")
   fun closeActivity() {
     mActivity.finish()
+  }
+
+  @Rpc(description = "Call to set reader option")
+  fun setReaderOption(enable: Boolean) {
+    val nfcAdapter = NfcAdapter.getDefaultAdapter(mContext)
+    val result = nfcAdapter.enableReaderOption(enable)
+    if (!result) {
+      throw IllegalStateException("Could not set reader option")
+    }
+  }
+
+  @Rpc(description = "Call to set NFC controller always on feature")
+  fun setControllerAlwaysOn(value: Boolean) {
+    val nfcAdapter = NfcAdapter.getDefaultAdapter(mContext)
+    val countDownLatch = CountDownLatch(1)
+    val listener = NfcControllerAlwaysOnListener(countDownLatch)
+    nfcAdapter.registerControllerAlwaysOnListener(Executors.newSingleThreadExecutor(), listener)
+    nfcAdapter.setControllerAlwaysOn(value)
+    countDownLatch.await(5, TimeUnit.SECONDS)
+    nfcAdapter.unregisterControllerAlwaysOnListener(listener)
+  }
+
+  @Rpc(description = "Call to set observe mode")
+  fun setObserveMode(enabled: Boolean) {
+    val nfcAdapter = NfcAdapter.getDefaultAdapter(mContext)
+    val result = nfcAdapter.setObserveModeEnabled(enabled)
+    if (!result) {
+      throw IllegalStateException("Could not set observe mode")
+    }
+  }
+
+  @Rpc(description = "Call to set secure NFC")
+  fun setSecureNfc(enabled: Boolean) {
+    val nfcAdapter = NfcAdapter.getDefaultAdapter(mContext)
+    val result = nfcAdapter.enableSecureNfc(enabled)
+    if (!result) {
+      throw IllegalStateException("Could not set secure NFC")
+    }
+  }
+
+  class NfcControllerAlwaysOnListener(private val countDownLatch: CountDownLatch)
+    : NfcAdapter.ControllerAlwaysOnListener {
+    override fun onControllerAlwaysOnChanged(isEnabled: Boolean) {
+      countDownLatch.countDown()
+    }
   }
 }

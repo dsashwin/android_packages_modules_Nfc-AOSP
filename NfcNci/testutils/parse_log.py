@@ -69,6 +69,14 @@ AID_START_BYTES = bytes.fromhex("00A40400")
 SELECT_AID_FIRST = bytes.fromhex("00A4040008A000000151000000")
 SELECT_AID_SECOND = bytes.fromhex("00A4040008A000000003000000")
 
+# parsing device information from NFC dump section
+DUMP_HEADER = "DUMP OF SERVICE nfc:"
+SCREEN_STATE_HEADING = "mScreenState="
+SECURE_NFC_HEADING = "mIsSecureNfcEnabled"
+READER_OPTION_HEADING = "mIsReaderOptionEnabled"
+ALWAYS_ON_HEADING = "mIsAlwaysOnSupported"
+OBSERVE_MODE_SUPPORTED_HEADING = "mIsObserveModeSupported"
+OBSERVE_MODE_ENABLED_HEADING = "mIsObserveModeEnabled"
 
 class NfcType(enum.Enum):
   NFC_A = 0
@@ -104,6 +112,16 @@ class FullApduEntry:
   command: list[bytes] = dataclasses.field(default_factory=lambda: [])
   response: list[bytes] = dataclasses.field(default_factory=lambda: [])
   error: str | None = None
+
+
+@dataclasses.dataclass
+class DumpNfcInfo:
+  is_screen_on: bool = False
+  is_secure_nfc_enabled: bool = False
+  is_reader_option_enabled: bool = False
+  is_always_on_supported: bool = False
+  is_observe_mode_supported: bool = False
+  is_observe_mode_enabled: bool = False
 
 
 def replace_aids(
@@ -234,7 +252,7 @@ def parse_file(data: bytes) -> list[PollingLoopEntry | PartialApduEntry]:
 
 def open_and_parse_file(
     file_path: str,
-) -> list[PollingLoopEntry | FullApduEntry]:
+):
   """Opens the file that contains the unparsed snoop log and parses it.
 
   Args:
@@ -246,19 +264,65 @@ def open_and_parse_file(
   Raises:
     RuntimeError: If the file cannot be found.
   """
-  snoop_file = open_read_file(file_path)
-  str_data = ""
-  found_log = False
-  while line := snoop_file.readline():
-    if not found_log and SNOOP_LOG_START in line:
-      found_log = True
-    elif found_log:
+  raw_bug_report = open_read_file(file_path)
+  found_snoop_log = False
+  found_dump = False
+  snoop_data = ""
+  dump_data = list()
+  while line := raw_bug_report.readline():
+    if not found_dump and DUMP_HEADER in line:
+      found_dump = True
+    elif found_dump:
+      if line == "\n":
+        found_dump = False
+      else:
+        dump_data.append(line)
+
+    if not found_snoop_log and SNOOP_LOG_START in line:
+      found_snoop_log = True
+    elif found_snoop_log:
       if SNOOP_LOG_END in line:
         break
-      str_data += line
-  snoop_bytes = inflate(base64.b64decode(str_data))
-  parsed = parse_file(snoop_bytes)
-  return standardize_log(parsed)
+      snoop_data += line
+
+  # parse snoop log data
+  snoop_bytes = inflate(base64.b64decode(snoop_data))
+  parsed_snoop_log = parse_file(snoop_bytes)
+
+  # parse dump data
+  dump_nfc_info = parse_dump_data(dump_data)
+
+  return dump_nfc_info, standardize_log(parsed_snoop_log)
+
+
+def parse_dump_data(data: list[str]) -> DumpNfcInfo:
+  dump_nfc_info = DumpNfcInfo()
+  for entry in data:
+    if entry.startswith(SCREEN_STATE_HEADING):
+      if "ON_" in entry:
+        dump_nfc_info.is_screen_on = True
+      continue
+    if entry.startswith(SECURE_NFC_HEADING):
+      if "true" in entry:
+        dump_nfc_info.is_secure_nfc_enabled = True
+      continue
+    if entry.startswith(READER_OPTION_HEADING):
+      if "true" in entry:
+        dump_nfc_info.is_reader_option_enabled = True
+      continue
+    if entry.startswith(ALWAYS_ON_HEADING):
+      if "true" in entry:
+        dump_nfc_info.is_always_on_supported = True
+      continue
+    if entry.startswith(OBSERVE_MODE_SUPPORTED_HEADING):
+      if "true" in entry:
+        dump_nfc_info.is_observe_mode_supported = True
+      continue
+    if entry.startswith(OBSERVE_MODE_ENABLED_HEADING):
+      if "true" in entry:
+        dump_nfc_info.is_observe_mode_enabled = True
+      continue
+  return dump_nfc_info
 
 
 def find_apdu_transactions(data: bytes, ts: int) -> list[PartialApduEntry]:

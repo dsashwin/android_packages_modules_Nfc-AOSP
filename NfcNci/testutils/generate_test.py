@@ -20,13 +20,13 @@ import json
 import math
 import os
 
-from parse_log import FullApduEntry, NfcType, PollingLoopEntry
+from parse_log import FullApduEntry, NfcType, PollingLoopEntry, DumpNfcInfo
 
 INDENT_SIZE = 4
 
 
 def generate_test(
-    log: list[FullApduEntry | PollingLoopEntry], name: str
+    log: list[FullApduEntry | PollingLoopEntry], name: str, nfc_dump: DumpNfcInfo
 ) -> str:
   """Generates a Python test case from a snoop log parsed by the replay tool.
 
@@ -54,7 +54,7 @@ def generate_test(
   file.write(create_imports())
   file.write(create_polling_loop_methods())
   file.write(create_apdu_exchange_method())
-  file.write(create_setup())
+  file.write(create_setup(nfc_dump))
   file.write(create_test_opening(name))
 
   last_timestamp = log[0].ts
@@ -325,7 +325,7 @@ def create_apdu_exchange_method():
   return s
 
 
-def create_setup():
+def create_setup(nfc_dump: DumpNfcInfo):
   """Creates methods to prepare the PN532 reader and emulator before the test.
 
   This involves checking to ensure that the raeder and emulator are both
@@ -361,6 +361,38 @@ def create_setup():
   )
   s += create_line("self.reader = pn532.PN532(pn532_serial_path)", indent=2)
   s += create_line("self.reader.mute()", indent=2)
+  s += create_line()
+
+  if nfc_dump.is_screen_on:
+    s += create_line("self.emulator.nfc_emulator.turnScreenOn()", indent=2)
+  else:
+    s += create_line("self.emulator.nfc_emulator.turnScreenOff()", indent=2)
+
+  s += create_line("if self.emulator.nfc_emulator.isSecureNfcSupported():", indent=2)
+  if nfc_dump.is_secure_nfc_enabled:
+    s += create_line("self.emulator.nfc_emulator.setSecureNfc(True)", indent=3)
+  else:
+    s += create_line("self.emulator.nfc_emulator.setSecureNfc(False)", indent=3)
+
+  s += create_line("if self.emulator.nfc_emulator.isReaderOptionSupported():", indent=2)
+  if nfc_dump.is_reader_option_enabled:
+    s += create_line("self.emulator.nfc_emulator.setReaderOption(True)", indent=3)
+  else:
+    s += create_line("self.emulator.nfc_emulator.setReaderOption(False)", indent=3)
+
+  s += create_line("if self.emulator.nfc_emulator.isControllerAlwaysOnSupported():", indent=2)
+  if nfc_dump.is_always_on_supported:
+    s += create_line("self.emulator.nfc_emulator.setControllerAlwaysOn(True)", indent=3)
+  else:
+    s += create_line("self.emulator.nfc_emulator.setControllerAlwaysOn(False)", indent=3)
+
+  if nfc_dump.is_observe_mode_supported:
+    s += create_line("if self.emulator.nfc_emulator.isObserveModeSupported():", indent=2)
+    if nfc_dump.is_observe_mode_enabled:
+      s += create_line("self.emulator.nfc_emulator.setObserveMode(True)", indent=3)
+    else:
+      s += create_line("self.emulator.nfc_emulator.setObserveMode(False)", indent=3)
+
   s += create_line()
   return s
 
