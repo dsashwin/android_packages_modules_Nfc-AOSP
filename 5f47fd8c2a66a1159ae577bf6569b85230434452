@@ -125,6 +125,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56b10731_ae0e13e4",
+        "filename": "tests/cts/tests/src/android/nfc/cts/CardEmulationTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1978537
+      },
+      "writtenOn": "2025-03-18T17:38:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a698fafb_e614ec37",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 34
+      },
+      "revId": "5f47fd8c2a66a1159ae577bf6569b85230434452",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6123af37_e4aa338c",
@@ -215,6 +239,30 @@
       "side": 1,
       "message": "The intent is to ensure that the NFC stack is in a good state when the test completes as well so we don\u0027t have test cross talk for other modules. Also, if we get into an unrecoverable state it would be better for the test that is responsible for that to fail than the test that happens to follow it.",
       "parentUuid": "6123af37_e4aa338c",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 146,
+        "endChar": 66
+      },
+      "revId": "5f47fd8c2a66a1159ae577bf6569b85230434452",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a328578_636bdd36",
+        "filename": "tests/cts/tests/src/android/nfc/cts/CardEmulationTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1978537
+      },
+      "writtenOn": "2025-03-18T17:38:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aba643f4_3e9b2456",
       "range": {
         "startLine": 144,
         "startChar": 0,
