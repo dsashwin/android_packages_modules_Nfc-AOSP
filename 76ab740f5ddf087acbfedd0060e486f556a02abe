@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "506b5f10_5e1acf22",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-03-18T17:31:11Z",
+      "side": 1,
+      "message": "Let\u0027s wait for aosp/3549379 to merge and circle back on whether this is also needed. I don\u0027t especially feel this is really useful.",
+      "revId": "76ab740f5ddf087acbfedd0060e486f556a02abe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
