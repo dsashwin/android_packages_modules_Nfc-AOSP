@@ -16,6 +16,23 @@
       "message": "Unless you\u0027re seeing something else, the issue I\u0027m seeing is being triggered by disabling the NFC adapter, not the firmware tests.",
       "revId": "02749657ea8b43691e8b478b331970e0ad010af1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "625b229b_feffc27b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1986287
+      },
+      "writtenOn": "2025-03-18T20:25:43Z",
+      "side": 1,
+      "message": "Ok, I\u0027m wrong. It looks like these tests are the culpret. Skipping them causes the suite to execute",
+      "revId": "02749657ea8b43691e8b478b331970e0ad010af1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
