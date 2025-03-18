@@ -98,6 +98,30 @@
       },
       "revId": "efea3ca80ef329e94e47c7345280a278170b44c4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c32c9889_862a0e4a",
+        "filename": "tests/cts/tests/src/android/nfc/cts/NfcUtils.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1978537
+      },
+      "writtenOn": "2025-03-18T20:28:42Z",
+      "side": 1,
+      "message": "This is on Cuttlefish I don\u0027t think its broken, just slow.",
+      "parentUuid": "b9babc9e_f8c25749",
+      "range": {
+        "startLine": 124,
+        "startChar": 56,
+        "endLine": 124,
+        "endChar": 76
+      },
+      "revId": "efea3ca80ef329e94e47c7345280a278170b44c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
