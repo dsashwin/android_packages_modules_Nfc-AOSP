@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5f2802f_a78d964d",
+        "filename": "NfcNci/nci/jni/NativeNfcManager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 915,
+      "author": {
+        "id": 1328430
+      },
+      "writtenOn": "2025-03-19T09:15:06Z",
+      "side": 1,
+      "message": "In this flow, release waiting mutex should be added as well like gNfaVsCommand etc?",
+      "fixSuggestions": [
+        {
+          "fixId": "9a757fbd_9f8f37d6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "NfcNci/nci/jni/NativeNfcManager.cpp",
+              "range": {
+                "startLine": 916,
+                "startChar": 0,
+                "endLine": 916,
+                "endChar": 0
+              },
+              "replacement": "      nativeNfcTag_abortWaits();\n      NfcTag::getInstance().abort();\n      sAbortConnlessWait \u003d true;\n"
+            },
+            {
+              "path": "NfcNci/nci/jni/NativeNfcManager.cpp",
+              "range": {
+                "startLine": 979,
+                "startChar": 0,
+                "endLine": 982,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "39082d74df3c74b84aa4b7d3ea5218517305ca18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bc536ca_e1ab3d53",
+        "filename": "NfcNci/nci/jni/NativeNfcManager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2003,
+      "author": {
+        "id": 1328430
+      },
+      "writtenOn": "2025-03-19T09:15:06Z",
+      "side": 1,
+      "message": "how about sNfaEnableEvent and sNfaDisableEvent?",
+      "fixSuggestions": [
+        {
+          "fixId": "10938e41_fb317677",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "NfcNci/nci/jni/NativeNfcManager.cpp",
+              "range": {
+                "startLine": 2004,
+                "startChar": 0,
+                "endLine": 2004,
+                "endChar": 0
+              },
+              "replacement": "  {\n    SyncEventGuard guard(sNfaEnableEvent);\n    sNfaEnableEvent.notifyOne();\n  }\n  {\n    SyncEventGuard guard(sNfaDisableEvent);\n    sNfaDisableEvent.notifyOne();\n  }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "39082d74df3c74b84aa4b7d3ea5218517305ca18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
