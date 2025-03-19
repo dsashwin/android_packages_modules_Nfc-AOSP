@@ -1,0 +1,65 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0953c6b5_dcca69fb",
+        "filename": "libnfc-nci/src/nfa/ee/nfa_ee_act.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2726,
+      "author": {
+        "id": 1306902
+      },
+      "writtenOn": "2025-03-19T11:51:07Z",
+      "side": 1,
+      "message": "Could you move the change from aosp/3533849 to here?",
+      "range": {
+        "startLine": 2726,
+        "startChar": 10,
+        "endLine": 2726,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "53956eed_3b4dcb51",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "libnfc-nci/src/nfa/ee/nfa_ee_act.cc",
+              "range": {
+                "startLine": 2701,
+                "startChar": 0,
+                "endLine": 2701,
+                "endChar": 0
+              },
+              "replacement": "    if (p_cbk-\u003einfo[xx].tech_n_mode \u003d\u003d NFC_DISCOVERY_TYPE_LISTEN_A) {\n      listen_cnt++;\n      p_cb-\u003ela_protocol \u003d p_cbk-\u003einfo[xx].protocol;\n    } else if (p_cbk-\u003einfo[xx].tech_n_mode \u003d\u003d NFC_DISCOVERY_TYPE_LISTEN_B) {\n      listen_cnt++;\n      p_cb-\u003elb_protocol \u003d p_cbk-\u003einfo[xx].protocol;\n    } else if (p_cbk-\u003einfo[xx].tech_n_mode \u003d\u003d NFC_DISCOVERY_TYPE_LISTEN_F) {\n      listen_cnt++;\n      p_cb-\u003elf_protocol \u003d p_cbk-\u003einfo[xx].protocol;\n    } else if (p_cbk-\u003einfo[xx].tech_n_mode \u003d\u003d\n               NFC_DISCOVERY_TYPE_LISTEN_B_PRIME) {\n      p_cb-\u003elbp_protocol \u003d p_cbk-\u003einfo[xx].protocol;\n    }\n"
+            },
+            {
+              "path": "libnfc-nci/src/nfa/ee/nfa_ee_act.cc",
+              "range": {
+                "startLine": 2708,
+                "startChar": 0,
+                "endLine": 2721,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "libnfc-nci/src/nfa/ee/nfa_ee_act.cc",
+              "range": {
+                "startLine": 2737,
+                "startChar": 0,
+                "endLine": 2750,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "f087bcf385c8c26d0321d81d5fc4162048d74460",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
