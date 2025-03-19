@@ -173,6 +173,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a16cc09_6b670d50",
+        "filename": "NfcNci/testutils/src/com/android/nfc/service/HceFService.java",
+        "patchSetId": 15
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1966795
+      },
+      "writtenOn": "2025-03-19T15:40:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14875a93_0a688f5a",
+      "revId": "9afe2d81025f096261c284825efdafa6447defa7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12495552_dcdc0ee1",
