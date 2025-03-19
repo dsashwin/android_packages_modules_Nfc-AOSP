@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b668f60_28e1bdc6",
+        "filename": "libnfc-nci/src/nfa/ee/nfa_ee_act.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2731,
+      "author": {
+        "id": 1306902
+      },
+      "writtenOn": "2025-03-19T11:52:26Z",
+      "side": 1,
+      "message": "Could you move this change to aosp/3533850 ?\n\nAnd could you remove the log for \u0027do nothing\u0027 ?",
+      "range": {
+        "startLine": 2722,
+        "startChar": 0,
+        "endLine": 2731,
+        "endChar": 7
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "94630831_7ddfec48",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "libnfc-nci/src/nfa/ee/nfa_ee_act.cc",
+              "range": {
+                "startLine": 2722,
+                "startChar": 0,
+                "endLine": 2732,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "0554b2437c803f8908d1a9e620b7dfe57c7bd99f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
