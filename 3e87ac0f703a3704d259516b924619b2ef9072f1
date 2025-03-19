@@ -40,6 +40,30 @@
       ],
       "revId": "3e87ac0f703a3704d259516b924619b2ef9072f1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95505cd4_6275dcc1",
+        "filename": "libnfc-nci/src/nfc/nfc/nfc_ncif.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1756,
+      "author": {
+        "id": 1153044
+      },
+      "writtenOn": "2025-03-19T14:14:24Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f4bd786a_247174bf",
+      "range": {
+        "startLine": 1756,
+        "startChar": 11,
+        "endLine": 1756,
+        "endChar": 54
+      },
+      "revId": "3e87ac0f703a3704d259516b924619b2ef9072f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
