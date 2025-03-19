@@ -74,7 +74,7 @@ public class NfcWatchdog extends BroadcastReceiver {
     }
 
     void killNfcProcess() {
-        Log.wtf(TAG, "killNfcProcess");
+        Log.wtf(TAG, "Killing nfc process.");
         Process.killProcess(Process.myPid());
     }
 
