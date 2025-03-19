@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "800e021d_d2dadf0f",
+        "filename": "NfcNci/src/com/android/nfc/cardemulation/HostEmulationManager.java",
+        "patchSetId": 31
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-03-19T19:37:51Z",
+      "side": 1,
+      "message": "There are cases where the same polling frames are not seen in every loop, it\u0027s not easy to handle that. Can you atleast document that this assumes that the same frames are seen in every loop, otherwise this logic breaks.",
+      "range": {
+        "startLine": 623,
+        "startChar": 0,
+        "endLine": 624,
+        "endChar": 92
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8b55c1af_db3b962b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "NfcNci/src/com/android/nfc/cardemulation/HostEmulationManager.java",
+              "range": {
+                "startLine": 623,
+                "startChar": 0,
+                "endLine": 623,
+                "endChar": 0
+              },
+              "replacement": "                            // This assumes that the same frames are seen in every loop.\n                            // If the frames are not seen in every loop, it\u0027s not easy to handle that.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "774a684c46c3826b3955b608107c89c38a6368de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bec5ff6_d5e3a583",
+        "filename": "NfcNci/testutils/src/com/android/nfc/emulator/ExitFrameEmulatorActivity.java",
+        "patchSetId": 31
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-03-19T19:37:51Z",
+      "side": 1,
+      "message": "Since these are internal tests at the moment, it\u0027s ok to use @hide APIs. But, if we plan to make this part of CTS next year, we need to make this a formal API.",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 9
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "00305220_fa1f1726",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "NfcNci/testutils/src/com/android/nfc/emulator/ExitFrameEmulatorActivity.java",
+              "range": {
+                "startLine": 20,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "NfcNci/testutils/src/com/android/nfc/emulator/ExitFrameEmulatorActivity.java",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 40,
+                "endChar": 0
+              },
+              "replacement": "        public void onObserveModeDisabledInFirmware(byte[] exitFrame) {\n"
+            },
+            {
+              "path": "NfcNci/testutils/src/com/android/nfc/emulator/ExitFrameEmulatorActivity.java",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "                mReceivedExitFrame \u003d HexFormat.of().formatHex(exitFrame);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "774a684c46c3826b3955b608107c89c38a6368de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
