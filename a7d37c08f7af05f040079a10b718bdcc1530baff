@@ -40,6 +40,30 @@
       ],
       "revId": "a7d37c08f7af05f040079a10b718bdcc1530baff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e4b1dab_bc8add2e",
+        "filename": "libnfc-nci/src/nfc/nfc/nfc_ncif.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1690,
+      "author": {
+        "id": 1153044
+      },
+      "writtenOn": "2025-03-19T14:03:05Z",
+      "side": 1,
+      "message": "According to NCI specification:\nsection 8.2.2.2: When the NFCC receives SENSF_RES Response(s) from the Remote NFC Endpoint (s), the NFCC SHALL populate the corresponding parameters of a RF_T3T_POLLING_NTF and send it to the DH with its Status set to STATUS_OK. If no valid response is received, the NFCC SHALL send a RF_T3T_POLLING_NTF with its Status set to STATUS_FAILED and containing no other Payload Fields.\nWe can set status \u003d STATUS_FAILED, but the check on the length should stay as in the patch.",
+      "parentUuid": "23b20cdf_0206c1e8",
+      "range": {
+        "startLine": 1690,
+        "startChar": 4,
+        "endLine": 1690,
+        "endChar": 16
+      },
+      "revId": "a7d37c08f7af05f040079a10b718bdcc1530baff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
