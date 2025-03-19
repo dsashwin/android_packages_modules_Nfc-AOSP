@@ -82,7 +82,7 @@ static const tNFA_SYS_REG nfa_hci_sys_reg = {
 **
 *******************************************************************************/
 void nfa_hci_ee_info_cback(tNFA_EE_DISC_STS status) {
-  LOG(VERBOSE) << StringPrintf("%s: status=%d", __func__, status);
+  LOG(VERBOSE) << StringPrintf("%d", status);
 
   switch (status) {
     case NFA_EE_DISC_STS_ON:
@@ -234,9 +234,8 @@ bool nfa_hci_is_valid_cfg(void) {
                       &nfa_hci_cb.cfg.reg_app_names[yy][0],
                       strlen(nfa_hci_cb.cfg.reg_app_names[xx])))) {
           /* Two app cannot have the same name , NVRAM is corrupted */
-          LOG(VERBOSE) << StringPrintf("%s: (%s)  Reusing=%u", __func__,
-                                       &nfa_hci_cb.cfg.reg_app_names[xx][0],
-                                       xx);
+          LOG(VERBOSE) << StringPrintf("nfa_hci_is_valid_cfg (%s)  Reusing: %u",
+                                     &nfa_hci_cb.cfg.reg_app_names[xx][0], xx);
           return false;
         }
       }
@@ -262,15 +261,16 @@ bool nfa_hci_is_valid_cfg(void) {
         if ((nfa_hci_cb.cfg.dyn_gates[yy].gate_id != 0) &&
             (nfa_hci_cb.cfg.dyn_gates[xx].gate_id ==
              nfa_hci_cb.cfg.dyn_gates[yy].gate_id)) {
-          LOG(VERBOSE) << StringPrintf("%s:  Reusing=%u", __func__,
-                                       nfa_hci_cb.cfg.dyn_gates[xx].gate_id);
+          LOG(VERBOSE) << StringPrintf("nfa_hci_is_valid_cfg  Reusing: %u",
+                                     nfa_hci_cb.cfg.dyn_gates[xx].gate_id);
           return false;
         }
       }
       if ((nfa_hci_cb.cfg.dyn_gates[xx].gate_owner & (~NFA_HANDLE_GROUP_HCI)) >=
           NFA_HCI_MAX_APP_CB) {
-        LOG(VERBOSE) << StringPrintf("%s:  Invalid Gate owner=%u", __func__,
-                                     nfa_hci_cb.cfg.dyn_gates[xx].gate_owner);
+        LOG(VERBOSE) << StringPrintf(
+            "nfa_hci_is_valid_cfg  Invalid Gate owner: %u",
+            nfa_hci_cb.cfg.dyn_gates[xx].gate_owner);
         return false;
       }
       if (!((nfa_hci_cb.cfg.dyn_gates[xx].gate_id ==
@@ -284,8 +284,9 @@ bool nfa_hci_is_valid_cfg(void) {
           if (nfa_hci_cb.cfg.dyn_gates[xx].gate_owner == reg_app[zz]) break;
         }
         if (zz == app_count) {
-          LOG(VERBOSE) << StringPrintf("%s:  Invalid Gate owner=%u", __func__,
-                                       nfa_hci_cb.cfg.dyn_gates[xx].gate_owner);
+          LOG(VERBOSE) << StringPrintf(
+              "nfa_hci_is_valid_cfg  Invalid Gate owner: %u",
+              nfa_hci_cb.cfg.dyn_gates[xx].gate_owner);
           return false;
         }
       }
@@ -350,8 +351,8 @@ bool nfa_hci_is_valid_cfg(void) {
         if ((nfa_hci_cb.cfg.dyn_pipes[yy].pipe_id != 0) &&
             (nfa_hci_cb.cfg.dyn_pipes[xx].pipe_id ==
              nfa_hci_cb.cfg.dyn_pipes[yy].pipe_id)) {
-          LOG(VERBOSE) << StringPrintf("%s:  Reusing=%u", __func__,
-                                       nfa_hci_cb.cfg.dyn_pipes[xx].pipe_id);
+          LOG(VERBOSE) << StringPrintf("nfa_hci_is_valid_cfg  Reusing: %u",
+                                     nfa_hci_cb.cfg.dyn_pipes[xx].pipe_id);
           return false;
         }
       }
@@ -360,8 +361,8 @@ bool nfa_hci_is_valid_cfg(void) {
         if (nfa_hci_cb.cfg.dyn_pipes[xx].local_gate == valid_gate[zz]) break;
       }
       if (zz == gate_count) {
-        LOG(VERBOSE) << StringPrintf("%s:  Invalid Gate=%u", __func__,
-                                     nfa_hci_cb.cfg.dyn_pipes[xx].local_gate);
+        LOG(VERBOSE) << StringPrintf("nfa_hci_is_valid_cfg  Invalid Gate: %u",
+                                   nfa_hci_cb.cfg.dyn_pipes[xx].local_gate);
         return false;
       }
     }
@@ -422,8 +423,7 @@ void nfa_hci_restore_default_config(uint8_t* p_session_id) {
 **
 *******************************************************************************/
 void nfa_hci_proc_nfcc_power_mode(uint8_t nfcc_power_mode) {
-  LOG(VERBOSE) << StringPrintf("%s: nfcc_power_mode=%d", __func__,
-                               nfcc_power_mode);
+  LOG(VERBOSE) << StringPrintf("nfcc_power_mode=%d", nfcc_power_mode);
 
   /* if NFCC power mode is change to full power */
   if (nfcc_power_mode == NFA_DM_PWR_MODE_FULL) {
@@ -440,7 +440,7 @@ void nfa_hci_proc_nfcc_power_mode(uint8_t nfcc_power_mode) {
       nfa_hci_cb.num_ee_dis_req_ntf = 0;
       nfa_hci_cb.num_hot_plug_evts = 0;
     } else {
-      LOG(ERROR) << StringPrintf("%s: Cannot restore now", __func__);
+      LOG(ERROR) << StringPrintf("Cannot restore now");
       nfa_sys_cback_notify_nfcc_power_mode_proc_complete(NFA_ID_HCI);
     }
   } else {
@@ -502,7 +502,7 @@ void nfa_hci_dh_startup_complete(void) {
 void nfa_hci_startup_complete(tNFA_STATUS status) {
   tNFA_HCI_EVT_DATA evt_data;
 
-  LOG(VERBOSE) << StringPrintf("%s: status=%u", __func__, status);
+  LOG(VERBOSE) << StringPrintf("Status: %u", status);
 
   nfa_sys_stop_timer(&nfa_hci_cb.timer);
 
@@ -537,8 +537,7 @@ void nfa_hci_enable_one_nfcee(void) {
   uint8_t xx;
   uint8_t nfceeid = 0;
 
-  LOG(VERBOSE) << StringPrintf("%s: num_nfcee=%d", __func__,
-                               nfa_hci_cb.num_nfcee);
+  LOG(VERBOSE) << StringPrintf("%d", nfa_hci_cb.num_nfcee);
 
   for (xx = 0; xx < nfa_hci_cb.num_nfcee; xx++) {
     nfceeid = nfa_hci_cb.ee_info[xx].ee_handle & ~NFA_HANDLE_GROUP_EE;
@@ -612,9 +611,8 @@ void nfa_hci_startup(void) {
           else {
             nfa_hci_cb.hci_state = NFA_HCI_STATE_DISABLED;
             LOG(ERROR) << StringPrintf(
-                "%s: Failed to Create Logical connection. HCI "
-                "Initialization/Restore failed",
-                __func__);
+                "nfa_hci_startup - Failed to Create Logical connection. HCI "
+                "Initialization/Restore failed");
             nfa_hci_startup_complete(NFA_STATUS_FAILED);
           }
         }
@@ -622,9 +620,8 @@ void nfa_hci_startup(void) {
       }
       if (!found) {
         LOG(ERROR) << StringPrintf(
-            "%s: HCI ACCESS Interface not discovered. HCI "
-            "Initialization/Restore failed",
-            __func__);
+            "nfa_hci_startup - HCI ACCESS Interface not discovered. HCI "
+            "Initialization/Restore failed");
         nfa_hci_startup_complete(NFA_STATUS_FAILED);
       }
     }
@@ -699,8 +696,8 @@ static void nfa_hci_conn_cback(uint8_t conn_id, tNFC_CONN_EVT event,
   uint16_t pkt_len;
   const uint8_t MAX_BUFF_SIZE = 100;
   char buff[MAX_BUFF_SIZE];
-  LOG(VERBOSE) << StringPrintf("%s: State=%u  Cmd=%u", __func__,
-                               nfa_hci_cb.hci_state, event);
+  LOG(VERBOSE) << StringPrintf("%s State: %u  Cmd: %u", __func__,
+                             nfa_hci_cb.hci_state, event);
   if (event == NFC_CONN_CREATE_CEVT) {
     nfa_hci_cb.conn_id = conn_id;
     nfa_hci_cb.buff_size = p_data->conn_create.buff_size;
@@ -741,8 +738,8 @@ static void nfa_hci_conn_cback(uint8_t conn_id, tNFC_CONN_EVT event,
   pkt_len = p_pkt->len;
 
   if (pkt_len < 1) {
-    LOG(ERROR) << StringPrintf(
-        "%s: Insufficient packet length! Dropping %u bytes", __func__, pkt_len);
+    LOG(ERROR) << StringPrintf("Insufficient packet length! Dropping :%u bytes",
+                               pkt_len);
     /* release GKI buffer */
     GKI_freebuf(p_pkt);
     return;
@@ -755,8 +752,7 @@ static void nfa_hci_conn_cback(uint8_t conn_id, tNFC_CONN_EVT event,
   if (nfa_hci_cb.assembling == false) {
     if (pkt_len < 1) {
       LOG(ERROR) << StringPrintf(
-          "%s: Insufficient packet length! Dropping %u bytes", __func__,
-          pkt_len);
+          "Insufficient packet length! Dropping :%u bytes", pkt_len);
       /* release GKI buffer */
       GKI_freebuf(p_pkt);
       return;
@@ -785,9 +781,9 @@ static void nfa_hci_conn_cback(uint8_t conn_id, tNFC_CONN_EVT event,
       /* If Reassembly failed because of insufficient buffer, just drop the new
        * segmented packets */
       LOG(ERROR) << StringPrintf(
-          "%s: Insufficient buffer to Reassemble HCP "
-          "packet! Dropping %u bytes",
-          __func__, pkt_len);
+          "Insufficient buffer to Reassemble HCP "
+          "packet! Dropping :%u bytes",
+          pkt_len);
     } else {
       /* Reassemble the packet */
       nfa_hci_assemble_msg(p, pkt_len);
@@ -802,7 +798,7 @@ static void nfa_hci_conn_cback(uint8_t conn_id, tNFC_CONN_EVT event,
   }
 
   LOG(VERBOSE) << StringPrintf(
-      "%s: Recvd data pipe=%d  %s  chain=%d  assmbl=%d  len=%d", __func__,
+      "nfa_hci_conn_cback Recvd data pipe:%d  %s  chain:%d  assmbl:%d  len:%d",
       (uint8_t)pipe,
       nfa_hciu_get_type_inst_names(pipe, nfa_hci_cb.type, nfa_hci_cb.inst, buff,
                                    MAX_BUFF_SIZE),
@@ -913,15 +909,16 @@ void nfa_hci_rsp_timeout() {
   tNFA_HCI_EVT_DATA evt_data;
   uint8_t delete_pipe;
 
-  LOG(VERBOSE) << StringPrintf("%s: State=%u  Cmd=%u", __func__,
-                               nfa_hci_cb.hci_state, nfa_hci_cb.cmd_sent);
+  LOG(VERBOSE) << StringPrintf("State: %u  Cmd: %u", nfa_hci_cb.hci_state,
+                             nfa_hci_cb.cmd_sent);
 
   evt_data.status = NFA_STATUS_FAILED;
 
   switch (nfa_hci_cb.hci_state) {
     case NFA_HCI_STATE_STARTUP:
     case NFA_HCI_STATE_RESTORE:
-      LOG(ERROR) << StringPrintf("%s: Initialization failed!", __func__);
+      LOG(ERROR) << StringPrintf(
+          "nfa_hci_rsp_timeout - Initialization failed!");
       nfa_hci_startup_complete(NFA_STATUS_TIMEOUT);
       break;
 
@@ -1065,8 +1062,7 @@ void nfa_hci_rsp_timeout() {
       break;
     case NFA_HCI_STATE_DISABLED:
     default:
-      LOG(VERBOSE) << StringPrintf("%s: Timeout in DISABLED/ Invalid state",
-                                   __func__);
+      LOG(VERBOSE) << StringPrintf("Timeout in DISABLED/ Invalid state");
       break;
   }
   if (evt != 0) nfa_hciu_send_to_app(evt, &evt_data, nfa_hci_cb.app_in_use);
@@ -1112,9 +1108,9 @@ static void nfa_hci_assemble_msg(uint8_t* p_data, uint16_t data_len) {
     /* Set Reassembly failed */
     nfa_hci_cb.assembly_failed = true;
     LOG(ERROR) << StringPrintf(
-        "%s: Insufficient buffer to Reassemble HCP "
-        "packet! Dropping %u bytes",
-        __func__, ((nfa_hci_cb.msg_len + data_len) - nfa_hci_cb.max_msg_len));
+        "Insufficient buffer to Reassemble HCP "
+        "packet! Dropping :%u bytes",
+        ((nfa_hci_cb.msg_len + data_len) - nfa_hci_cb.max_msg_len));
   } else {
     memcpy(&nfa_hci_cb.p_msg_data[nfa_hci_cb.msg_len], p_data, data_len);
     nfa_hci_cb.msg_len += data_len;
@@ -1132,7 +1128,7 @@ static void nfa_hci_assemble_msg(uint8_t* p_data, uint16_t data_len) {
 *******************************************************************************/
 static bool nfa_hci_evt_hdlr(NFC_HDR* p_msg) {
   LOG(VERBOSE) << StringPrintf(
-      "%s: state=%s (%d) event=%s (0x%04x)", __func__,
+      "nfa_hci_evt_hdlr state: %s (%d) event: %s (0x%04x)",
       nfa_hciu_get_state_name(nfa_hci_cb.hci_state).c_str(),
       nfa_hci_cb.hci_state, nfa_hciu_get_event_name(p_msg->event).c_str(),
       p_msg->event);
