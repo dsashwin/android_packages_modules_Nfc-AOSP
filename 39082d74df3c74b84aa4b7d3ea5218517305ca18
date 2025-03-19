@@ -48,6 +48,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "49e440fa_774d6f76",
+        "filename": "NfcNci/nci/jni/NativeNfcManager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 915,
+      "author": {
+        "id": 1153044
+      },
+      "writtenOn": "2025-03-19T14:09:06Z",
+      "side": 1,
+      "message": "if recovery option is set, this is already done in nfcManager_doDeinitialize() (lines 1954 to 1956)",
+      "parentUuid": "a5f2802f_a78d964d",
+      "revId": "39082d74df3c74b84aa4b7d3ea5218517305ca18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3bc536ca_e1ab3d53",
         "filename": "NfcNci/nci/jni/NativeNfcManager.cpp",
         "patchSetId": 1
@@ -77,6 +95,24 @@
           ]
         }
       ],
+      "revId": "39082d74df3c74b84aa4b7d3ea5218517305ca18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4d20f72_1dc3cc05",
+        "filename": "NfcNci/nci/jni/NativeNfcManager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2003,
+      "author": {
+        "id": 1153044
+      },
+      "writtenOn": "2025-03-19T14:09:06Z",
+      "side": 1,
+      "message": "sNfaDisableEvent was released just before, there should be no need to release it again here.\nsNfaEnableEvent should not be in use at this time either",
+      "parentUuid": "3bc536ca_e1ab3d53",
       "revId": "39082d74df3c74b84aa4b7d3ea5218517305ca18",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
