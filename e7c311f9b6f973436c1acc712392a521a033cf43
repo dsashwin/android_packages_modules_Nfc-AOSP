@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e903ca00_d30efda2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1306902
+      },
+      "writtenOn": "2025-03-19T11:53:08Z",
+      "side": 1,
+      "message": "```suggestion\nOnly log buffer allocation/deallocation data when checking for memory corruption\n```",
+      "range": {
+        "startLine": 9,
+        "startChar": 63,
+        "endLine": 9,
+        "endChar": 70
+      },
+      "revId": "e7c311f9b6f973436c1acc712392a521a033cf43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
