@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4bd786a_247174bf",
+        "filename": "libnfc-nci/src/nfc/nfc/nfc_ncif.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1756,
+      "author": {
+        "id": 1306902
+      },
+      "writtenOn": "2025-03-19T05:10:41Z",
+      "side": 1,
+      "message": "Looking at line 1722, it looks like we can\u0027t just use !\u003d but treat it as a mask?\n\n```suggestion\n          !(p_evt-\u003elayer_specific \u0026 NFC_RAS_FRAGMENTED) \u0026\u0026 p_evt-\u003elen) {\n```",
+      "range": {
+        "startLine": 1756,
+        "startChar": 11,
+        "endLine": 1756,
+        "endChar": 54
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7fe92cd2_1c720fb6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "libnfc-nci/src/nfc/nfc/nfc_ncif.cc",
+              "range": {
+                "startLine": 1756,
+                "startChar": 0,
+                "endLine": 1757,
+                "endChar": 0
+              },
+              "replacement": "          (p_evt-\u003elayer_specific \u0026 NFC_RAS_FRAGMENTED) \u0026\u0026 p_evt-\u003elen) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3e87ac0f703a3704d259516b924619b2ef9072f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
