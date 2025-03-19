@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c00d653b_29ca3fd4",
+        "filename": "NfcNci/src/com/android/nfc/cardemulation/CardEmulationManager.java",
+        "patchSetId": 18
+      },
+      "lineNbr": 1030,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-03-19T18:57:13Z",
+      "side": 0,
+      "message": "We are removing these dynamic changes? Are we ok with just sending the exit frames on NFC toggle and wallet role change? Or is there another path that I missed?",
+      "range": {
+        "startLine": 1026,
+        "startChar": 0,
+        "endLine": 1030,
+        "endChar": 13
+      },
+      "revId": "774a684c46c3826b3955b608107c89c38a6368de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
