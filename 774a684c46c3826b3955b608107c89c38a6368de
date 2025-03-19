@@ -46,6 +46,30 @@
       },
       "revId": "774a684c46c3826b3955b608107c89c38a6368de",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb348fcc_a66143e7",
+        "filename": "NfcNci/src/com/android/nfc/cardemulation/CardEmulationManager.java",
+        "patchSetId": 18
+      },
+      "lineNbr": 1030,
+      "author": {
+        "id": 1949311
+      },
+      "writtenOn": "2025-03-19T19:06:25Z",
+      "side": 0,
+      "message": "Updated the CL description (originally I think this was in the parent CL)",
+      "parentUuid": "19ca4dc3_42e72cf1",
+      "range": {
+        "startLine": 1026,
+        "startChar": 0,
+        "endLine": 1030,
+        "endChar": 13
+      },
+      "revId": "774a684c46c3826b3955b608107c89c38a6368de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
