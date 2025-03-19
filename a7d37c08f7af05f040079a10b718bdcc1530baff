@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23b20cdf_0206c1e8",
+        "filename": "libnfc-nci/src/nfc/nfc/nfc_ncif.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1690,
+      "author": {
+        "id": 1306902
+      },
+      "writtenOn": "2025-03-19T04:03:22Z",
+      "side": 1,
+      "message": "From SW polint of view, we still need to make sure plen \u003e\u003d 1 before assign *p to status.\n\nIf less than two bytes is never a normal case, could you just assign STATUS_FAILED directly?\n```suggestion\n    status \u003d STATUS_FAILED;\n```",
+      "range": {
+        "startLine": 1690,
+        "startChar": 4,
+        "endLine": 1690,
+        "endChar": 16
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "00c6ae06_7065e2d1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "libnfc-nci/src/nfc/nfc/nfc_ncif.cc",
+              "range": {
+                "startLine": 1687,
+                "startChar": 0,
+                "endLine": 1688,
+                "endChar": 0
+              },
+              "replacement": "  if (plen \u003c NFC_TL_SIZE + 1) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a7d37c08f7af05f040079a10b718bdcc1530baff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
