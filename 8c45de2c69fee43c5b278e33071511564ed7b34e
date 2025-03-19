@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b934b24f_bdeb2472",
+        "filename": "NfcNci/src/com/android/nfc/NfcService.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 806,
+      "author": {
+        "id": 1306902
+      },
+      "writtenOn": "2025-03-19T15:52:53Z",
+      "side": 1,
+      "message": "I think you can simplify to this?\nIs it ok?\n```suggestion\n        synchronized (NfcService.this) {\n            if (DBG) Log.d(TAG, \"restartStack: mIsRecovering\u003d\" + mIsRecovering);\n            if (!mIsRecovering) {\n                mIsRecovering \u003d true;\n            } else {\n                return;\n            }\n        }\n        if (DBG) Log.d(TAG, \"restartStack: Restarting NFC Service\");\n        try {\n            mContext.unregisterReceiver(mReceiver);\n        } catch (IllegalArgumentException e) {\n            Log.w(TAG, \"restartStack: Failed to unregisterScreenState BroadCastReceiver: \" + e);\n        }\n        new EnableDisableTask().execute(TASK_DISABLE);\n        new EnableDisableTask().execute(TASK_ENABLE);\n```",
+      "range": {
+        "startLine": 788,
+        "startChar": 0,
+        "endLine": 806,
+        "endChar": 9
+      },
+      "revId": "8c45de2c69fee43c5b278e33071511564ed7b34e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
