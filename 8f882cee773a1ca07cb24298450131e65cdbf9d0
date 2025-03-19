@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a713ab0c_c802de12",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1306902
+      },
+      "writtenOn": "2025-03-19T11:40:42Z",
+      "side": 1,
+      "message": "```suggestion\nForce full routing table update if an RF_NFCEE_DISCOVERY_REQ_NTF is received\n```",
+      "range": {
+        "startLine": 7,
+        "startChar": 38,
+        "endLine": 7,
+        "endChar": 65
+      },
+      "revId": "8f882cee773a1ca07cb24298450131e65cdbf9d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
