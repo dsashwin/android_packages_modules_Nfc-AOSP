@@ -109,10 +109,12 @@ RouteDataSet::~RouteDataSet() { deleteDatabase(); }
 **
 *******************************************************************************/
 bool RouteDataSet::initialize() {
-  LOG(DEBUG) << __func__;
+  LOG(DEBUG) << StringPrintf("%s: enter", "RouteDataSet::initialize");
   // check that the libxml2 version in use is compatible
   // with the version the software has been compiled with
   LIBXML_TEST_VERSION
+  LOG(DEBUG) << StringPrintf("%s: exit; return=true",
+                             "RouteDataSet::initialize");
   return true;
 }
 
