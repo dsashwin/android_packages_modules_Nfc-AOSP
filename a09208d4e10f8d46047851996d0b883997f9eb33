@@ -1,0 +1,49 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbe9edb2_3ac1d212",
+        "filename": "NfcNci/nci/jni/NfcTag.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1328430
+      },
+      "writtenOn": "2025-03-20T13:28:10Z",
+      "side": 1,
+      "message": "what\u0027s the reason to set ISO-DEP to 1500 and do not reset?\nhttps://cs.android.com/android/platform/superproject/main/+/main:packages/modules/Nfc/NfcNci/nci/jni/NfcTag.cpp;l\u003d364\nShouldn\u0027t be the multiples of 618?",
+      "fixSuggestions": [
+        {
+          "fixId": "91a07389_12376a39",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "NfcNci/nci/jni/NfcTag.cpp",
+              "range": {
+                "startLine": 112,
+                "startChar": 0,
+                "endLine": 113,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "NfcNci/nci/jni/NfcTag.cpp",
+              "range": {
+                "startLine": 1523,
+                "startChar": 0,
+                "endLine": 1523,
+                "endChar": 0
+              },
+              "replacement": "  mTechnologyTimeoutsTable[TARGET_TYPE_ISO14443_4] \u003d 1500;  // ISO-DEP\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a09208d4e10f8d46047851996d0b883997f9eb33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
