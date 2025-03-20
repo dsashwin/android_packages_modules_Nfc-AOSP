@@ -22,6 +22,30 @@
       },
       "revId": "ee89625e0125cd6922c70cd58983aba735ccb90a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fa9eecd_84654b04",
+        "filename": "NfcNci/nci/jni/NativeNfcManager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1789,
+      "author": {
+        "id": 1978537
+      },
+      "writtenOn": "2025-03-20T16:07:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "727a6106_1d8a88fd",
+      "range": {
+        "startLine": 1789,
+        "startChar": 0,
+        "endLine": 1789,
+        "endChar": 104
+      },
+      "revId": "ee89625e0125cd6922c70cd58983aba735ccb90a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
