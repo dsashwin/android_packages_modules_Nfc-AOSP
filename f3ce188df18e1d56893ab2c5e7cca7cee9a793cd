@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "229d56ae_afe102e1",
+        "filename": "libnfc-nci/src/nfc_vendor_extn/NfcVendorExtn.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 3031218
+      },
+      "writtenOn": "2025-03-20T13:23:45Z",
+      "side": 1,
+      "message": "look like this piece of code is checking the file in both path (any of \"/system/lib/\", \"/system/lib64/\" )\n\nBut ideally it should be depend on build type.\nlike for 64-bit build (__arm64__ __aarch64__ _M_ARM64) it should search in /system/lib64/ and  for 32-bit it should be /system/lib/",
+      "range": {
+        "startLine": 58,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 3
+      },
+      "revId": "f3ce188df18e1d56893ab2c5e7cca7cee9a793cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
