@@ -106,6 +106,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e281765_d16b7373",
+        "filename": "NfcNci/src/com/android/nfc/cardemulation/AidRoutingManager.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1153044
+      },
+      "writtenOn": "2025-03-20T08:39:08Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "035a3cce_1b7ae753",
+      "revId": "4f0f69cdbc91fa930a0d4fd4e031bdc82fbbb561",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1215d6d_e63212fa",
@@ -155,6 +173,24 @@
       "side": 1,
       "message": "the only change here was adding brackets",
       "parentUuid": "e1215d6d_e63212fa",
+      "revId": "4f0f69cdbc91fa930a0d4fd4e031bdc82fbbb561",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46738efc_e0d2bf5a",
+        "filename": "NfcNci/src/com/android/nfc/cardemulation/AidRoutingManager.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1153044
+      },
+      "writtenOn": "2025-03-20T08:39:08Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ca967aa7_e38c12d7",
       "revId": "4f0f69cdbc91fa930a0d4fd4e031bdc82fbbb561",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -218,6 +254,24 @@
       "side": 1,
       "message": "The punctuation add no information, and not all have it. The idea was to clean this up.",
       "parentUuid": "6b4707e0_e11a5804",
+      "revId": "4f0f69cdbc91fa930a0d4fd4e031bdc82fbbb561",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d73739a5_46614d56",
+        "filename": "NfcNci/src/com/android/nfc/cardemulation/AppChooserActivity.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1153044
+      },
+      "writtenOn": "2025-03-20T08:39:08Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ae8315f0_2e55c317",
       "revId": "4f0f69cdbc91fa930a0d4fd4e031bdc82fbbb561",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
