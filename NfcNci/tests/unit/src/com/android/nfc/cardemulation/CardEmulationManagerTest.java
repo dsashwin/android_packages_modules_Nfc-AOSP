@@ -71,6 +71,7 @@ import android.telephony.SubscriptionManager;
 import android.util.proto.ProtoOutputStream;
 
 import com.android.dx.mockito.inline.extended.ExtendedMockito;
+import com.android.nfc.DeviceConfigFacade;
 import com.android.nfc.ExitFrame;
 import com.android.nfc.ForegroundUtils;
 import com.android.nfc.NfcEventLog;
@@ -148,6 +149,7 @@ public class CardEmulationManagerTest {
                     "com.android.test.walletroleholder.WalletRoleHolderApduService");
     private static final String PAYMENT_AID_1 = "A000000004101012";
 
+<<<<<<< HEAD
     @Mock
     private Context mContext;
     @Mock
@@ -196,6 +198,32 @@ public class CardEmulationManagerTest {
     private ArgumentCaptor<List<ApduServiceInfo>> mServiceListCaptor;
     @Captor
     private ArgumentCaptor<List<NfcFServiceInfo>> mNfcServiceListCaptor;
+=======
+    @Mock private Context mContext;
+    @Mock private Resources mResources;
+    @Mock private ForegroundUtils mForegroundUtils;
+    @Mock private WalletRoleObserver mWalletRoleObserver;
+    @Mock private RegisteredAidCache mRegisteredAidCache;
+    @Mock private RegisteredT3tIdentifiersCache mRegisteredT3tIdentifiersCache;
+    @Mock private HostEmulationManager mHostEmulationManager;
+    @Mock private HostNfcFEmulationManager mHostNfcFEmulationManager;
+    @Mock private RegisteredServicesCache mRegisteredServicesCache;
+    @Mock private RegisteredNfcFServicesCache mRegisteredNfcFServicesCache;
+    @Mock private PreferredServices mPreferredServices;
+    @Mock private EnabledNfcFServices mEnabledNfcFServices;
+    @Mock private RoutingOptionManager mRoutingOptionManager;
+    @Mock private PowerManager mPowerManager;
+    @Mock private NfcService mNfcService;
+    @Mock private UserManager mUserManager;
+    @Mock private NfcAdapter mNfcAdapter;
+    @Mock private NfcEventLog mNfcEventLog;
+    @Mock private PreferredSubscriptionService mPreferredSubscriptionService;
+    @Mock private DeviceConfigFacade mDeviceConfigFacade;
+    @Captor private ArgumentCaptor<List<PollingFrame>> mPollingLoopFrameCaptor;
+    @Captor private ArgumentCaptor<byte[]> mDataCaptor;
+    @Captor private ArgumentCaptor<List<ApduServiceInfo>> mServiceListCaptor;
+    @Captor private ArgumentCaptor<List<NfcFServiceInfo>> mNfcServiceListCaptor;
+>>>>>>> f3ef80aeb (Nfc RRO implementation of overlayable res)
     private MockitoSession mStaticMockSession;
     private CardEmulationManager mCardEmulationManager;
 
@@ -223,7 +251,7 @@ public class CardEmulationManagerTest {
         when(mContext.createContextAsUser(any(), anyInt())).thenReturn(mContext);
         when(mContext.getResources()).thenReturn(mResources);
         when(mContext.getSystemService(eq(UserManager.class))).thenReturn(mUserManager);
-        when(mResources.getBoolean(R.bool.indicate_user_activity_for_hce)).thenReturn(true);
+        when(mDeviceConfigFacade.getIndicateUserActivityForHce()).thenReturn(true);
         when(android.nfc.Flags.nfcEventListener()).thenReturn(true);
         when(android.nfc.Flags.enableCardEmulationEuicc()).thenReturn(true);
         mCardEmulationManager = createInstanceWithMockParams();
@@ -1503,7 +1531,7 @@ public class CardEmulationManagerTest {
     @Test
     public void testCardEmulationSetServiceEnabledForCategoryOther_resourceTrue()
             throws RemoteException {
-        when(mResources.getBoolean(R.bool.enable_service_for_category_other)).thenReturn(true);
+        when(mDeviceConfigFacade.getEnableServiceOther()).thenReturn(true);
         when(mRegisteredServicesCache.registerOtherForService(anyInt(), any(), anyBoolean()))
                 .thenReturn(SET_SERVICE_ENABLED_STATUS_OK);
 
@@ -1526,7 +1554,7 @@ public class CardEmulationManagerTest {
     @Test
     public void testCardEmulationSetServiceEnabledForCategoryOther_resourceFalse()
             throws RemoteException {
-        when(mResources.getBoolean(R.bool.enable_service_for_category_other)).thenReturn(false);
+        when(mDeviceConfigFacade.getEnableServiceOther()).thenReturn(false);
         when(mRegisteredServicesCache.registerOtherForService(anyInt(), any(), anyBoolean()))
                 .thenReturn(SET_SERVICE_ENABLED_STATUS_OK);
 
@@ -2269,7 +2297,11 @@ public class CardEmulationManagerTest {
                 mPowerManager,
                 mNfcEventLog,
                 mPreferredSubscriptionService,
+<<<<<<< HEAD
                 mStatsdUtils);
+=======
+                mDeviceConfigFacade);
+>>>>>>> f3ef80aeb (Nfc RRO implementation of overlayable res)
     }
 
     @Test
@@ -2518,8 +2550,7 @@ public class CardEmulationManagerTest {
         assertThat(iNfcCardEmulation).isNotNull();
         ComponentName componentName = ComponentName
                 .unflattenFromString("com.android.test.component/.Component");
-        when(mResources.getBoolean(R.bool.enable_service_for_category_other))
-                .thenReturn(true);
+        when(mDeviceConfigFacade.getEnableServiceOther()).thenReturn(true);
         when(mRegisteredServicesCache.registerOtherForService(1,
                 componentName, true)).thenReturn(1);
         int result = iNfcCardEmulation
