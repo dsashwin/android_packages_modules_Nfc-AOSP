@@ -22,6 +22,30 @@
       },
       "revId": "f3ce188df18e1d56893ab2c5e7cca7cee9a793cd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "532c7281_9caaa475",
+        "filename": "libnfc-nci/src/nfc_vendor_extn/NfcVendorExtn.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-03-20T14:21:43Z",
+      "side": 1,
+      "message": "Does it matter though? On a 64 bit machine, the library is not going to be also in `system/lib` right? So, if the library is in only one of the locations on a given device, then this should be ok. OEMs may want to use the same binary for both.",
+      "parentUuid": "229d56ae_afe102e1",
+      "range": {
+        "startLine": 58,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 3
+      },
+      "revId": "f3ce188df18e1d56893ab2c5e7cca7cee9a793cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
