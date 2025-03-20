@@ -107,8 +107,7 @@ public class RegisteredT3tIdentifiersCache {
             NfcFServiceInfo resolveInfo;
             resolveInfo = mForegroundT3tIdentifiersCache.get(nfcid2);
             Log.d(TAG,
-                    "resolveNfcid2: Resolved to: "
-                            + (resolveInfo == null ? "null" : resolveInfo.toString()));
+                    "Resolved to: " + (resolveInfo == null ? "null" : resolveInfo.toString()));
             return resolveInfo;
         }
     }
@@ -141,15 +140,13 @@ public class RegisteredT3tIdentifiersCache {
             }
         }
 
-        if (DBG)  {
-            Log.d(TAG,
-                    "generateForegroundT3tIdentifiersCacheLocked: "
-                            + "mForegroundT3tIdentifiersCache: size="
-                            + mForegroundT3tIdentifiersCache.size());
-            for (Map.Entry<String, NfcFServiceInfo> entry : mForegroundT3tIdentifiersCache
-                    .entrySet()) {
-                Log.d(TAG, "generateForegroundT3tIdentifiersCacheLocked:    " + entry.getKey() + "/"
-                        + entry.getValue().getComponent().toString());
+        if (DBG) {
+            Log.d(TAG, "mForegroundT3tIdentifiersCache: size=" +
+                    mForegroundT3tIdentifiersCache.size());
+            for (Map.Entry<String, NfcFServiceInfo> entry :
+                    mForegroundT3tIdentifiersCache.entrySet()) {
+                Log.d(TAG, "    " + entry.getKey() +
+                        "/" + entry.getValue().getComponent().toString());
             }
         }
 
@@ -159,7 +156,7 @@ public class RegisteredT3tIdentifiersCache {
     void updateRoutingLocked(boolean force) {
         if (DBG) Log.d(TAG, "updateRoutingLocked");
         if (!mNfcEnabled) {
-            Log.d(TAG, "updateRoutingLocked: Not updating routing table because NFC is off");
+            Log.d(TAG, "Not updating routing table because NFC is off.");
             return;
         }
 
@@ -198,7 +195,7 @@ public class RegisteredT3tIdentifiersCache {
      * Enabled Foreground NfcF service changed
      */
     public void onEnabledForegroundNfcFServiceChanged(int userId, ComponentName component) {
-        if (DBG) Log.d(TAG, "onEnabledForegroundNfcFServiceChanged");
+        if (DBG) Log.d(TAG, "Enabled foreground service changed.");
         synchronized (mLock) {
             if (component != null) {
                 if (mEnabledForegroundService != null
