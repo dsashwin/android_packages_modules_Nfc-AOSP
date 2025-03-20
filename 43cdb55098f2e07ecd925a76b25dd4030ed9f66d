@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48f46c5e_c8190602",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3601933
+      },
+      "writtenOn": "2025-03-20T06:52:36Z",
+      "side": 1,
+      "message": "Dear Roshan \u0026 George,\n\n\nHelp review this in your free time please, further improvements with changes https://android-review.googlesource.com/c/platform/packages/modules/Nfc/+/3544120\n\n\n\nthanks~🌝",
+      "revId": "43cdb55098f2e07ecd925a76b25dd4030ed9f66d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
