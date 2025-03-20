@@ -78,6 +78,7 @@ import com.android.nfc.NfcInjector;
 import com.android.nfc.NfcPermissions;
 import com.android.nfc.NfcService;
 import com.android.nfc.R;
+import com.android.nfc.cardemulation.util.StatsdUtils;
 import com.android.nfc.cardemulation.util.TelephonyUtils;
 import com.android.nfc.flags.Flags;
 
@@ -185,6 +186,8 @@ public class CardEmulationManagerTest {
     private NfcEventLog mNfcEventLog;
     @Mock
     private PreferredSubscriptionService mPreferredSubscriptionService;
+    @Mock
+    private StatsdUtils mStatsdUtils;
     @Captor
     private ArgumentCaptor<List<PollingFrame>> mPollingLoopFrameCaptor;
     @Captor
@@ -2265,7 +2268,8 @@ public class CardEmulationManagerTest {
                 mRoutingOptionManager,
                 mPowerManager,
                 mNfcEventLog,
-                mPreferredSubscriptionService);
+                mPreferredSubscriptionService,
+                mStatsdUtils);
     }
 
     @Test
