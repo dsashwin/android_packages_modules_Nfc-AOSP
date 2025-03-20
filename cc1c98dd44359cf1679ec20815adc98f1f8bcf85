@@ -16,6 +16,24 @@
       "message": "Same thing here, `HostEmulationManager` already logs stuff in `onHostEmulationData()`.",
       "revId": "cc1c98dd44359cf1679ec20815adc98f1f8bcf85",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e27ea4b_53fa0b26",
+        "filename": "NfcNci/src/com/android/nfc/cardemulation/CardEmulationManager.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1153044
+      },
+      "writtenOn": "2025-03-20T08:38:36Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e6144082_9ef7cb57",
+      "revId": "cc1c98dd44359cf1679ec20815adc98f1f8bcf85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
