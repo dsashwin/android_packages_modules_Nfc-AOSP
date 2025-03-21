@@ -64,6 +64,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83ef2d70_826a6f48",
+        "filename": "NfcNci/nci/jni/NativeNfcManager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 915,
+      "author": {
+        "id": 1328430
+      },
+      "writtenOn": "2025-03-21T02:59:45Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "49e440fa_774d6f76",
+      "revId": "39082d74df3c74b84aa4b7d3ea5218517305ca18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3bc536ca_e1ab3d53",
@@ -113,6 +131,24 @@
       "side": 1,
       "message": "sNfaDisableEvent was released just before, there should be no need to release it again here.\nsNfaEnableEvent should not be in use at this time either",
       "parentUuid": "3bc536ca_e1ab3d53",
+      "revId": "39082d74df3c74b84aa4b7d3ea5218517305ca18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43446e8c_fdcff7d2",
+        "filename": "NfcNci/nci/jni/NativeNfcManager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2003,
+      "author": {
+        "id": 1328430
+      },
+      "writtenOn": "2025-03-21T02:59:45Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d4d20f72_1dc3cc05",
       "revId": "39082d74df3c74b84aa4b7d3ea5218517305ca18",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
