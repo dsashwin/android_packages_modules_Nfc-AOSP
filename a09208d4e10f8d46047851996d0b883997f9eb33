@@ -62,6 +62,24 @@
       "parentUuid": "bbe9edb2_3ac1d212",
       "revId": "a09208d4e10f8d46047851996d0b883997f9eb33",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dd3ef28_4ccf8c13",
+        "filename": "NfcNci/nci/jni/NfcTag.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1328430
+      },
+      "writtenOn": "2025-03-21T02:51:07Z",
+      "side": 1,
+      "message": "is it 618 that was set by default in resetAllTransceiveTimeouts()?",
+      "parentUuid": "7ebb80cf_ee13afcc",
+      "revId": "a09208d4e10f8d46047851996d0b883997f9eb33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
