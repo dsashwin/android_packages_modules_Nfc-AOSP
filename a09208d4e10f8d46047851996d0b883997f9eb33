@@ -116,6 +116,24 @@
       "parentUuid": "b852fdec_8d8de62e",
       "revId": "a09208d4e10f8d46047851996d0b883997f9eb33",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c98f3bb6_9003f12e",
+        "filename": "NfcNci/nci/jni/NfcTag.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1328430
+      },
+      "writtenOn": "2025-03-21T11:14:01Z",
+      "side": 1,
+      "message": "it seems to be wierd that calling resetAllTransceiveTimeouts() but one of the entries (iso-dep) is not reset.\nwhat\u0027s the reason that only iso-dep timeout value can not be reset ?\nor resetAllTransceiveTimeouts() should be moved out of resetTechnologies()?",
+      "parentUuid": "7a5b2cfe_d81055fa",
+      "revId": "a09208d4e10f8d46047851996d0b883997f9eb33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
