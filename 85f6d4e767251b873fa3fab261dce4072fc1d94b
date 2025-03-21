@@ -70,6 +70,30 @@
       },
       "revId": "85f6d4e767251b873fa3fab261dce4072fc1d94b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30e0c618_028cde03",
+        "filename": "NfcNci/nci/jni/NfcTag.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1516,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-03-21T16:36:58Z",
+      "side": 1,
+      "message": "I don\u0027t think this comment was correctly addressed. I have made an edit, please review.",
+      "parentUuid": "c9cb7f03_82973a66",
+      "range": {
+        "startLine": 1513,
+        "startChar": 0,
+        "endLine": 1516,
+        "endChar": 56
+      },
+      "revId": "85f6d4e767251b873fa3fab261dce4072fc1d94b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
