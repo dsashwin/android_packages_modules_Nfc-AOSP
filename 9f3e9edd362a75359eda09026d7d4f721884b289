@@ -88,6 +88,30 @@
       },
       "revId": "9f3e9edd362a75359eda09026d7d4f721884b289",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "282c2b54_986154b5",
+        "filename": "NfcNci/nci/jni/RoutingManager.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 979,
+      "author": {
+        "id": 1153044
+      },
+      "writtenOn": "2025-03-21T12:23:50Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fd2d98c5_29f49daa",
+      "range": {
+        "startLine": 979,
+        "startChar": 6,
+        "endLine": 979,
+        "endChar": 23
+      },
+      "revId": "9f3e9edd362a75359eda09026d7d4f721884b289",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
