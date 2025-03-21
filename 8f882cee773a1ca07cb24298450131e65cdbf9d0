@@ -46,6 +46,41 @@
       },
       "revId": "8f882cee773a1ca07cb24298450131e65cdbf9d0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b99bddd_c7c457fe",
+        "filename": "NfcNci/src/com/android/nfc/NfcService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 783,
+      "author": {
+        "id": 1328430
+      },
+      "writtenOn": "2025-03-21T04:37:18Z",
+      "side": 1,
+      "message": "dont we still need to trigger apply routing ?",
+      "fixSuggestions": [
+        {
+          "fixId": "b942e4e8_36307ce4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "NfcNci/src/com/android/nfc/NfcService.java",
+              "range": {
+                "startLine": 780,
+                "startChar": 0,
+                "endLine": 784,
+                "endChar": 0
+              },
+              "replacement": "                        if (DBG) Log.d(TAG, \"onEeUpdated: trigger routing table update\");\n                        mCardEmulationManager.onTriggerRoutingTableUpdate();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8f882cee773a1ca07cb24298450131e65cdbf9d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
