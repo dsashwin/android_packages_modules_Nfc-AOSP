@@ -40,6 +40,30 @@
       ],
       "revId": "9f3e9edd362a75359eda09026d7d4f721884b289",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34fcc71a_882b17fd",
+        "filename": "NfcNci/nci/jni/RoutingManager.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 979,
+      "author": {
+        "id": 1153044
+      },
+      "writtenOn": "2025-03-21T10:10:10Z",
+      "side": 1,
+      "message": "on first run there is nothing to remove",
+      "parentUuid": "711611fd_7e6a1425",
+      "range": {
+        "startLine": 979,
+        "startChar": 6,
+        "endLine": 979,
+        "endChar": 23
+      },
+      "revId": "9f3e9edd362a75359eda09026d7d4f721884b289",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
