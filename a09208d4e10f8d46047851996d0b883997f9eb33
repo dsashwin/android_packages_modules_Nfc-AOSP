@@ -170,6 +170,24 @@
       "parentUuid": "e62ac265_9dbe51ee",
       "revId": "a09208d4e10f8d46047851996d0b883997f9eb33",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4dac977_71feae0a",
+        "filename": "NfcNci/nci/jni/NfcTag.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1153044
+      },
+      "writtenOn": "2025-03-21T12:18:51Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "26e4ccbd_4021b43d",
+      "revId": "a09208d4e10f8d46047851996d0b883997f9eb33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
