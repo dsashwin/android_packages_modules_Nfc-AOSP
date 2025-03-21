@@ -81,6 +81,24 @@
       ],
       "revId": "8f882cee773a1ca07cb24298450131e65cdbf9d0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3ff5329_83fae090",
+        "filename": "NfcNci/src/com/android/nfc/NfcService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 783,
+      "author": {
+        "id": 1153044
+      },
+      "writtenOn": "2025-03-21T10:07:27Z",
+      "side": 1,
+      "message": "The flow is like this: NfcService.MGS_REGISTER_T3T_IDENTIFIER -\u003e registerT3tIdentifier() -\u003e mEeInfoChanged \u003d true -\u003e enableDiscovery() -\u003e commitRouting() -\u003e mEeInfoChangedis set, commit RT",
+      "parentUuid": "5b99bddd_c7c457fe",
+      "revId": "8f882cee773a1ca07cb24298450131e65cdbf9d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
