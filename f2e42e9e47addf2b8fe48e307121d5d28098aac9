@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67fb1649_e3f7e0a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3411365
+      },
+      "writtenOn": "2025-03-21T07:58:58Z",
+      "side": 1,
+      "message": "confirmed\n\n03-21 16:56:34.110   nfc  4374 31508 I NxpNciR : len \u003d  20 \u003e 61091180000EF0000000004D4D4D4D4D4D4D4D10\n03-21 16:56:34.112   nfc 31468 31504 I NativeNfcManager: AID: f0000000004d4d4d4d4d4d4d4d10 selected by SIM1",
+      "revId": "f2e42e9e47addf2b8fe48e307121d5d28098aac9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac279bc2_9d7e7e74",
@@ -49,6 +66,24 @@
       "side": 1,
       "message": "If this patch is applied: https://android-review.googlesource.com/c/platform/packages/modules/Nfc/+/3549760  \nwe will get the SE_SELECTED_AID trigger type",
       "parentUuid": "ac279bc2_9d7e7e74",
+      "revId": "f2e42e9e47addf2b8fe48e307121d5d28098aac9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b26fdcd_6788577f",
+        "filename": "NfcNci/src/com/android/nfc/NfcService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 5252,
+      "author": {
+        "id": 3411365
+      },
+      "writtenOn": "2025-03-21T07:58:58Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0394fbd2_7fd9aa23",
       "revId": "f2e42e9e47addf2b8fe48e307121d5d28098aac9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
