@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3560bae7_9e12e8cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3411365
+      },
+      "writtenOn": "2025-03-21T06:28:04Z",
+      "side": 1,
+      "message": "\u0027\u0026\u0026 type \u003d\u003d SE_SELECTED_AID\u0027 condition should be removed.",
+      "revId": "f2e42e9e47addf2b8fe48e307121d5d28098aac9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac279bc2_9d7e7e74",
+        "filename": "NfcNci/src/com/android/nfc/NfcService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 5252,
+      "author": {
+        "id": 3411365
+      },
+      "writtenOn": "2025-03-21T06:28:04Z",
+      "side": 1,
+      "message": "\u0026\u0026 type \u003d\u003d SE_SELECTED_AID condition should be removed.\nIf defaultRoute is not DH, AIDs related to SIM or eSE that match defaultRoute are not registered in the routing table.\nTherefore, even if an AID is received from the reader, it always operates only with the NfcService.SE_SELECTED_PROTOCOL type.",
+      "revId": "f2e42e9e47addf2b8fe48e307121d5d28098aac9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
