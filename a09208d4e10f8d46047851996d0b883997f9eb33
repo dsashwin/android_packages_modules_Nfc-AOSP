@@ -152,6 +152,24 @@
       "parentUuid": "c98f3bb6_9003f12e",
       "revId": "a09208d4e10f8d46047851996d0b883997f9eb33",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26e4ccbd_4021b43d",
+        "filename": "NfcNci/nci/jni/NfcTag.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1153044
+      },
+      "writtenOn": "2025-03-21T12:18:36Z",
+      "side": 1,
+      "message": "Yes FWI value is filled when tag is activated. When using a reader application, it looks like resetAllTransceiveTimeouts() is called very time a close() is done.",
+      "parentUuid": "e62ac265_9dbe51ee",
+      "revId": "a09208d4e10f8d46047851996d0b883997f9eb33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
