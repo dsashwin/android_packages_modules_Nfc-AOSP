@@ -134,6 +134,24 @@
       "parentUuid": "7a5b2cfe_d81055fa",
       "revId": "a09208d4e10f8d46047851996d0b883997f9eb33",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e62ac265_9dbe51ee",
+        "filename": "NfcNci/nci/jni/NfcTag.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1328430
+      },
+      "writtenOn": "2025-03-21T11:18:51Z",
+      "side": 1,
+      "message": "the timeout value would be set during discoverTechnologies based on tag\u0027s fwi?",
+      "parentUuid": "c98f3bb6_9003f12e",
+      "revId": "a09208d4e10f8d46047851996d0b883997f9eb33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
