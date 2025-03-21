@@ -33,6 +33,24 @@
       "message": "\u0026\u0026 type \u003d\u003d SE_SELECTED_AID condition should be removed.\nIf defaultRoute is not DH, AIDs related to SIM or eSE that match defaultRoute are not registered in the routing table.\nTherefore, even if an AID is received from the reader, it always operates only with the NfcService.SE_SELECTED_PROTOCOL type.",
       "revId": "f2e42e9e47addf2b8fe48e307121d5d28098aac9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0394fbd2_7fd9aa23",
+        "filename": "NfcNci/src/com/android/nfc/NfcService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 5252,
+      "author": {
+        "id": 1153044
+      },
+      "writtenOn": "2025-03-21T07:36:52Z",
+      "side": 1,
+      "message": "If this patch is applied: https://android-review.googlesource.com/c/platform/packages/modules/Nfc/+/3549760  \nwe will get the SE_SELECTED_AID trigger type",
+      "parentUuid": "ac279bc2_9d7e7e74",
+      "revId": "f2e42e9e47addf2b8fe48e307121d5d28098aac9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
