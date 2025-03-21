@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33ce1cdc_9f12edcb",
+        "filename": "NfcNci/nci/jni/NfcTag.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1516,
+      "author": {
+        "id": 1306902
+      },
+      "writtenOn": "2025-03-21T12:37:56Z",
+      "side": 1,
+      "message": "It looks like you only need it when calling nativeNfcTag_doDisconnect ?\n\nAdd a (false) case for nativeNfcTag_doDisconnect and a (true) case for nfcManager_doResetTimeouts ?\n```suggestion\nvoid NfcTag::resetAllTransceiveTimeouts(bool includeType4) {\n  mTechnologyTimeoutsTable[TARGET_TYPE_ISO14443_3A] \u003d 618;   // NfcA\n  mTechnologyTimeoutsTable[TARGET_TYPE_ISO14443_3B] \u003d 1000;  // NfcB\n  if (incudeType4) {\n    mTechnologyTimeoutsTable[TARGET_TYPE_ISO14443_4] \u003d 618;    // ISO-DEP\n  }\n  mTechnologyTimeoutsTable[TARGET_TYPE_FELICA] \u003d 255;        // Felica\n```",
+      "range": {
+        "startLine": 1513,
+        "startChar": 0,
+        "endLine": 1516,
+        "endChar": 56
+      },
+      "revId": "85f6d4e767251b873fa3fab261dce4072fc1d94b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
