@@ -126,8 +126,7 @@ public class NfcProprietaryCapsTest {
                 true,
                 false,
                 true,
-                5,
-                false
+                5
         );
         String expected = "NfcProprietaryCaps{" +
                 "passiveObserveMode=SUPPORT_WITHOUT_RF_DEACTIVATION, " +
