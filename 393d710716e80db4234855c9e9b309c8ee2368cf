@@ -1,0 +1,135 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e866a8b_76d74b27",
+        "filename": "NfcNci/src/com/android/nfc/cardemulation/HostEmulationManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-03-21T21:59:09Z",
+      "side": 1,
+      "message": "This is potentially still racy because this API is invoked from binder call [here](https://source.corp.google.com/h/android/platform/superproject/main/+/main:packages/modules/Nfc/NfcNci/src/com/android/nfc/cardemulation/CardEmulationManager.java;drc\u003d9c843a66d11d85e1f69e944f1b37314d3e47aab1;l\u003d833), while the runnable is running on the NFC thead. So, there is a chance that the observe mode state change below can be overridden by the runnable that might be running in parallel (i.e `mHandler.hasCallbacks` returns false).\n\nMaybe a better solution is to to make `EnableObserveModeAfterTransaction` a `Boolean` object to indicate that the runnable is pending and assign it null inside the runnable. Here you can check that to check if the runnable is pending or not.\n\n```\n            if (isHostCardEmulationActivated() || mEnableObserveModeAfterTransaction !\u003d null) {\n                mEnableObserveModeAfterTransaction \u003d enabled;\n                return;\n            }\n```",
+      "range": {
+        "startLine": 407,
+        "startChar": 0,
+        "endLine": 413,
+        "endChar": 13
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c5f76f20_7612ebfe",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "NfcNci/src/com/android/nfc/cardemulation/HostEmulationManager.java",
+              "range": {
+                "startLine": 125,
+                "startChar": 0,
+                "endLine": 125,
+                "endChar": 0
+              },
+              "replacement": "    static final int AUTO_DISABLE_OBSERVE_MODE_DELAY_MS \u003d 3000;\n"
+            },
+            {
+              "path": "NfcNci/src/com/android/nfc/cardemulation/HostEmulationManager.java",
+              "range": {
+                "startLine": 202,
+                "startChar": 0,
+                "endLine": 202,
+                "endChar": 0
+              },
+              "replacement": "    boolean mObserveModeEnabled \u003d false;\n"
+            },
+            {
+              "path": "NfcNci/src/com/android/nfc/cardemulation/HostEmulationManager.java",
+              "range": {
+                "startLine": 403,
+                "startChar": 0,
+                "endLine": 403,
+                "endChar": 0
+              },
+              "replacement": "            mObserveModeEnabled \u003d enabled;\n"
+            },
+            {
+              "path": "NfcNci/src/com/android/nfc/cardemulation/HostEmulationManager.java",
+              "range": {
+                "startLine": 404,
+                "startChar": 0,
+                "endLine": 405,
+                "endChar": 0
+              },
+              "replacement": "                mEnableObserveModeAfterTransaction \u003d mObserveModeEnabled;\n"
+            },
+            {
+              "path": "NfcNci/src/com/android/nfc/cardemulation/HostEmulationManager.java",
+              "range": {
+                "startLine": 407,
+                "startChar": 0,
+                "endLine": 413,
+                "endChar": 0
+              },
+              "replacement": "            if (mObserveModeEnabled) {\n                mHandler.postDelayed(mEnableObserveModeAfterTransactionRunnable,\n                        RE_ENABLE_OBSERVE_MODE_DELAY_MS);\n            } else {\n                mHandler.removeCallbacks(mEnableObserveModeAfterTransactionRunnable);\n"
+            },
+            {
+              "path": "NfcNci/src/com/android/nfc/cardemulation/HostEmulationManager.java",
+              "range": {
+                "startLine": 415,
+                "startChar": 0,
+                "endLine": 417,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "NfcNci/src/com/android/nfc/cardemulation/HostEmulationManager.java",
+              "range": {
+                "startLine": 544,
+                "startChar": 0,
+                "endLine": 545,
+                "endChar": 0
+              },
+              "replacement": "                mHandler.postDelayed(mAutoDisableObserveModeRunnable,\n                        AUTO_DISABLE_OBSERVE_MODE_DELAY_MS);\n"
+            },
+            {
+              "path": "NfcNci/src/com/android/nfc/cardemulation/HostEmulationManager.java",
+              "range": {
+                "startLine": 774,
+                "startChar": 0,
+                "endLine": 775,
+                "endChar": 0
+              },
+              "replacement": "        if (!fieldOn \u0026\u0026 mEnableObserveModeOnFieldOff \u0026\u0026 mEnableObserveModeAfterTransaction\n                \u0026\u0026 mObserveModeEnabled) {\n"
+            },
+            {
+              "path": "NfcNci/src/com/android/nfc/cardemulation/HostEmulationManager.java",
+              "range": {
+                "startLine": 1056,
+                "startChar": 0,
+                "endLine": 1057,
+                "endChar": 0
+              },
+              "replacement": "            if (mEnableObserveModeAfterTransaction \u0026\u0026 mObserveModeEnabled) {\n"
+            },
+            {
+              "path": "NfcNci/src/com/android/nfc/cardemulation/HostEmulationManager.java",
+              "range": {
+                "startLine": 1094,
+                "startChar": 0,
+                "endLine": 1095,
+                "endChar": 0
+              },
+              "replacement": "            if (mEnableObserveModeAfterTransaction \u0026\u0026 mObserveModeEnabled) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "393d710716e80db4234855c9e9b309c8ee2368cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
