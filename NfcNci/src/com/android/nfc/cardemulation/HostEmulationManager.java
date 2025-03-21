@@ -404,6 +404,13 @@ public class HostEmulationManager {
                 mEnableObserveModeAfterTransaction = enabled;
                 return;
             }
+            if (mHandler.hasCallbacks(mEnableObserveModeAfterTransactionRunnable)) {
+                if (enabled) {
+                    return;
+                } else {
+                    mHandler.removeCallbacks(mEnableObserveModeAfterTransactionRunnable);
+                }
+            }
         }
         NfcAdapter adapter = NfcAdapter.getDefaultAdapter(mContext);
         adapter.setObserveModeEnabled(enabled);
