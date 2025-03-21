@@ -22,6 +22,30 @@
       },
       "revId": "85f6d4e767251b873fa3fab261dce4072fc1d94b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af407f19_9fc9b0e9",
+        "filename": "NfcNci/nci/jni/NfcTag.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1516,
+      "author": {
+        "id": 1153044
+      },
+      "writtenOn": "2025-03-21T12:51:57Z",
+      "side": 1,
+      "message": "yes we can do that, I will upload a patch",
+      "parentUuid": "33ce1cdc_9f12edcb",
+      "range": {
+        "startLine": 1513,
+        "startChar": 0,
+        "endLine": 1516,
+        "endChar": 56
+      },
+      "revId": "85f6d4e767251b873fa3fab261dce4072fc1d94b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
