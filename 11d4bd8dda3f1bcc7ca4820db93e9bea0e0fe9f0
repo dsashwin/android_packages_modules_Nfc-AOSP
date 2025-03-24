@@ -16,6 +16,23 @@
       "message": "Dear George and Roshan,\n\nHelp review this issue (https://partnerissuetracker.corp.google.com/u/0/issues/405828272) and change in your free time, thanks~",
       "revId": "11d4bd8dda3f1bcc7ca4820db93e9bea0e0fe9f0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6a5c4ac_5988e540",
+        "filename": "NfcNci/src/com/android/nfc/NfcInjector.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 3601933
+      },
+      "writtenOn": "2025-03-24T02:55:09Z",
+      "side": 1,
+      "message": "return null, cause nfc can not startup\n\n03-21 16:44:56.326   nfc  6797  6797 E NfcService: NfcServiceManager is null\n03-21 16:44:56.326  1000  2492  5711 D BroadcastQueue: Logging broadcast for com.android.statementservice, stopped\u003dfalse, firstLaunch\u003dfalse\n03-21 16:44:56.326   nfc  6797  6797 D AndroidRuntime: Shutting down VM\n03-21 16:44:56.327   nfc  6797  6797 E AndroidRuntime: FATAL EXCEPTION: main\n03-21 16:44:56.327   nfc  6797  6797 E AndroidRuntime: Process: com.android.nfc, PID: 6797\n03-21 16:44:56.327   nfc  6797  6797 E AndroidRuntime: java.lang.RuntimeException: Unable to create application com.android.nfc.NfcApplication: java.lang.UnsupportedOperationException\n03-21 16:44:56.327   nfc  6797  6797 E AndroidRuntime:  at android.app.ActivityThread.handleBindApplication(ActivityThread.java:8343)\n03-21 16:44:56.327   nfc  6797  6797 E AndroidRuntime:  at android.app.ActivityThread.-$$Nest$mhandleBindApplication(Unknown Source:0)\n03-21 16:44:56.327   nfc  6797  6797 E AndroidRuntime:  at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2695)\n03-21 16:44:56.327   nfc  6797  6797 E AndroidRuntime:  at android.os.Handler.dispatchMessage(Handler.java:110)\n03-21 16:44:56.327   nfc  6797  6797 E AndroidRuntime:  at android.os.Looper.loopOnce(Looper.java:256)\n03-21 16:44:56.327   nfc  6797  6797 E AndroidRuntime:  at android.os.Looper.loop(Looper.java:348)\n03-21 16:44:56.327   nfc  6797  6797 E AndroidRuntime:  at android.app.ActivityThread.main(ActivityThread.java:9656)\n03-21 16:44:56.327   nfc  6797  6797 E AndroidRuntime:  at java.lang.reflect.Method.invoke(Native Method)\n03-21 16:44:56.327   nfc  6797  6797 E AndroidRuntime:  at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:606)\n03-21 16:44:56.327   nfc  6797  6797 E AndroidRuntime:  at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1061)\n03-21 16:44:56.327   nfc  6797  6797 E AndroidRuntime: Caused by: java.lang.UnsupportedOperationException\n03-21 16:44:56.327   nfc  6797  6797 E AndroidRuntime:  at com.android.nfc.NfcService.\u003cinit\u003e(NfcService.java:1651)\n03-21 16:44:56.327   nfc  6797  6797 E AndroidRuntime:  at com.android.nfc.NfcApplication.onCreate(NfcApplication.java:102)\n03-21 16:44:56.327   nfc  6797  6797 E AndroidRuntime:  at android.app.Instrumentation.callApplicationOnCreate(Instrumentation.java:1376)\n03-21 16:44:56.327   nfc  6797  6797 E AndroidRuntime:  at android.app.ActivityThread.handleBindApplication(ActivityThread.java:8335)\n03-21 16:44:56.327   nfc  6797  6797 E AndroidRuntime:  ... 9 more\nEXPECTED RESULTS:NFC is started normally and functions normally",
+      "revId": "11d4bd8dda3f1bcc7ca4820db93e9bea0e0fe9f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
