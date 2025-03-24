@@ -39,6 +39,7 @@
 #include "SyncEvent.h"
 #include "android_nfc.h"
 #include "ce_api.h"
+#include "com_android_nfc_module_flags.h"
 #include "debug_lmrt.h"
 #include "nfa_api.h"
 #include "nfa_ee_api.h"
@@ -48,6 +49,8 @@
 #include "rw_api.h"
 
 using android::base::StringPrintf;
+
+using com::android::nfc::module::flags::reader_mode_ignore_frame;
 
 extern tNFA_DM_DISC_FREQ_CFG* p_nfa_dm_rf_disc_freq_cfg;  // defined in stack
 namespace android {
@@ -1797,13 +1800,18 @@ static tNFA_STATUS setTechAPollingLoopAnnotation(JNIEnv* env, jobject o,
       // Annotation is null or size is 0, setting 0 annotations
       command.push_back(0x00);
     } else {
-      command.push_back(0x01);                 // Number of frame entries.
-      command.push_back(0x21);                 // Position and type.
-      command.push_back(annotation_size + 3);  // Length
-      command.push_back(0x0a);                 // Waiting time
-      command.insert(command.end(), annotation_data, annotation_data + annotation_size);
-      command.push_back(0x00);
-      command.push_back(0x00);
+      if (reader_mode_ignore_frame()) {
+        command.push_back(0x01);                 // Number of frame entries.
+        command.push_back(0x21);                 // Position and type.
+        command.push_back(annotation_size + 3);  // Length
+        command.push_back(0x0a);                 // Waiting time
+        command.insert(command.end(), annotation_data,
+                       annotation_data + annotation_size);
+        command.push_back(0x00);
+        command.push_back(0x00);
+      } else {
+        command.push_back(0x00);
+      }
     }
     SyncEventGuard guard(gNfaVsCommand);
     tNFA_STATUS status =
