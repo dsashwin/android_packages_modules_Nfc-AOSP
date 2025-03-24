@@ -40,6 +40,47 @@
       ],
       "revId": "654f36ab1e5ea393fc974cc623eed0e0fd4968ea",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2425dbac_d1d675a7",
+        "filename": "NfcNci/flags/wallet_integration_flags.aconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-03-24T21:22:52Z",
+      "side": 1,
+      "message": "Actually, we should not be using this flag file anymore. Use the new mainline compliant flags under `packages/modules/Nfc/flags`. Please also leave a comment a the end to warn folks of not adding any more new flags here.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fcb8ff7f_6b753426",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "NfcNci/flags/wallet_integration_flags.aconfig",
+              "range": {
+                "startLine": 17,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "654f36ab1e5ea393fc974cc623eed0e0fd4968ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
