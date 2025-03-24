@@ -52,5 +52,6 @@ libnfc_nci_default_conf_prebuilt_etc {
             },
         },
     },
+    product_specific: true,
     filename: "libnfc-nci.conf",
 }
