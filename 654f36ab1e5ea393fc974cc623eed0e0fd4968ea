@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9543fef4_11cd20a0",
+        "filename": "NfcNci/flags/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-03-24T21:19:20Z",
+      "side": 1,
+      "message": "`com.android.nfc.flags-aconfig-cpp` to be consistent with existing flag library. This seems to be the naming convention used by other teams.",
+      "range": {
+        "startLine": 48,
+        "startChar": 11,
+        "endLine": 48,
+        "endChar": 32
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f53b1b20_0a19689a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "NfcNci/flags/Android.bp",
+              "range": {
+                "startLine": 48,
+                "startChar": 0,
+                "endLine": 49,
+                "endChar": 0
+              },
+              "replacement": "    name: \"com.android.nfc.flags-aconfig-cpp\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "654f36ab1e5ea393fc974cc623eed0e0fd4968ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
