@@ -123,6 +123,12 @@ public class NfcInjector {
         mNfcDiagnostics = new NfcDiagnostics(mContext);
 
         NfcServiceManager manager = NfcFrameworkInitializer.getNfcServiceManager();
+        // Create new NfcServiceManager Object and save it, dealing with the situation where
+        // initialization failure causes NFC startup abnormality in certain scenarios
+        if (manager == null) {
+            manager = new NfcServiceManager();
+            NfcFrameworkInitializer.setNfcServiceManager(manager);
+        }
         if (manager == null) {
             Log.e(TAG, "NfcServiceManager is null");
             throw new UnsupportedOperationException();
