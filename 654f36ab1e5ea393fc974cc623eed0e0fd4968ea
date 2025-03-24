@@ -81,6 +81,30 @@
       ],
       "revId": "654f36ab1e5ea393fc974cc623eed0e0fd4968ea",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35b2c629_5ed22a68",
+        "filename": "NfcNci/flags/wallet_integration_flags.aconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-03-24T21:23:23Z",
+      "side": 1,
+      "message": "https://source.corp.google.com/h/android/platform/superproject/main/+/main:packages/modules/Nfc/NfcNci/flags/nfc_flags.aconfig;drc\u003dca735c4a7533cd4905d3b9448ff0e58710da5548;l\u003d85",
+      "parentUuid": "2425dbac_d1d675a7",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 0
+      },
+      "revId": "654f36ab1e5ea393fc974cc623eed0e0fd4968ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
