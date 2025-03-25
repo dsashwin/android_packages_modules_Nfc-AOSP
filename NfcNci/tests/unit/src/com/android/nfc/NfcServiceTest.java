@@ -164,6 +164,7 @@ public final class NfcServiceTest {
     @Mock DeviceHost mDeviceHost;
     @Mock NfcEventLog mNfcEventLog;
     @Mock NfcDispatcher mNfcDispatcher;
+    @Mock NfcWatchdog mNfcWatchdog;
     @Mock NfcUnlockManager mNfcUnlockManager;
     @Mock SharedPreferences mPreferences;
     @Mock SharedPreferences.Editor mPreferencesEditor;
@@ -242,6 +243,7 @@ public final class NfcServiceTest {
         when(mNfcInjector.getNfcManagerRegisterer()).thenReturn(mNfcManagerRegisterer);
         when(mNfcInjector.getBackupManager()).thenReturn(mBackupManager);
         when(mNfcInjector.getNfcDispatcher()).thenReturn(mNfcDispatcher);
+        when(mNfcInjector.getNfcWatchdog()).thenReturn(mNfcWatchdog);
         when(mNfcInjector.getNfcUnlockManager()).thenReturn(mNfcUnlockManager);
         when(mNfcInjector.getFeatureFlags()).thenReturn(mFeatureFlags);
         when(mNfcInjector.isSatelliteModeSensitive()).thenReturn(true);
@@ -557,6 +559,16 @@ public final class NfcServiceTest {
         msg.obj = ndefMessage;
         handler.handleMessage(msg);
         verify(mNfcDispatcher).dispatchTag(any());
+    }
+
+    @Test
+    public void testHandlerMsgWatchdogPing() {
+        Handler handler = mNfcService.getHandler();
+        Assert.assertNotNull(handler);
+        Message msg = handler.obtainMessage(NfcService.MSG_WATCHDOG_PING);
+        msg.obj = mNfcWatchdog;
+        handler.handleMessage(msg);
+        verify(mNfcWatchdog).notifyHasReturned();
     }
 
     @Test
