@@ -80,17 +80,16 @@ void nfa_t4tnfcee_free_rx_buf(void) {
  *******************************************************************************/
 tNFA_STATUS nfa_t4tnfcee_exec_file_operation() {
   tNFA_STATUS status = NFA_STATUS_FAILED;
-  LOG(DEBUG) << StringPrintf("%s", __func__);
+  LOG(DEBUG) << StringPrintf("%s Enter", __func__);
   status = RW_SetT4tNfceeInfo((tRW_CBACK*)nfa_t4tnfcee_handle_t4t_evt,
                               nfa_t4tnfcee_cb.connId);
   if (status != NFA_STATUS_OK) {
-    LOG(DEBUG) << StringPrintf("%s: T4T info not able to set. Return",
-                               __func__);
+    LOG(DEBUG) << StringPrintf("%s T4T info not able to set. Return", __func__);
     return status;
   }
   status = RW_T4tNfceeSelectApplication();
   if (status != NFA_STATUS_OK) {
-    LOG(DEBUG) << StringPrintf("%s: T4T Select application failed", __func__);
+    LOG(DEBUG) << StringPrintf("%s T4T Select application failed", __func__);
     return status;
   } else {
     nfa_t4tnfcee_cb.rw_state = WAIT_SELECT_APPLICATION;
@@ -109,21 +108,19 @@ tNFA_STATUS nfa_t4tnfcee_exec_file_operation() {
  **
  *******************************************************************************/
 bool nfa_t4tnfcee_handle_op_req(tNFA_T4TNFCEE_MSG* p_data) {
+  LOG(DEBUG) << StringPrintf("nfa_t4tnfcee_handle_op_req: op=0x%02x",
+                             p_data->op_req.op);
   nfa_t4tnfcee_cb.cur_op = p_data->op_req.op;
 
   /* Call appropriate handler for requested operation */
   switch (p_data->op_req.op) {
     case NFA_T4TNFCEE_OP_OPEN_CONNECTION: {
-      LOG(DEBUG) << StringPrintf("%s: NFA_T4TNFCEE_OP_OPEN_CONNECTION",
-                                 __func__);
       nfa_t4tnfcee_proc_disc_evt(NFA_T4TNFCEE_OP_OPEN_CONNECTION);
     } break;
     case NFA_T4TNFCEE_OP_READ:
     case NFA_T4TNFCEE_OP_READ_CC_FILE: {
-      LOG(DEBUG) << StringPrintf(
-          "%s: NFA_T4TNFCEE_OP_READ_CC_FILE/NFA_T4TNFCEE_OP_READ", __func__);
       if (!is_read_precondition_valid(p_data)) {
-        LOG(DEBUG) << StringPrintf("%s: Failed", __func__);
+        LOG(DEBUG) << StringPrintf("%s Failed", __func__);
         nfa_t4tnfcee_cb.status = NFA_STATUS_INVALID_PARAM;
         nfa_t4tnfcee_notify_rx_evt();
         break;
@@ -136,9 +133,8 @@ bool nfa_t4tnfcee_handle_op_req(tNFA_T4TNFCEE_MSG* p_data) {
       }
     } break;
     case NFA_T4TNFCEE_OP_WRITE: {
-      LOG(DEBUG) << StringPrintf("%s: NFA_T4TNFCEE_OP_WRITE", __func__);
       if (!is_write_precondition_valid(p_data)) {
-        LOG(DEBUG) << StringPrintf("%s: Failed", __func__);
+        LOG(DEBUG) << StringPrintf("%s Failed", __func__);
         nfa_t4tnfcee_cb.status = NFA_STATUS_INVALID_PARAM;
         nfa_t4tnfcee_notify_rx_evt();
         break;
@@ -156,7 +152,6 @@ bool nfa_t4tnfcee_handle_op_req(tNFA_T4TNFCEE_MSG* p_data) {
       }
     } break;
     case NFA_T4TNFCEE_OP_CLEAR: {
-      LOG(DEBUG) << StringPrintf("%s: NFA_T4TNFCEE_OP_CLEAR", __func__);
       nfa_t4tnfcee_initialize_data(p_data);
       tNFA_STATUS status = nfa_t4tnfcee_exec_file_operation();
       if (status != NFA_STATUS_OK) {
@@ -166,8 +161,6 @@ bool nfa_t4tnfcee_handle_op_req(tNFA_T4TNFCEE_MSG* p_data) {
       break;
     }
     case NFA_T4TNFCEE_OP_CLOSE_CONNECTION: {
-      LOG(DEBUG) << StringPrintf("%s: NFA_T4TNFCEE_OP_CLOSE_CONNECTION",
-                                 __func__);
       nfa_t4tnfcee_proc_disc_evt(NFA_T4TNFCEE_OP_CLOSE_CONNECTION);
     } break;
     default:
@@ -195,7 +188,7 @@ static void nfa_t4tnfcee_check_sw(tRW_DATA* p_rwData) {
   if ((status_words != T4T_RSP_CMD_CMPLTED) &&
       (!T4T_RSP_WARNING_PARAMS_CHECK(status_words >> 8))) {
     p_rwData->raw_frame.status = NFC_STATUS_FAILED;
-    LOG(DEBUG) << StringPrintf("%s: status 0x%X", __func__, status_words);
+    LOG(DEBUG) << StringPrintf("status 0x%X", status_words);
   }
 }
 /*******************************************************************************
@@ -208,20 +201,20 @@ static void nfa_t4tnfcee_check_sw(tRW_DATA* p_rwData) {
  **
  *******************************************************************************/
 void nfa_t4tnfcee_handle_t4t_evt(tRW_EVENT event, tRW_DATA* p_rwData) {
-  LOG(DEBUG) << StringPrintf("%s: event=0x%02x 0x%02x", __func__, event,
+  LOG(DEBUG) << StringPrintf("%s: Enter event=0x%02x 0x%02x", __func__, event,
                              p_rwData->status);
   switch (event) {
     case RW_T4T_RAW_FRAME_EVT:
       nfa_t4tnfcee_check_sw(p_rwData);
-      LOG(DEBUG) << StringPrintf("%s: RW_T4T_RAW_FRAME_EVT", __func__);
+      LOG(DEBUG) << StringPrintf("%s RW_T4T_RAW_FRAME_EVT", __func__);
       nfa_t4tnfcee_handle_file_operations(p_rwData);
       break;
     case RW_T4T_INTF_ERROR_EVT:
-      LOG(DEBUG) << StringPrintf("%s: RW_T4T_INTF_ERROR_EVT", __func__);
+      LOG(DEBUG) << StringPrintf("%s RW_T4T_INTF_ERROR_EVT", __func__);
       nfa_t4tnfcee_handle_file_operations(p_rwData);
       break;
     default:
-      LOG(DEBUG) << StringPrintf("%s: UNKNOWN EVENT", __func__);
+      LOG(DEBUG) << StringPrintf("%s UNKNOWN EVENT", __func__);
       break;
   }
   return;
@@ -237,7 +230,7 @@ void nfa_t4tnfcee_handle_t4t_evt(tRW_EVENT event, tRW_DATA* p_rwData) {
  **
  *******************************************************************************/
 void nfa_t4tnfcee_store_cc_info(NFC_HDR* p_data) {
-  LOG(DEBUG) << StringPrintf("%s", __func__);
+  LOG(DEBUG) << StringPrintf("%s Enter", __func__);
 
   uint16_t keyFileId;
   string valueFileLength;
@@ -257,7 +250,7 @@ void nfa_t4tnfcee_store_cc_info(NFC_HDR* p_data) {
       ccInfo = (uint8_t*)(p_data + 1) + p_data->offset + jumpToFirstTLV;
     }
   } else {
-    LOG(DEBUG) << StringPrintf("%s: empty cc info", __func__);
+    LOG(DEBUG) << StringPrintf("%s empty cc info", __func__);
     return;
   }
   RW_T4tNfceeUpdateCC(ccInfo);
@@ -293,15 +286,14 @@ void nfa_t4tnfcee_store_cc_info(NFC_HDR* p_data) {
 void nfa_t4tnfcee_store_rx_buf(NFC_HDR* p_data) {
   uint8_t* p;
   if (NULL != p_data) {
-    LOG(DEBUG) << StringPrintf("%s: copying data len %d  rd_offset=%d",
-                               __func__, p_data->len,
-                               nfa_t4tnfcee_cb.rd_offset);
+    LOG(DEBUG) << StringPrintf("%s copying data len %d  rd_offset: %d", __func__,
+                                p_data->len, nfa_t4tnfcee_cb.rd_offset);
     p = (uint8_t*)(p_data + 1) + p_data->offset;
     memcpy(&nfa_t4tnfcee_cb.p_dataBuf[nfa_t4tnfcee_cb.rd_offset], p,
            p_data->len);
     nfa_t4tnfcee_cb.rd_offset += p_data->len;
   } else {
-    LOG(DEBUG) << StringPrintf("%s: Data is NULL", __func__);
+    LOG(DEBUG) << StringPrintf("%s Data is NULL", __func__);
   }
 }
 
@@ -336,7 +328,7 @@ void nfa_t4tnfcee_handle_file_operations(tRW_DATA* p_rwData) {
     nfa_t4tnfcee_notify_rx_evt();
     return;
   }
-  LOG(DEBUG) << StringPrintf("%s: currState=0x%02x", __func__,
+  LOG(DEBUG) << StringPrintf("%s currState : 0x%02x", __func__,
                              nfa_t4tnfcee_cb.rw_state);
   switch (nfa_t4tnfcee_cb.rw_state) {
     case WAIT_SELECT_APPLICATION:
@@ -369,7 +361,7 @@ void nfa_t4tnfcee_handle_file_operations(tRW_DATA* p_rwData) {
       nfa_t4tnfcee_store_cc_info(p_rwData->raw_frame.p_data);
       if (nfa_t4tnfcee_cb.cur_op != NFA_T4TNFCEE_OP_READ_CC_FILE) {
         if (ccFileInfo.find(nfa_t4tnfcee_cb.cur_fileId) == ccFileInfo.end()) {
-          LOG(DEBUG) << StringPrintf("%s: FileId Not found in CC", __func__);
+          LOG(DEBUG) << StringPrintf("%s FileId Not found in CC", __func__);
           nfa_t4tnfcee_cb.status = NFA_T4T_STATUS_INVALID_FILE_ID;
           nfa_t4tnfcee_notify_rx_evt();
           break;
@@ -591,7 +583,7 @@ bool is_write_precondition_valid(tNFA_T4TNFCEE_MSG* p_data) {
  *******************************************************************************/
 bool isReadPermitted(void) {
   if (ccFileInfo.find(nfa_t4tnfcee_cb.cur_fileId) == ccFileInfo.end()) {
-    LOG(ERROR) << StringPrintf("%s: FileId Not found", __func__);
+    LOG(ERROR) << StringPrintf("%s FileId Not found", __func__);
     return false;
   }
   return (ccFileInfo.find(nfa_t4tnfcee_cb.cur_fileId)->second.read_access ==
@@ -609,11 +601,11 @@ bool isReadPermitted(void) {
  *******************************************************************************/
 bool isWritePermitted(void) {
   if (ccFileInfo.find(nfa_t4tnfcee_cb.cur_fileId) == ccFileInfo.end()) {
-    LOG(ERROR) << StringPrintf("%s: FileId Not found", __func__);
+    LOG(ERROR) << StringPrintf("%s FileId Not found", __func__);
     return false;
   }
   LOG(DEBUG) << StringPrintf(
-      "%s:  0x%2x", __func__,
+      "%s : 0x%2x", __func__,
       ccFileInfo.find(nfa_t4tnfcee_cb.cur_fileId)->second.write_access);
   return ((ccFileInfo.find(nfa_t4tnfcee_cb.cur_fileId)->second.write_access !=
            T4T_NFCEE_WRITE_NOT_ALLOWED));
@@ -631,7 +623,7 @@ bool isWritePermitted(void) {
  *******************************************************************************/
 bool isDataLenBelowMaxFileCapacity(void) {
   if (ccFileInfo.find(nfa_t4tnfcee_cb.cur_fileId) == ccFileInfo.end()) {
-    LOG(ERROR) << StringPrintf("%s: FileId Not found", __func__);
+    LOG(ERROR) << StringPrintf("%s FileId Not found", __func__);
     return false;
   }
   return (nfa_t4tnfcee_cb.dataLen <=
@@ -651,7 +643,7 @@ bool isDataLenBelowMaxFileCapacity(void) {
 tNFC_STATUS getWritePreconditionStatus() {
   if (!isWritePermitted()) return NCI_STATUS_READ_ONLY;
   if (!isDataLenBelowMaxFileCapacity()) {
-    LOG(ERROR) << StringPrintf("%s: Data Len exceeds max file size", __func__);
+    LOG(ERROR) << StringPrintf("Data Len exceeds max file size");
     return NFA_STATUS_FAILED;
   }
   if (nfa_t4tnfcee_cb.cur_fileId == NDEF_FILE_ID) {
@@ -660,8 +652,7 @@ tNFC_STATUS getWritePreconditionStatus() {
                                         nfa_t4tnfcee_cb.dataLen, true)) !=
         NDEF_OK) {
       LOG(DEBUG) << StringPrintf(
-          "%s: Invalid NDEF message. NDEF_MsgValidate returned %i", __func__,
-          ndef_status);
+          "Invalid NDEF message. NDEF_MsgValidate returned %i", ndef_status);
       return NFA_STATUS_REJECTED;
     }
     /*NDEF Msg validation SUCCESS*/
@@ -688,9 +679,9 @@ uint16_t nfa_t4tnfcee_get_len(tRW_DATA* p_rwData) {
   }
   if (p != nullptr) BE_STREAM_TO_UINT16(readLen, p);
   if (readLen > 0x00) {
-    LOG(DEBUG) << StringPrintf("%s: readLen  0x%x", __func__, readLen);
+    LOG(DEBUG) << StringPrintf("%s readLen  0x%x", __func__, readLen);
   } else {
-    LOG(DEBUG) << StringPrintf("%s: No Data to Read", __func__);
+    LOG(DEBUG) << StringPrintf("%s No Data to Read", __func__);
   }
   return readLen;
 }
