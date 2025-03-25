@@ -16,6 +16,24 @@
       "message": "Wouldn\u0027t this way of implementing the change break custom use of `setTechAPollingLoopAnnotation` for devices without `reader_mode_ignore_frame` flag?\n\nI\u0027ve thought that the decision should happen somewhere in `nfcManager_enableDiscovery`, where the ignore frame itself is defined \u0026 used.",
       "revId": "04844b9cc7c48698112a367c175499d3ebcd66e3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86a3e452_dd8eda83",
+        "filename": "NfcNci/nci/jni/NativeNfcManager.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1803,
+      "author": {
+        "id": 1974730
+      },
+      "writtenOn": "2025-03-25T18:28:21Z",
+      "side": 1,
+      "message": "Yeah, you\u0027re right, it\u0027s better to do it there.",
+      "parentUuid": "86c3958f_5044a827",
+      "revId": "04844b9cc7c48698112a367c175499d3ebcd66e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
