@@ -16,6 +16,24 @@
       "message": "Can you update the `Test` message after this is tested?",
       "revId": "f6f687550de5fb5663e144581d44565a8412e59f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c6bf866_ee237e95",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 19
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 3671816
+      },
+      "writtenOn": "2025-03-25T16:10:52Z",
+      "side": 1,
+      "message": "Yeah, I\u0027ll report back when I get a test device, or complete/merge type F emulation support to Cuttlefish (3463675) and run the test suite on that one.",
+      "parentUuid": "7b3fa21f_cead1140",
+      "revId": "f6f687550de5fb5663e144581d44565a8412e59f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
