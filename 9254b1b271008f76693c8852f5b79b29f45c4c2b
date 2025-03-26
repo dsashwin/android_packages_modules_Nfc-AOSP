@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b6262e0_f48142f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-03-26T03:57:34Z",
+      "side": 1,
+      "message": "This is needed since the search path does not include `/system/etc` (but it does include `/system_ext/etc/`). See reference [here](https://source.corp.google.com/h/android/platform/superproject/main/+/main:packages/modules/Nfc/libnfc-nci/src/adaptation/nfc_config.cc;drc\u003d74ce3df17babdae2d65d49dff9cc8a38f5508e6a;l\u003d39)",
+      "revId": "9254b1b271008f76693c8852f5b79b29f45c4c2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
