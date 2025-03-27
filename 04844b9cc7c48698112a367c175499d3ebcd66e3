@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8b124cb1_51f1394f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 3671816
+      },
+      "writtenOn": "2025-03-27T06:06:46Z",
+      "side": 1,
+      "message": "Additionally, I don\u0027t think that the current API allows to differentiate between annotation not being provided, and being explicitly set to NULL or empty.\n\nThat means, if reader mode has a default annotation, developers won\u0027t be able to fall back to \"normal\" polling loop without annotations by setting a null/empty annotation via `READER_TECH_A_POLLING_LOOP_ANNOTATION`.",
+      "parentUuid": "8e7ce3b0_2d247dcb",
+      "revId": "04844b9cc7c48698112a367c175499d3ebcd66e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "86c3958f_5044a827",
         "filename": "NfcNci/nci/jni/NativeNfcManager.cpp",
         "patchSetId": 6
