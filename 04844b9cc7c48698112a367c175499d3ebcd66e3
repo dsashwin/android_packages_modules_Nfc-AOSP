@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8e7ce3b0_2d247dcb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 3671816
+      },
+      "writtenOn": "2025-03-27T05:44:31Z",
+      "side": 1,
+      "message": "Won\u0027t sending \"Ignore\" frame in reader mode by default cause a slight regression for \"Tap to Phone\" apps that aren\u0027t updated to be taking advantage of reader mode annotations?\n\nI.E. a customer with some specific phone brand may forget to open their wallet application and authenticate their payment card, and instead expect the card to pop-up for auth when they bring their phone to the other one, which won\u0027t happen with this change.",
+      "revId": "04844b9cc7c48698112a367c175499d3ebcd66e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "86c3958f_5044a827",
         "filename": "NfcNci/nci/jni/NativeNfcManager.cpp",
         "patchSetId": 6
