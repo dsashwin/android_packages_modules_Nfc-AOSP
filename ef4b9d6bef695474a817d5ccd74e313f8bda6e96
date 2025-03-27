@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a040154_bebadee3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1306902
+      },
+      "writtenOn": "2025-03-27T08:53:16Z",
+      "side": 1,
+      "message": "It looks like these API should never be called when NFC is not enabled yet?\n\nWe better block it from NfcService.java\n\nAdd this to setFirmwareExitFrameTable\n```\n            // Check if NFC is enabled\n            if (!isNfcEnabled()) {\n                return null;\n            }\n```",
+      "revId": "ef4b9d6bef695474a817d5ccd74e313f8bda6e96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
