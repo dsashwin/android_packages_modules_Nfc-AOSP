@@ -349,7 +349,7 @@ public class RegisteredServicesCache {
 
     public void onUserSwitched() {
         synchronized (mLock) {
-            refreshUserProfilesLocked(false);
+            refreshUserProfilesLocked(true);
         }
     }
 
@@ -399,7 +399,7 @@ public class RegisteredServicesCache {
         mUserHandles.removeAll(removeUserHandles);
         if (invalidateCache) {
             for (UserHandle uh : mUserHandles) {
-                invalidateCache(uh.getIdentifier(), false);
+                invalidateCache(uh.getIdentifier(), invalidateCache);
             }
         }
     }

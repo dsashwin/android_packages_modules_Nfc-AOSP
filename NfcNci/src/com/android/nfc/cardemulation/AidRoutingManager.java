@@ -170,9 +170,8 @@ public class AidRoutingManager {
     private boolean checkUnrouteAid(HashMap<String, Integer> prevRouteForAid,
                                      HashMap<String, Integer> prevPowerForAid) {
         for (Map.Entry<String, Integer> aidEntry : prevRouteForAid.entrySet())  {
-            if ((aidEntry.getValue() != mDefaultRoute)
-                    && (!mRouteForAid.containsKey(aidEntry.getKey())
-                    || isAidEntryUpdated(mRouteForAid, aidEntry, prevPowerForAid))) {
+            if (!mRouteForAid.containsKey(aidEntry.getKey())
+                    || isAidEntryUpdated(mRouteForAid, aidEntry, prevPowerForAid)) {
                 return true;
             }
         }
@@ -186,9 +185,8 @@ public class AidRoutingManager {
     private boolean checkRouteAid(HashMap<String, Integer> prevRouteForAid,
                                    HashMap<String, Integer> prevPowerForAid) {
         for (Map.Entry<String, Integer> aidEntry : mRouteForAid.entrySet())  {
-            if ((aidEntry.getValue() != mDefaultRoute)
-                    && (!prevRouteForAid.containsKey(aidEntry.getKey())
-                    || isAidEntryUpdated(prevRouteForAid, aidEntry, prevPowerForAid))) {
+            if (!prevRouteForAid.containsKey(aidEntry.getKey())
+                    || isAidEntryUpdated(prevRouteForAid, aidEntry, prevPowerForAid)) {
                 return true;
             }
         }
