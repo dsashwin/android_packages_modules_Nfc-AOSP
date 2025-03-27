@@ -3130,6 +3130,7 @@ static jboolean nfcManager_setFirmwareExitFrameTable(JNIEnv* env, jobject o,
                                                      jobjectArray exit_frames,
                                                      jbyteArray timeout) {
   if (sIsShuttingDown) return false;
+  if (sIsRecovering) return false;
   LOG(DEBUG) << __func__ << ": Setting firmware exit frame table";
   std::vector<uint8_t> command;
   command.push_back(NCI_ANDROID_SET_PASSIVE_OBSERVER_EXIT_FRAME);
