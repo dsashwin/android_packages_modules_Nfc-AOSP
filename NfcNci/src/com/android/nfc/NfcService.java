@@ -6298,6 +6298,10 @@ public class NfcService implements DeviceHostListener, ForegroundUtils.Callback 
     }
 
     public boolean setFirmwareExitFrameTable(List<ExitFrame> exitFrames, int timeoutMs) {
+        // Check if NFC is enabled
+        if (!isNfcEnabled()) {
+            return false;
+        }
         byte[] timeoutBytes = new byte[2];
         if (timeoutMs > 0xFFFF) {
             Log.w(TAG,
