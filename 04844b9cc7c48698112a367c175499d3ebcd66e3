@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1c606f13_3e02792f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1974730
+      },
+      "writtenOn": "2025-03-27T19:37:58Z",
+      "side": 1,
+      "message": "We only sending the ignore frame when the phone is trying to read tags. If an app enables reader mode, they get control over the annotations and we don\u0027t send the ignore frame.",
+      "parentUuid": "8b124cb1_51f1394f",
+      "revId": "04844b9cc7c48698112a367c175499d3ebcd66e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "86c3958f_5044a827",
         "filename": "NfcNci/nci/jni/NativeNfcManager.cpp",
         "patchSetId": 6
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "Yeah, you\u0027re right, it\u0027s better to do it there.",
       "parentUuid": "86c3958f_5044a827",
+      "revId": "04844b9cc7c48698112a367c175499d3ebcd66e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52fb9464_6663c9c8",
+        "filename": "NfcNci/nci/jni/NativeNfcManager.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1803,
+      "author": {
+        "id": 1974730
+      },
+      "writtenOn": "2025-03-27T19:37:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86a3e452_dd8eda83",
       "revId": "04844b9cc7c48698112a367c175499d3ebcd66e3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
