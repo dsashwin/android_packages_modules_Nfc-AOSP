@@ -20,9 +20,10 @@ import android.nfc.cardemulation.CardEmulation;
 import android.os.Bundle;
 import android.util.Log;
 
+import com.android.nfc.service.TransportService2;
+import com.android.nfc.utils.HceUtils;
 import com.android.nfc.service.PrefixAccessService;
 import com.android.nfc.service.PrefixTransportService1;
-import com.android.nfc.utils.HceUtils;
 
 import java.util.ArrayList;
 
@@ -74,7 +75,7 @@ public class DualNonPaymentPrefixEmulatorActivity extends BaseEmulatorActivity {
     }
 
     @Override
-    public ComponentName getPreferredServiceComponent() {
+    public ComponentName getPreferredServiceComponent(){
         return PrefixAccessService.COMPONENT;
     }
 }
