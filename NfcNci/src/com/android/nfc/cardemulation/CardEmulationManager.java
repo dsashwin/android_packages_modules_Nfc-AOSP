@@ -1241,10 +1241,18 @@ public class CardEmulationManager implements RegisteredServicesCache.Callback,
 
             NfcPermissions.enforceAdminPermissions(mContext);
 
-            int aidRoute = getRouteForSecureElement(aids);
-            int protocolRoute = getRouteForSecureElement(protocol);
-            int technologyRoute = getRouteForSecureElement(technology);
-            int scRoute = getRouteForSecureElement(sc);
+            int aidRoute = aids.equals("default")
+                    ? mRoutingOptionManager.getDefaultRoute()
+                    : getRouteForSecureElement(aids);
+            int protocolRoute = protocol.equals("default")
+                    ? mRoutingOptionManager.getDefaultIsoDepRoute()
+                    : getRouteForSecureElement(protocol);
+            int technologyRoute = technology.equals("default")
+                    ? mRoutingOptionManager.getDefaultOffHostRoute()
+                    : getRouteForSecureElement(technology);
+            int scRoute = sc.equals("default")
+                    ? mRoutingOptionManager.getDefaultScRoute()
+                    : getRouteForSecureElement(sc);
 
             if (DBG)  {
                 Log.d(TAG, "overwriteRoutingTable(): aidRoute: " + Integer.toHexString(aidRoute)
