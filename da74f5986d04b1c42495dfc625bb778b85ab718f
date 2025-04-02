@@ -1,5 +1,29 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "412d1fee_0f06f1a9",
+        "filename": "NfcNci/nci/jni/NativeNfcManager.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 3032,
+      "author": {
+        "id": 3472552
+      },
+      "writtenOn": "2025-04-02T14:42:20Z",
+      "side": 1,
+      "message": "Hi, would like to know if limitation of supporting max 5 exit frames will be addressed in coming releases?",
+      "range": {
+        "startLine": 3030,
+        "startChar": 0,
+        "endLine": 3032,
+        "endChar": 37
+      },
+      "revId": "da74f5986d04b1c42495dfc625bb778b85ab718f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
