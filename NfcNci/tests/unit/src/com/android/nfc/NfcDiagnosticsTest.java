@@ -19,6 +19,8 @@ package com.android.nfc;
 
 import static com.google.common.truth.Truth.assertThat;
 
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotNull;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.anyString;
@@ -30,8 +32,8 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
-import android.nfc.NfcAdapter;
 import android.os.BugreportManager;
+import android.os.SystemClock;
 
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 
@@ -68,6 +70,7 @@ public class NfcDiagnosticsTest {
     @Before
     public void setUp() throws PackageManager.NameNotFoundException {
         mStaticMockSession = ExtendedMockito.mockitoSession()
+                .mockStatic(SystemClock.class)
                 .strictness(Strictness.LENIENT)
                 .startMocking();
 
@@ -110,5 +113,29 @@ public class NfcDiagnosticsTest {
         assertThat(intent.getAction())
                 .isEqualTo("com.google.android.apps.betterbug.intent.FILE_BUG_DEEPLINK");
         verify(mBugreportManager).requestBugreport(any(), anyString(), anyString());
+    }
+
+    @Test
+    public void testGetLastBugReportTimeMs() {
+        when(mPackageManager.queryIntentActivities(any(), anyInt())).thenReturn(new ArrayList<>());
+        mNfcDiagnostics.takeBugReport("test2", "test description");
+
+        assertNotNull(mNfcDiagnostics.getLastBugReportTimeMs());
+    }
+
+    @Test
+    public void testIsEngBuild() {
+        NfcDiagnostics.SystemBuildProperties buildProperties =
+                new NfcDiagnostics.SystemBuildProperties();
+
+        assertFalse(buildProperties.isEngBuild());
+    }
+
+    @Test
+    public void testIsUserBuild() {
+        NfcDiagnostics.SystemBuildProperties buildProperties =
+                new NfcDiagnostics.SystemBuildProperties();
+
+        assertFalse(buildProperties.isUserBuild());
     }
 }
