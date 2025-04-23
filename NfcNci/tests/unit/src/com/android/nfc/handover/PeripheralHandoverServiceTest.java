@@ -44,7 +44,6 @@ import android.os.Bundle;
 import android.os.Message;
 import android.os.Messenger;
 import android.os.RemoteException;
-import android.provider.Settings;
 
 import androidx.test.platform.app.InstrumentationRegistry;
 
@@ -328,5 +327,21 @@ public class PeripheralHandoverServiceTest {
             assertEquals(START_NOT_STICKY, result);
             assertEquals(0, peripheralServ.mStartId);
         });
+    }
+
+    @Test
+    public void testDoPeripheralHandoverWhenExistingHandoverInProgress() {
+        mService = createServiceInstance(mMockBluetoothAdapter, mMockNfcAdapter,
+                mMockBluetoothPeripheralHandover, mMockHandler, mMockClient, mMockDevice, false);
+
+        assertTrue(mService.doPeripheralHandover(mock(Bundle.class)));
+    }
+
+    @Test
+    public void testDoPeripheralHandoverWithNullData() {
+        mService = createServiceInstance(mMockBluetoothAdapter, mMockNfcAdapter,
+                null, mMockHandler, mMockClient, mMockDevice, false);
+
+        assertFalse(mService.doPeripheralHandover(null));
     }
 }
