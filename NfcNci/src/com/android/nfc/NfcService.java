@@ -4300,12 +4300,6 @@ public class NfcService implements DeviceHostListener, ForegroundUtils.Callback 
         }
     }
 
-    boolean isNfcEnabledOrShuttingDown() {
-        synchronized (this) {
-            return (mState == NfcAdapter.STATE_ON || mState == NfcAdapter.STATE_TURNING_OFF);
-        }
-    }
-
     boolean isNfcDisabledOrDisabling() {
         synchronized (this) {
             return (mState == NfcAdapter.STATE_OFF || mState == NfcAdapter.STATE_TURNING_OFF);
@@ -4482,7 +4476,7 @@ public class NfcService implements DeviceHostListener, ForegroundUtils.Callback 
             Log.d(TAG, "applyRouting");
         }
         synchronized (this) {
-            if (!isNfcEnabledOrShuttingDown()) {
+            if (isNfcDisabledOrDisabling()) {
                 return;
             }
             if (mNfcOemExtensionCallback != null
@@ -4643,7 +4637,7 @@ public class NfcService implements DeviceHostListener, ForegroundUtils.Callback 
      * Disconnect any target if present
      */
     void maybeDisconnectTarget() {
-        if (!isNfcEnabledOrShuttingDown()) {
+        if (!isNfcDisabledOrDisabling()) {
             return;
         }
         clearAppInactivityDetectionContext();
