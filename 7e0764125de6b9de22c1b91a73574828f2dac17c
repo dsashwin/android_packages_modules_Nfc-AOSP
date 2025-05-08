@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "170a982e_c8f5cc32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2025-05-08T17:59:03Z",
+      "side": 1,
+      "message": "We can\u0027t submit to AOSP anymore.",
+      "revId": "7e0764125de6b9de22c1b91a73574828f2dac17c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
