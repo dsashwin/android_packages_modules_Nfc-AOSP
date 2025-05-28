@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "566a68c0_37975874",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1451261
+      },
+      "writtenOn": "2025-05-28T02:34:31Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we use !isNfcEnabled() instead of isNfcDisabledOrDisabling()?\nI don\u0027t think it will solve the problem of ApplyRouting being called during FW Updating, causing a race condition below JNI.",
+      "revId": "044d2bab9ca1af660508e03d11f0580a94f198bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58fcf6dd_9e18a617",
+        "filename": "NfcNci/src/com/android/nfc/NfcService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 4479,
+      "author": {
+        "id": 1451261
+      },
+      "writtenOn": "2025-05-28T02:34:31Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we use !isNfcEnabled() instead of isNfcDisabledOrDisabling()? \nI don\u0027t think it will solve the problem of ApplyRouting being called during FW Updating, causing a race condition below JNI.",
+      "range": {
+        "startLine": 4479,
+        "startChar": 42,
+        "endLine": 4479,
+        "endChar": 44
+      },
+      "revId": "044d2bab9ca1af660508e03d11f0580a94f198bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
