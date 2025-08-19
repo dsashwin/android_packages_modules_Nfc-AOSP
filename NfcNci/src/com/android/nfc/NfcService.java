@@ -5920,6 +5920,7 @@ public class NfcService implements DeviceHostListener, ForegroundUtils.Callback 
                                     + "to DE directory");
                             return;
                         }
+                        if (should)
                     }
                     if (ceTagPreferences.getAll().isEmpty()) {
                         Log.d(TAG,
@@ -5942,8 +5943,22 @@ public class NfcService implements DeviceHostListener, ForegroundUtils.Callback 
                     mPrefsEditor = mPrefs.edit();
                     mPrefsEditor.putBoolean(PREF_MIGRATE_TO_DE_COMPLETE, true);
                     mPrefsEditor.apply();
+                    // Read the shared prefs again to determine if NFC should
+                    // be enabled or disabled.
+                    reinitializeAfterDeMigration();
                 }
             }
+        }
+
+        private void reinitializeAfterDeMigration() {
+            if (shouldEnableNfc()) {
+                new EnableDisableTask().execute(TASK_ENABLE);
+            } else {
+                new EnableDisableTask().execute(TASK_DISABLE);
+            }
+            mIsSecureNfcEnabled = mPrefs.getBoolean(PREF_SECURE_NFC_ON,
+                    mDeviceConfigFacade.getDefaultSecureNfcState())
+                    && mIsSecureNfcCapable;
         }
     };
 
