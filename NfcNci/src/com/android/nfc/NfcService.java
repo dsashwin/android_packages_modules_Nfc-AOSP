@@ -2445,6 +2445,39 @@ public class NfcService implements DeviceHostListener, ForegroundUtils.Callback 
             return roleHolders.isEmpty() ? null : roleHolders.get(0);
         }
 
+        public boolean isExitFramesSupported() {
+            synchronized (NfcService.this) {
+                return NfcService.this.isFirmwareExitFramesSupported()
+                        && NfcService.this.getNumberOfFirmwareExitFramesSupported() > 0;
+            }
+        }
+
+        @Override
+        public boolean isPowerSavingModeSupported() {
+            if (!NativeNfcManager.getInstance().isPowerSavingModeSupported()) {
+                Log.e(TAG, "PowerSavingMode is not Supported");
+                return false;
+            }
+            synchronized (NfcService.this) {
+                NfcPermissions.enforceUserPermissions(mContext);
+                return mDeviceHost.isPowerSavingModeSupported();
+            }
+        }
+
+        @Override
+        public boolean isPowerSavingModeEnabled() {
+            synchronized (NfcService.this) {
+                return NfcService.this.isPowerSavingModeEnabled();
+            }
+        }
+
+        @Override
+        public void setPowerSavingMode(boolean enabled) {
+            synchronized (NfcService.this) {
+                NfcService.this.setPowerSavingModeInternal(enabled);
+            }
+        }
+
         @Override
         public int pausePolling(long timeoutInMs) {
             NfcPermissions.enforceAdminPermissions(mContext);
